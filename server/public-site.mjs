@@ -154,11 +154,14 @@ export function installPublicSite(
           "",
         );
       // Hero image preloads belong only to the homepage.
-      if (path !== "/")
-        html = html.replace(
-          /<link\s[^>]*rel="preload"[^>]*as="image"[^>]*>/g,
-          "",
-        );
+      if (path !== "/") {
+        html = html
+          .replace(/<link\s[^>]*rel="preload"[^>]*as="image"[^>]*>/g, "")
+          .replace(
+            /<div class="hero-initial-paint"[\s\S]*?<\/picture>\s*<\/div>/g,
+            "",
+          );
+      }
       const title = `${info[0]} | PRISM AI`;
       const description = info[1].slice(0, 240);
       const url = base ? base + path : "";

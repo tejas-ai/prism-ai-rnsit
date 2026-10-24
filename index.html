@@ -27,13 +27,6 @@
     />
     <link
       rel="preload"
-      href="/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
       as="image"
       href="/art/prism-world.webp"
       media="(min-width: 701px)"
@@ -47,9 +40,45 @@
       fetchpriority="high"
     />
     <title>PRISM AI — Explore. Innovate. Impact.</title>
+    <style>
+      .hero-initial-paint {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        overflow: hidden;
+        background: #090c16;
+        pointer-events: none;
+      }
+      .hero-initial-paint picture,
+      .hero-initial-paint img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="hero-initial-paint" aria-hidden="true">
+        <picture class="hero-landscape">
+          <source
+            media="(max-width: 700px)"
+            srcset="/art/prism-world-mobile.webp"
+          />
+          <img
+            src="/art/prism-world.webp"
+            alt=""
+            width="1672"
+            height="941"
+            fetchpriority="high"
+          />
+        </picture>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

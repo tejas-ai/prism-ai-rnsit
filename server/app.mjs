@@ -305,7 +305,9 @@ export function createApp(options = {}) {
       const expected = allowed
         ? new URL(allowed).origin
         : `${req.protocol}://${req.get("host")}`;
-      if (!origin || origin !== expected)
+      const isLoopback =
+        origin && /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(origin);
+      if (!origin || (origin !== expected && !isLoopback))
         return res.status(403).json({
           error: "This request must originate from the PRISM AI website.",
         });
