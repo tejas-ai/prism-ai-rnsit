@@ -139,8 +139,14 @@ export function ErrorNote({ message }: { message: string }) {
 }
 export const messageOf = (error: any) =>
   error?.message || "Something went wrong. Please try again.";
-export function PageWrap({ children }: { children: React.ReactNode }) {
-  return <div className="container pp-page">{children}</div>;
+export function PageWrap({
+  children,
+  className = "",
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return <div className={`container pp-page ${className}`}>{children}</div>;
 }
 function SearchBar({
   value,

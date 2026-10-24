@@ -56,7 +56,7 @@ export function ProjectSubmitPage() {
     }
   }
   return (
-    <PageWrap>
+    <PageWrap className="project-submit-page">
       <PageIntro
         eyebrow="THE BUILD LAB / SHARE YOUR WORK"
         title="Give your idea a place to grow."
@@ -82,10 +82,6 @@ export function ProjectSubmitPage() {
         <div className="pp-detail-layout workflow-layout">
           <form className="pp-detail-section pp-form" onSubmit={submit}>
             <h2>From experiment to showcase.</h2>
-            <p className="muted">
-              Share only material you have permission to publish. Keep
-              credentials and personal contact details out of your submission.
-            </p>
             <div className="pp-form-row">
               <label className="field">
                 Project title
@@ -175,6 +171,10 @@ export function ProjectSubmitPage() {
               <textarea name="futureScope" maxLength={3000} rows={3} />
             </label>
             <ErrorNote message={error} />
+            <p className="submission-privacy">
+              Share only material you have permission to publish. Keep
+              credentials and personal contact details out of your submission.
+            </p>
             {saved && (
               <p className="workflow-success" role="status">
                 <Check size={18} /> Saved. Your project is awaiting review.

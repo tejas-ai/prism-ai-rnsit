@@ -1,5 +1,37 @@
 # Master requirements audit
 
+## Current stabilization status — 24 October 2026
+
+This is the current acceptance matrix and supersedes the historical tables below. **Completed** means the requested software workflow is implemented and regression-tested, not that official club content or permanent hosting has been supplied. **Partial** means useful working functionality exists but the full requested scope is unfinished. **Future** preserves the three modules explicitly deferred in the original brief. **Blocked** identifies an external dependency preventing the requested outcome.
+
+| # | Club requirement | Status | Implemented / remaining boundary |
+|---|---|---|---|
+| 1 | Home / landing | Partial | Branding, introduction, published events/announcements/projects, social links and spectrum work. Authorized editorial content and social destinations still need club approval. |
+| 2 | About | Partial | Vision, mission, all eight interests and editable team records exist. Confirmed coordinator/core-team biographies and photographs remain pending. |
+| 3 | Events hub | Partial | Phases, details, registration, deadlines, schedule, speakers, results fields and attendance/certificates work. Official photos/results and complete event media presentation remain pending. |
+| 4 | Projects | Partial | Search/details, student submissions, review/publication, repository/demo/paper links and future scope work. Secure screenshot uploads and structured patent evidence remain incomplete. |
+| 5 | Knowledge hub | Partial | Resource search, topic/type/level filters and attributed links work. Comprehensive coverage of every requested subject/resource type needs editorial expansion. |
+| 6 | AI tool of the week | Partial | Featured tool, instructions, examples, use cases, tutorial links and archive work. A maintained weekly editorial programme and complete tutorial content are not established. |
+| 7 | PromptVerse | Partial | Missions, countdown, instructions/tools, enrollment/submission, reviewed XP, ranks and leaderboard work. Public participant profiles, winner publication and competition-specific certificates remain incomplete. |
+| 8 | Leaderboard | Completed | Eight contribution categories, reviewed awards, immutable ledger/reversals, ranks, filters and consent-based visibility are implemented. Club policy and operational moderation remain organizational responsibilities. |
+| 9 | Student profiles | Future | Private editable account, achievements/XP and submission history exist. The requested public portfolios and full profile publication controls remain future work. |
+| 10 | Recruitment portal | Future | Interest/application and private status/admin review exist. Resume uploads, interview slots and full selection communications remain future work. |
+| 11 | AI news | Partial | Curated source collection, topic filters and admin publication controls work. Original attributed news coverage and a maintained update pipeline are not complete. |
+| 12 | Digital gallery | Partial | Categories, captions, alt text and accessible full-screen viewer work. Authorized club photographs and secure media-upload workflow remain pending. |
+| 13 | Announcements | Completed | Categorized creation/editing, pins, draft/published/archived states, scheduling, expiry and homepage display work. External notification delivery is tracked separately in row 18. |
+| 14 | Career roadmaps | Partial | All eight paths and browser-local progress exist. Detailed curricula and account-synchronized progress remain incomplete. |
+| 15 | AI playground | Future | Local prompt/text utilities are available. Model-backed sentiment, translation, vision, chat and speech experiments require future provider/quota integration. |
+| 16 | Club chatbot | Completed | Deterministic club guide answers from published catalog/club information and points to events, joining, PromptVerse and learning resources. It does not claim generative model inference. |
+| 17 | Event countdown | Completed | Server-clock-aware, nonnegative event/mission deadlines and timezone labels are implemented. |
+| 18 | Notifications | Blocked | Preferences and unsubscribe persist. Sending requires verified consent/sender, a delivery provider and queue/retry operations; no outgoing notifications are claimed. |
+| 19 | Admin dashboard | Partial | Protected schema-specific content forms, native date/time controls, reviews, members, attendance/certificates, ledger, audit log and aggregate analytics work. Full engagement analytics and production recovery operations remain incomplete. |
+| 20 | Community | Partial | Discussions, replies, owner/admin edits/removal, reports and moderation work. Dedicated team-finding and collaboration workspaces remain incomplete. |
+| 21 | Impact dashboard | Partial | Editable goals and evidence-linked verified metrics work. Official achievements/evidence are pending; proposed figures remain labeled goals. |
+
+Totals: **4 completed, 13 partial, 3 future, 1 blocked**. Permanent hosting/domain, backups, official content and delivery configuration remain release dependencies. See [the stabilization report](stabilization-report.md) for measured evidence and limitations.
+
+## Historical master-pass audit
+
 The supplied master brief is the source of requirements for this implementation pass. This audit distinguishes operational local features, illustrative editorial content, and unconfigured external services. Existing source, branding, and saved records are retained.
 
 ## Baseline architecture

@@ -1,4 +1,4 @@
-import { build } from "vite";
+import { build, createServer } from "vite";
 import { spawnSync } from "node:child_process";
 import {
   cp,
@@ -6,6 +6,7 @@ import {
   mkdir,
   mkdtemp,
   readdir,
+  readFile,
   rename,
   rm,
   writeFile,
@@ -52,6 +53,41 @@ async function main() {
       root: project,
       build: { outDir: staging, emptyOutDir: true },
     });
+    const renderer = await createServer({
+      root: project,
+      optimizeDeps: { noDiscovery: true, include: [] },
+      server: { middlewareMode: true },
+      appType: "custom",
+    });
+    try {
+      const { renderHome } = await renderer.ssrLoadModule(
+        "/src/entry-prerender.tsx",
+      );
+      const indexPath = join(staging, "index.html");
+      const html = (await readFile(indexPath, "utf8")).replaceAll(
+        'rel="modulepreload"',
+        'rel="modulepreload" fetchpriority="low"',
+      );
+      const stylesheet =
+        /<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/.exec(html);
+      const criticalCss = stylesheet
+        ? await readFile(
+            join(staging, stylesheet[1].replace(/^\//, "")),
+            "utf8",
+          )
+        : "";
+      // Publish markup and matching module URLs as one atomic document.
+      await writeFile(
+        indexPath,
+        html.replace(
+          "</body>",
+          () =>
+            `<template id="prism-home-shell">${renderHome()}</template><template id="prism-home-css">${criticalCss}</template></body>`,
+        ),
+      );
+    } finally {
+      await renderer.close();
+    }
     await publishBuild(staging, join(project, "dist"));
     console.log(
       "Published complete build. Previously issued module URLs remain available.",

@@ -10,6 +10,8 @@ await new Promise((resolve) => server.once("listening", resolve));
 const base =
   process.env.PRISM_BASE_URL || `http://127.0.0.1:${server.address().port}/`;
 mkdirSync("artifacts", { recursive: true });
+const destination = process.env.PRISM_PERF_DIR || "artifacts";
+mkdirSync(destination, { recursive: true });
 const summaries = [];
 const chrome = await launch({
   chromePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
@@ -32,7 +34,10 @@ try {
       },
       preset === "desktop" ? desktopConfig : undefined,
     );
-    writeFileSync(`artifacts/master-lighthouse-${preset}.json`, result.report);
+    writeFileSync(
+      `${destination}/master-lighthouse-${preset}.json`,
+      result.report,
+    );
     summaries.push({
       preset,
       scores: Object.fromEntries(
@@ -90,7 +95,7 @@ try {
   app.locals.close();
 }
 writeFileSync(
-  "artifacts/master-performance.json",
+  `${destination}/master-performance.json`,
   JSON.stringify(
     {
       at: new Date().toISOString(),

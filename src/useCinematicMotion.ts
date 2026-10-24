@@ -29,9 +29,12 @@ export function useCinematicMotion(root: RefObject<HTMLElement | null>) {
         },
         { threshold: 0.06 },
       );
-      for (const target of targets) {
-        // Do not conceal content that has already painted in the viewport.
-        if (target.getBoundingClientRect().top < innerHeight) continue;
+      // Read geometry together before any class writes. Interleaving these
+      // operations forces a full layout for every reveal on slower phones.
+      const belowViewport = targets.filter(
+        (target) => target.getBoundingClientRect().top >= innerHeight,
+      );
+      for (const target of belowViewport) {
         target.classList.add("reveal-pending");
         observer.observe(target);
       }

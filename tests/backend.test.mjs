@@ -814,6 +814,42 @@ test("SQLite records persist when the application restarts", async (t) => {
   rmdirSync(dir);
 });
 
+test("optional project lists accept empty fields and trailing separators without weakening entry validation", async (t) => {
+  const f = await fixture(t),
+    member = await f.member();
+  const base = {
+    title: "Optional project fields",
+    description: "A useful project with a meaningful description.",
+    category: "Research",
+    problem: "A well documented problem that students can explore.",
+    solution: "A practical and accessible solution with testable outcomes.",
+  };
+  const empty = await member.request("/api/projects/submit", {
+    ...base,
+    technologies: "",
+    team: "  ",
+  });
+  assert.equal(empty.status, 201);
+  assert.deepEqual(empty.data.projectSubmission.data.technologies, []);
+  const trailing = await member.request("/api/projects/submit", {
+    ...base,
+    title: "Trailing separators",
+    technologies: "Python, React, ",
+    team: "Student, ",
+  });
+  assert.equal(trailing.status, 201);
+  assert.deepEqual(trailing.data.projectSubmission.data.technologies, [
+    "Python",
+    "React",
+  ]);
+  const invalid = await member.request("/api/projects/submit", {
+    ...base,
+    title: "Invalid objects",
+    technologies: [{}],
+  });
+  assert.equal(invalid.status, 400);
+});
+
 test("catalog preview status follows remaining demonstration records", async (t) => {
   const f = await fixture(t);
   const guest = f.client();

@@ -46,6 +46,7 @@ export default function SpectrumBeam({
     let height = 1;
     let frame = 0;
     let visible = false;
+    let contextLost = false;
     let disposed = false;
     let previousTime = 0;
     let elapsed = 0;
@@ -265,9 +266,16 @@ export default function SpectrumBeam({
       glow(projected[3], 18, "218,239,255", 0.25);
     };
 
-    const paint = (timestamp: number) => {
+    const paint = (timestamp: number, force = false) => {
       frame = 0;
-      if (disposed || !visible || document.hidden || width < 2 || height < 2)
+      if (
+        disposed ||
+        contextLost ||
+        (!visible && !force) ||
+        document.hidden ||
+        width < 2 ||
+        height < 2
+      )
         return;
       const dt = previousTime
         ? Math.min((timestamp - previousTime) / 1000, 0.04)
@@ -462,7 +470,8 @@ export default function SpectrumBeam({
         }
       });
 
-      if (motionAllowed) frame = requestAnimationFrame(paint);
+      scene.dataset.painted = "true";
+      if (motionAllowed && visible) frame = requestAnimationFrame(paint);
     };
 
     const schedule = () => {
@@ -475,18 +484,52 @@ export default function SpectrumBeam({
       previousTime = 0;
     };
     const resize = () => {
+      // The static SVG already covers offscreen scenes. Allocate and measure
+      // the canvas only as it approaches the viewport, including after a resize.
+      if (!visible || document.hidden || contextLost) return;
       const rect = scene.getBoundingClientRect();
+      if (rect.width < 2 || rect.height < 2) return;
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
+      const nextWidth = Math.round(width * dpr),
+        nextHeight = Math.round(height * dpr);
+      if (
+        canvas.width === nextWidth &&
+        canvas.height === nextHeight &&
+        scene.dataset.painted
+      )
+        return;
+      stop();
+      delete scene.dataset.painted;
+      canvas.width = nextWidth;
+      canvas.height = nextHeight;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      schedule();
+      // Resizing clears the bitmap. Repaint visible artwork synchronously;
+      // offscreen artwork keeps its SVG fallback until intersection resumes.
+      if (visible) paint(performance.now(), true);
+    };
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      contextLost = true;
+      stop();
+      delete scene.dataset.painted;
+    };
+    const handleContextRestored = () => {
+      contextLost = false;
+      delete scene.dataset.painted;
+      resize();
+    };
+    const restore = () => {
+      stop();
+      if (!visible) return;
+      resize();
+      stop();
+      paint(performance.now(), true);
     };
     const handleVisibility = () => {
       if (document.hidden) stop();
-      else schedule();
+      else restore();
     };
     const handleMotion = () => {
       stop();
@@ -515,8 +558,10 @@ export default function SpectrumBeam({
     const intersectionObserver = new IntersectionObserver(
       ([entry]) => {
         visible = entry.isIntersecting;
-        if (visible) schedule();
-        else stop();
+        if (visible) {
+          resize();
+          schedule();
+        } else stop();
       },
       { rootMargin: "100px 0px" },
     );
@@ -524,18 +569,23 @@ export default function SpectrumBeam({
     resizeObserver.observe(scene);
     intersectionObserver.observe(scene);
     document.addEventListener("visibilitychange", handleVisibility);
+    window.addEventListener("pageshow", restore);
+    canvas.addEventListener("contextlost", handleContextLost);
+    canvas.addEventListener("contextrestored", handleContextRestored);
     reducedMotion.addEventListener("change", handleMotion);
     window.addEventListener("scroll", handleScroll, { passive: true });
     scene.addEventListener("pointermove", handlePointer, { passive: true });
     scene.addEventListener("pointerleave", clearPointer);
-    resize();
-
     return () => {
       disposed = true;
       stop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", handleVisibility);
+      window.removeEventListener("pageshow", restore);
+      canvas.removeEventListener("contextlost", handleContextLost);
+      canvas.removeEventListener("contextrestored", handleContextRestored);
+      delete scene.dataset.painted;
       reducedMotion.removeEventListener("change", handleMotion);
       window.removeEventListener("scroll", handleScroll);
       scene.removeEventListener("pointermove", handlePointer);
@@ -545,6 +595,63 @@ export default function SpectrumBeam({
 
   return (
     <div className="spectrum-beam-scene" ref={sceneRef} aria-hidden="true">
+      <svg
+        className="spectrum-static"
+        viewBox="0 0 600 500"
+        preserveAspectRatio="xMidYMid meet"
+      >
+        <defs>
+          <linearGradient id="prism-static-glass">
+            <stop stopColor="#12d9ee" stopOpacity=".1" />
+            <stop offset=".5" stopColor="#c8b7ff" stopOpacity=".3" />
+            <stop offset="1" stopColor="#9139f4" stopOpacity=".08" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M0 124L258 116"
+          stroke="#e5eafa"
+          strokeWidth="2"
+          opacity=".65"
+        />
+        <path
+          d="M268 24L202 172L342 172ZM268 24L290 44L363 155L342 172M202 172L225 153L290 44M225 153L363 155"
+          fill="url(#prism-static-glass)"
+          stroke="#d7cff0"
+          strokeWidth="1.3"
+        />
+        {[
+          "#12D9EE",
+          "#5884ff",
+          "#9139F4",
+          "#bc3ef2",
+          "#E339CE",
+          "#f55b8e",
+          "#FF8A28",
+        ].map((color, index) => (
+          <path
+            key={color}
+            d={`M285 129 C${435 + index * 6} 190 ${194 + index * 6} 244 ${277 + index * 6} 304 S${376 + index * 6} 398 ${274 + index * 6} 480`}
+            fill="none"
+            stroke={color}
+            strokeWidth="3"
+            opacity=".7"
+          />
+        ))}
+        {[220, 330, 425].map((y, index) => (
+          <g key={y}>
+            <circle
+              cx="318"
+              cy={y}
+              r="6"
+              fill="#10101c"
+              stroke={["#9139F4", "#12D9EE", "#E339CE"][index]}
+            />
+            <text x="346" y={y + 4} fill="#c9c0df" fontSize="11">
+              0{index + 1} / {CHAPTERS[index]}
+            </text>
+          </g>
+        ))}
+      </svg>
       <canvas
         ref={canvasRef}
         style={{ display: "block", width: "100%", height: "100%" }}

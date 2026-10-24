@@ -330,3 +330,200 @@
   border-top: 1px solid #ffffff0f;
 }
 
+/* The static optical drawing remains available until a complete canvas frame exists. */
+.spectrum-beam-scene .spectrum-static {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.spectrum-beam-scene canvas {
+  position: relative;
+  opacity: 0;
+}
+.spectrum-beam-scene[data-painted="true"] canvas {
+  opacity: 1;
+}
+.spectrum-beam-scene[data-painted="true"] .spectrum-static {
+  visibility: hidden;
+}
+.cms-editor {
+  max-width: 100%;
+}
+.cms-editor .pp-section-heading {
+  align-items: flex-start;
+  gap: 16px;
+}
+.cms-editor .pp-section-heading p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 10px 0 0;
+}
+.cms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.cms-wide {
+  grid-column: 1/-1;
+}
+.cms-editor .field {
+  min-width: 0;
+  margin: 0;
+}
+.cms-editor .field small,
+.cms-timezone {
+  font-size: 12px;
+  line-height: 1.65;
+  color: #bbb4c8;
+}
+.cms-timezone {
+  margin: 0 0 18px;
+}
+.cms-editor .field input,
+.cms-editor .field select {
+  color-scheme: dark;
+}
+.cms-editor [aria-invalid="true"] {
+  outline: 2px solid #ff9da3;
+  outline-offset: 2px;
+}
+.cms-switch {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cms-switch input {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  border-radius: 20px;
+  border: 1px solid #837b95;
+  background: #282330;
+  position: relative;
+  cursor: pointer;
+}
+.cms-switch input:before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ece6fa;
+  transition: transform 0.18s;
+}
+.cms-switch input:checked {
+  background: #7324c3;
+  border-color: #b390ed;
+}
+.cms-switch input:checked:before {
+  transform: translateX(16px);
+}
+.cms-switch input:focus-visible {
+  outline: 2px solid #12d9ee;
+  outline-offset: 3px;
+}
+.cms-repeater {
+  border-top: 1px solid #ffffff18;
+  margin-top: 24px;
+  padding-top: 20px;
+}
+.cms-repeater h3 {
+  font-size: 16px;
+  margin: 0 0 16px;
+}
+.cms-repeater-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 44px;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.cms-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff1a;
+  padding-top: 20px;
+}
+.project-submit-page .submission-privacy {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #b5adbf;
+  margin: 4px 0 12px;
+}
+@media (max-width: 700px) {
+  .cms-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .cms-editor.pp-editor {
+    padding: 18px 12px;
+  }
+  .cms-editor .pp-admin-fieldset {
+    padding: 16px 12px;
+    margin: 12px 0;
+    min-width: 0;
+  }
+  .cms-repeater-row {
+    grid-template-columns: 1fr 44px;
+  }
+  .cms-repeater-row .field:first-child {
+    grid-column: 1/-1;
+  }
+  .cms-actions .button {
+    flex: 1;
+  }
+  .pp-page.project-submit-page {
+    padding-top: 28px;
+  }
+  .project-submit-page .pp-intro {
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 0;
+  }
+  .project-submit-page .pp-intro h1 {
+    font-size: 32px;
+    line-height: 1.12;
+    margin-bottom: 14px;
+  }
+  .project-submit-page .pp-intro .pp-lede {
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 40ch;
+  }
+  .project-submit-page .pp-intro .eyebrow {
+    margin-bottom: 12px;
+  }
+  .project-submit-page .pp-intro-action {
+    margin-top: 0;
+  }
+  .project-submit-page .pp-intro-action .button {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+  .project-submit-page .workflow-layout {
+    gap: 28px;
+  }
+  .project-submit-page .pp-form > h2 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin: 0 0 18px;
+  }
+  .project-submit-page .pp-form-row {
+    gap: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cms-switch input:before {
+    transition: none;
+  }
+}

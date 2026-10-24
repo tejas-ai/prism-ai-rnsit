@@ -83,7 +83,10 @@ function link(value, label, required = false) {
   return parsed.href;
 }
 function list(value, label, limit = 20) {
-  const values = typeof value === "string" ? value.split(",") : (value ?? []);
+  const values =
+    typeof value === "string"
+      ? value.split(",").filter((entry) => entry.trim().length > 0)
+      : (value ?? []);
   if (!Array.isArray(values) || values.length > limit)
     fail(400, `${label} must contain at most ${limit} entries.`);
   return [...new Set(values.map((entry) => text(entry, label, 1, 80)))];

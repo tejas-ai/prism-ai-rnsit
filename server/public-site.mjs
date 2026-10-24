@@ -153,6 +153,30 @@ export function installPublicSite(
           /<meta\s+(?:name="description"|property="og:[^"]+")[\s\S]*?>/g,
           "",
         );
+      // Hydrate the exact anonymous React tree on the homepage. The hero image
+      // paints from HTML without waiting for JavaScript to build a new DOM node.
+      const shell =
+        /<template id="prism-home-shell">([\s\S]*?)<\/template>/.exec(html);
+      const homeCss =
+        /<template id="prism-home-css">([\s\S]*?)<\/template>/.exec(html);
+      html = html.replace(
+        /<template id="prism-home-css">[\s\S]*?<\/template>/,
+        "",
+      );
+      if (path === "/" && homeCss)
+        html = html.replace(
+          /<link[^>]+rel="stylesheet"[^>]*>/,
+          () => `<style data-prism-critical>${homeCss[1]}</style>`,
+        );
+      html = html.replace(
+        /<template id="prism-home-shell">[\s\S]*?<\/template>/,
+        "",
+      );
+      if (path === "/" && shell)
+        html = html.replace(
+          '<div id="root"></div>',
+          () => `<div id="root" data-prerendered="true">${shell[1]}</div>`,
+        );
       // Hero image preloads belong only to the homepage.
       if (path !== "/") {
         html = html

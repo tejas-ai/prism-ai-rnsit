@@ -6,7 +6,9 @@ import { createApp } from "../server/app.mjs";
 const state = JSON.parse(
   readFileSync(".local-preview/public.json", "utf8").replace(/^\uFEFF/, ""),
 );
-const destination = "artifacts/master";
+const destination = process.env.PRISM_EVIDENCE_DIR || "artifacts/master";
+if (process.env.PRISM_EVIDENCE_BASE)
+  state.url = process.env.PRISM_EVIDENCE_BASE;
 mkdirSync(destination, { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" });
 const errors = [],
@@ -111,6 +113,21 @@ try {
       .getByLabel("Publication", { exact: true })
       .scrollIntoViewIfNeeded();
     await capture(page, `${device}-qa-admin-publishing`);
+    if (process.env.PRISM_EVIDENCE_EXTRA === "1") {
+      await page.getByRole("button", { name: "Close content editor" }).click();
+      await page.getByLabel("Content collection").selectOption("events");
+      await page.getByRole("button", { name: "Add item", exact: true }).click();
+      await page
+        .getByLabel("Starts at", { exact: true })
+        .scrollIntoViewIfNeeded();
+      await capture(page, `${device}-qa-admin-event-fields`);
+      await page
+        .locator(".cms-editor")
+        .screenshot({
+          path: `${destination}/${device}-qa-admin-event-full.png`,
+        });
+      screenshots.push(`${device}-qa-admin-event-full`);
+    }
     await context.close();
   }
   writeFileSync(
