@@ -1,0 +1,332 @@
+/* Editorial workflow surfaces share the established PRISM type and color system. */
+.workflow-layout {
+  align-items: start;
+}
+.mobile-guide {
+  display: none;
+}
+.pp-page .field > :is(input:not([type="checkbox"]), textarea, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 13px 14px;
+  border: 1px solid #787281;
+  border-radius: 9px;
+  background: #0d0c11;
+  color: #f6f2ff;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.pp-page .field > textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+.pp-page .field > :is(input, textarea)::placeholder {
+  color: #a29aa9;
+}
+.pp-page .field > :is(input, textarea, select):focus-visible {
+  outline: 2px solid #b99cff;
+  outline-offset: 3px;
+}
+.workflow-record {
+  padding-block: 24px;
+  border-bottom: 1px solid #ffffff19;
+  min-width: 0;
+}
+.workflow-record:first-of-type {
+  padding-top: 12px;
+}
+.workflow-record h3 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.workflow-record p {
+  margin-block: 12px;
+  color: #c9c0d4;
+  overflow-wrap: anywhere;
+}
+.workflow-record small {
+  display: block;
+  color: #b9aec5;
+  margin-block: 8px;
+}
+.workflow-record details {
+  margin-block: 16px;
+}
+.workflow-record summary {
+  cursor: pointer;
+  padding-block: 10px;
+  color: #d7c4ff;
+}
+.workflow-record code {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.workflow-record .pp-text-link {
+  display: flex;
+  width: fit-content;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+}
+.workflow-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.workflow-record .pp-form {
+  margin-top: 18px;
+}
+.workflow-panel {
+  margin-top: 24px;
+}
+.workflow-levels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.workflow-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d3cadf;
+}
+.workflow-consent input {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+  accent-color: #b99cff;
+}
+.workflow-success {
+  display: flex;
+  gap: 10px;
+  color: #b9f3dd;
+}
+.workflow-discussion-controls {
+  margin-block: 14px;
+}
+.workflow-discussion-controls .workflow-row {
+  justify-content: flex-start;
+  gap: 22px;
+}
+.workflow-discussion-controls .pp-text-link {
+  min-height: 44px;
+}
+.workflow-filter {
+  min-width: 150px;
+  font-size: 12px;
+  gap: 6px;
+}
+.workflow-threshold {
+  display: block;
+  margin-top: 7px;
+  color: #c1b5d0;
+  font-size: 12px;
+  font-family: var(--font-body, sans-serif);
+}
+.workflow-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(1100px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  color: #f6f2ff;
+  background: #141019;
+  border: 1px solid #ffffff26;
+  padding: clamp(20px, 4vw, 42px);
+  border-radius: 20px;
+}
+.workflow-lightbox::backdrop {
+  background: #08060de8;
+  backdrop-filter: blur(12px);
+}
+.workflow-lightbox img {
+  display: block;
+  max-height: 70dvh;
+  object-fit: contain;
+  margin: auto;
+  width: 100%;
+}
+.home-announcement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.home-announcement {
+  display: block;
+  padding: 28px;
+  background: linear-gradient(140deg, #20172a, #121015);
+  border: 1px solid #ffffff15;
+  border-radius: 18px;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
+}
+.home-announcement:hover {
+  border-color: #b99cff80;
+  transform: translateY(-3px);
+}
+.home-announcement h3 {
+  margin-block: 20px 12px;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.home-announcement p {
+  color: #beb5ca;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.home-announcement small {
+  display: block;
+  margin-top: 20px;
+  color: #c6b1e6;
+  font-size: 12px;
+}
+[id] {
+  scroll-margin-top: 110px;
+}
+.spectrum-story.spectrum-journey {
+  padding-top: 64px;
+}
+.spectrum-heading .eyebrow {
+  font-size: 11px;
+}
+.spectrum-heading-aside > span,
+.spectrum-instrument-label,
+.spectrum-live,
+.spectrum-observatory-caption strong,
+.spectrum-chapter-tag,
+.spectrum-endnote > span:first-child {
+  font-size: 11px;
+  letter-spacing: 0.8px;
+}
+@media (max-width: 700px) {
+  .workflow-layout {
+    margin-top: 0;
+    gap: 24px;
+  }
+  .workflow-layout > .pp-detail-section {
+    margin-top: 0;
+  }
+  .pp-page .pp-intro {
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+  }
+  .chat-launcher {
+    display: none;
+  }
+  .mobile-guide {
+    display: flex;
+    margin-block: 18px;
+  }
+  .workflow-levels,
+  .home-announcement-grid {
+    grid-template-columns: 1fr;
+  }
+  .workflow-filter {
+    flex: 1;
+    min-width: 120px;
+  }
+  .spectrum-story.spectrum-journey {
+    padding-top: 38px;
+  }
+  .spectrum-heading .eyebrow {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .spectrum-observatory {
+    height: 310px;
+  }
+  .spectrum-instrument-label,
+  .spectrum-live {
+    font-size: 10px;
+    letter-spacing: 0.4px;
+  }
+  .spectrum-chapter-tag,
+  .spectrum-endnote > span:first-child {
+    font-size: 10px;
+  }
+  .spectrum-observatory-caption strong {
+    font-size: 10px;
+  }
+  .spectrum-action-secondary {
+    min-height: 44px;
+  }
+  /* Reserve document space at its end so the assistant never obscures the last action. */
+  .site-footer {
+    padding-bottom: 86px;
+  }
+}
+@media (max-width: 900px) and (min-width: 701px) {
+  .workflow-levels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Intuitive Admin CMS form styling */
+.pp-admin-fieldset {
+  border: 1px solid #ffffff18;
+  border-radius: 14px;
+  padding: 18px 20px 22px;
+  margin-block: 16px 20px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.pp-admin-fieldset legend {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #cbb8e4;
+  padding: 0 8px;
+}
+.pp-checkbox-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #ded6e9;
+  margin-block: 6px;
+  user-select: none;
+}
+.pp-checkbox-field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: #a252f5;
+  cursor: pointer;
+}
+.pp-advanced-toggle {
+  margin-top: 20px;
+  border: 1px solid #ffffff15;
+  border-radius: 12px;
+  background: #110e17;
+  overflow: hidden;
+}
+.pp-advanced-toggle summary {
+  padding: 14px 18px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d1bfe5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #181322;
+  user-select: none;
+}
+.pp-advanced-toggle summary:hover {
+  background: #20182f;
+  color: #f0e6ff;
+}
+.pp-advanced-toggle-body {
+  padding: 18px;
+  border-top: 1px solid #ffffff0f;
+}
+

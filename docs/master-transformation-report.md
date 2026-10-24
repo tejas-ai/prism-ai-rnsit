@@ -1,0 +1,125 @@
+# PRISM AI — master implementation report
+
+24 October 2026. The application was audited before modification. The baseline and the complete 21-module status matrix are in [master-requirements-audit.md](master-requirements-audit.md).
+
+## A. Routing investigation and repair
+
+The current baseline loaded all 19 tested URLs in Microsoft Edge, including all 17 URLs named in the brief. The external service's original failure did not reproduce in a fresh browser, and its original console/network trace was not supplied. Authentication, SQLite startup, public APIs and React Router worked. This is a client-rendered Vite application; it has no server hydration layer to repair.
+
+The audit did identify and reproduce a deployment defect. Previously, a request to a missing `/assets/*.js` returned HTTP 200 with `text/html` and the SPA document. Intercepting the shared internal-pages module with that response reproduced the exact “A small detour” fallback, with a strict MIME error and `Failed to fetch dynamically imported module` in the real browser console. All internal pages share this lazy module, while the homepage is loaded eagerly. Vite also emptied the serving build directory during a rebuild, removing old hashed modules needed by already-open tabs.
+
+The repair:
+
+1. Build into an isolated staging directory. Copy complete assets into the serving directory before atomically replacing `index.html`.
+2. Retain previously issued hashed assets so an older open tab can still load its lazy modules.
+3. Return 404 plain text for missing assets/files. Reserve the application document for page routes, and return HTTP 404 for unknown page routes.
+4. Record the actual rendering error and component stack in the browser console. Keep an explicit reload action; no silent homepage redirect or reload loop.
+5. Add regressions for retained old chunks, asset MIME/status, direct page loads, refresh, and browser history.
+
+This fixes a confirmed failure mechanism consistent with the reported symptom. It does not prove what happened inside the external auditor's historical session. The pre-fix reproduction is saved in `artifacts/master-route-baseline.json`; the deployed verification is in `artifacts/master-route-after.json`.
+
+## B. Features implemented
+
+- `/projects/submit`: authenticated student submissions, private status/review notes, validated project fields and evidence links. `/admin` → Project reviews approves and publishes, or rejects and withdraws a project without deleting its submission.
+- `/admin` → Content: explicit draft/published/archived controls, optional timezone-bearing publish/expiry timestamps. Public APIs and the club guide filter hidden, future and expired records. Homepage announcements use that same published catalog.
+- `/events`: date-derived upcoming/ongoing/past states, cancellation/completion support, registration deadlines alongside existing capacity/duplicate/ownership controls. Event detail dates/times use the configured IANA timezone. Countdowns compensate for server/client clock offset.
+- `/admin` → Points & levels: evidence-required contribution awards, idempotent retry protection, eight categories, configurable XP thresholds, and auditable reversals. Mission review awards through the same ledger. Reversed mission awards cannot be reactivated through the old review endpoint.
+- `/profile`: opt-in public leaderboard visibility, private project review history and XP award/correction history. Emails and private activity are excluded from public leaderboard responses.
+- `/leaderboard`: verified contributions, category filter, name search, consent enforcement and configured ranks.
+- `/promptverse`: join-before-submit enrollment, persisted progress, existing deadline/duplicate rules, and configured rank thresholds. No points for joining, registering or opening pages.
+- `/community`: owner/admin edit and explicit removal confirmation, authenticated private reporting, and moderator resolution in `/admin` → Reports.
+- `/admin` → Audit log: paginated administrative history. Existing attendance, verified certificates, applications and aggregate view counts remain available.
+- `/learn`: resource difficulty and type filters in addition to topic, search and browser-saved resources.
+- `/gallery`: native full-screen dialog, focus restoration, Escape support, alt/caption display. No unauthorized event photographs were invented.
+- Home: backend announcements, event phase filtering, backend-editable impact/goals and official social-link collection. Verified impact records require a source; proposed club targets remain explicitly labeled goals.
+- Visual refinements preserve the original prism composition: less space after the ticker, larger mobile prism viewport, readable spectrum metadata and touch targets. Mobile club-guide access lives in the menu so a floating launcher does not cover page content. Hash-linked homepage sections scroll after asynchronous content loads.
+- Public server responses include page-specific title/description, canonical/OG metadata and sitemap/robots endpoints. Client navigation updates titles/descriptions/canonicals. Preview indexing is disabled by default; enable `INDEXABLE=true` only on the official domain. Event/project sharing uses the existing prism artwork, not individually generated poster images.
+
+## C. Major files changed
+
+Frontend: `src/App.tsx`, `src/Home.tsx`, `src/main.tsx`, `src/useServerNow.ts`, `src/workflows.css`, `src/pages/PlatformPages.tsx`, `src/pages/AccountPages.tsx`, new `src/pages/WorkflowPages.tsx`.
+
+Backend: `server/app.mjs`, `server/seed.mjs`, new `server/domain.mjs`, `server/platform.mjs`, `server/public-site.mjs`.
+
+Build/configuration: `scripts/build.mjs`, `scripts/public-preview.ps1`, `package.json`, `Dockerfile`, `.env.example`. The preview helper can now update the managed backend while retaining its tunnel URL. Docker now copies the build script. The container build itself was not executed in this Windows session.
+
+Verification: `tests/backend.test.mjs`, `tests/platform.spec.ts`, new `tests/workflows.spec.ts`, `scripts/audit-routes.mjs`, `scripts/master-evidence.mjs`, updated `scripts/performance.mjs`.
+
+No new dependencies, framework migration, or database reset was introduced. The working spectrum renderer/native scrolling implementation was retained.
+
+## D. Database and data handling
+
+Before application changes, the existing source was copied to `.local-preview/master-before`, and a consistent SQLite backup was created at `.local-preview/master-before/prism-snapshot.sqlite`. These local backups contain private data and must remain private.
+
+The transactional, repeat-safe `2026-10-platform-workflows-v1` migration adds:
+
+- `schema_migrations` and `platform_settings` (XP configuration).
+- `project_submissions` (private student review queue).
+- `mission_enrollments` (user/mission uniqueness).
+- `xp_transactions` (signed deltas, evidence, actor, unique source reference, unique reversal link).
+- `community_reports` (private reasons and moderator status).
+- `users.leaderboard_visible`, default false. Existing students must consent before appearing publicly; balances/accounts remain intact.
+
+Existing submissions become mission enrollments. Existing reviewed mission points become ledger entries without adding to balances. Any pre-ledger difference is preserved as a clearly described opening balance, including an unexplained historical balance; no historical evidence is fabricated. Re-running migrations does not repeat awards.
+
+`2026-10-editorial-goals-v1` moves the previously displayed illustrative community goals into editable content for an existing seeded installation, without replacing an existing impact collection. A new empty production database is not seeded with fake club events. `impact` and `socials` are added to the administrator catalog.
+
+The existing persistent SQLite database remains in use. Awards and corrections update the balance and ledger in one transaction. Withdrawn projects remain in their owner's queue; their public catalog record becomes a draft. A read-only comparison against the pre-change backup confirmed unchanged counts for accounts, registrations, submissions, discussions/replies, applications, certificates and subscriptions, unchanged total points, and zero mismatches between user balances and the new ledger. No account or saved registration was deleted.
+
+## E. Test results
+
+- `npm run build`: TypeScript and Vite production build passed; staging publisher retained old hashes.
+- `npm test`: 17/17 backend tests passed, including authorization, persistence, publication timing and explicit timestamp offsets, approval privacy, idempotent awards/reversals, migration reruns and legacy balance preservation, moderation and asset status/MIME behavior.
+- `npx playwright test`: 10/10 tests passed in approximately 2.3 minutes. The responsive matrix covers 20 routes at nine viewport widths; additional tests cover all reported routes with refresh, browser history, event registration, mission enrollment/submission persistence, announcement CRUD, project approval, XP/privacy/reversal and audit UI. The spectrum checks also verify actual painted canvas pixels on desktop and reduced-motion mobile.
+- Existing spectrum tests pass for native scrolling in both directions, active chapter indicators, keyboard navigation, mobile buttons, reduced motion and teardown.
+- Axe found no serious/critical violations on six tested public surfaces. This is an automated subset, not a certification of full WCAG 2.2 AA compliance or a screen-reader audit of every admin panel.
+- `npm audit --omit=dev`: zero known production dependency vulnerabilities at verification time.
+- The public Edge audit loaded all 19 audited URLs without the reported fallback or uncaught runtime errors. A missing JavaScript URL returned 404 `text/plain`.
+
+An initial browser run found an exact-label selector issue with the new publication select. Explicit accessible names fixed it, and the complete suite then passed. No known failing automated test remains at this checkpoint.
+
+## F. Screenshots
+
+`artifacts/master/` contains 18 captures: desktop (1440×1000) and mobile (390×844) views of the public homepage, spectrum, event detail, projects, knowledge hub and PromptVerse, plus the submission and admin controls. Files with `qa` use a disposable in-memory database; they contain no real private student records. `screenshots.json` records the capture URL and zero browser runtime errors. Screenshots were visually inspected; an early capture taken before canvas paint was replaced after waiting for rendering, and native-looking new form controls were corrected to the established input system.
+
+## G. Measured performance
+
+`node scripts/performance.mjs` measured the compiled production build with an isolated in-memory catalog in Microsoft Edge/Lighthouse. Mobile uses Lighthouse's default simulated throttling; desktop uses its desktop preset. No other browser test was running during the final performance measurement.
+
+| Lab result | Mobile | Desktop |
+|---|---:|---:|
+| Performance score | 90 | 100 |
+| Accessibility score | 100 | 100 |
+| Best practices score | 100 | 100 |
+| SEO score | 66 | 66 |
+| Largest contentful paint | 3.14 s | 0.76 s |
+| Cumulative layout shift | 0 | 0 |
+| Total blocking time | 191 ms | 0 ms |
+| First contentful paint | 1.60 s | 0.43 s |
+
+The SEO score is reduced by intentionally blocked preview indexing (`noindex` and robots disallow); it is not advertised as a production SEO score. The homepage now paints its hero without waiting for account/catalog fetches. Mobile TBT improved from 260 ms in the first run to 191 ms in the final run, but normal lab variation also applies. **Mobile LCP still exceeds the 2.5-second target.** Further initial bundle/render optimization and production-network measurements remain necessary. INP requires field interaction data and was not measured; TBT is not claimed as INP.
+
+Full lab evidence is in `artifacts/master-performance.json` and `artifacts/master-lighthouse-{mobile,desktop}.json`. These measurements do not describe Cloudflare tunnel latency or guarantee real-device performance.
+
+## H. Remaining work and release dependencies
+
+The full 21-module roadmap is not complete. The audit matrix lists each gap. Principal outstanding items:
+
+1. Confirm faculty/core-team identities and authorized photos, official events, approved real projects, verified achievements, social accounts, editorial news and gallery permissions. Demonstration entries remain labeled; no proposed number is presented as a historical result.
+2. Configure permanent Node hosting, official domain/TLS, durable SQLite volume, scheduled encrypted backups with a restore drill, monitoring and an operational account-recovery process. This architecture requires persistent storage; it was not silently converted to a stateless serverless deployment.
+3. Implement verified email/account recovery and notification delivery after choosing a sender/provider. Preferences are saved, but the site does not claim to have sent email or push messages.
+4. Add secure uploads/object storage, malware and MIME checks, permission metadata and image variants for resumes, project screenshots and gallery assets. Current forms use validated links; binary uploads and interview scheduling are not implemented.
+5. Complete PromptVerse public result/winner publishing, structured judging rubrics, dispute handling and competition-specific certificate design. Current admin-reviewed submission status and XP history are private, operational workflows.
+6. Expand career-path curriculum and resource metadata; add account-synced progress and optional consent-based public profiles. Existing anonymous progress remains browser-local.
+7. Add real model-backed playground experiments only after inference, quotas and usage policy are configured. Existing prompt-building/text utilities and the curated club guide are honestly identified.
+8. Extend pagination beyond the ledger/audit panels, refine roles if club staffing requires it, add structured sharing data/per-item artwork, and perform manual screen-reader/touch/device testing. Improve mobile LCP from the measured 3.14 seconds to the requested 2.5 seconds and obtain field INP data.
+
+Temporary build asset retention prevents stale-tab failures but needs a release-retention/storage policy for long-running production deployments. Never delete hashes still referenced by deployed HTML or supported open sessions.
+
+## I. Deployment
+
+The compiled application and persistent backend run locally and are exposed through a temporary Cloudflare quick tunnel. This is a verified preview, not permanent production hosting. The tunnel requires this computer to remain online with D: connected. The exact latest verified URL is recorded below and in `.local-preview/public.json`.
+
+Verified preview: **https://overview-allen-capable-tcp.trycloudflare.com/**.
+
+The public Edge audit passed all 19 routes with no runtime errors or missing real assets. A deliberately missing module returns 404 `text/plain`; an older issued `PlatformPages-DAwZPjvz.js` still returns HTTP 200 JavaScript after rebuilds. Anonymous requests to the admin and private-project APIs return 401. Unknown pages return HTTP 404. Robots and sitemap endpoints return their expected content types. `artifacts/master-route-after.json` contains the deployed route evidence. The latest helper update retained the same URL.

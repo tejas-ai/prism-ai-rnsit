@@ -1,0 +1,848 @@
+/* PRISM / Good Company — cinematic discovery, playful spaces, useful motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy {
+    animation: hero-arrival 0.7s ease-out both;
+  }
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.65s ease,
+      transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .reveal-pending.reveal-shown {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hero-arrival {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.site-header .menu-trigger {
+  display: inline-flex;
+}
+.desktop-nav {
+  gap: 24px;
+}
+.button svg,
+.text-link svg,
+.navigation-group a svg {
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+.button:hover svg,
+.text-link:hover svg {
+  transform: translate(2px, -2px);
+}
+.discipline-strip {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #514164 transparent;
+}
+.discipline-track {
+  min-width: 100%;
+  padding-inline: 40px;
+}
+.experience .eyebrow {
+  font-size: 11px;
+}
+.experience .hero-caption > span,
+.experience .hero-caption > i {
+  font-size: 11px;
+}
+.hero h1 {
+  text-wrap: nowrap;
+}
+
+/* The discovery stage has a stable footprint; changing tabs never shifts the page. */
+
+/* Editorial variation: a lead event, two quick reads, then the creative challenge. */
+#events-preview {
+  padding-bottom: 60px;
+}
+.event-card,
+.project-card {
+  overflow: hidden;
+}
+.event-art,
+.project-visual {
+  transition: filter 0.4s ease;
+}
+.event-card:hover .event-art,
+.project-card:hover .project-visual {
+  filter: saturate(1.2) brightness(1.06);
+}
+.event-card:focus-visible,
+.project-card:focus-visible {
+  outline-offset: -4px;
+}
+.event-meta {
+  border: 0;
+}
+.event-meta span:last-child {
+  white-space: normal;
+  overflow: visible;
+  max-width: none;
+}
+.discipline-strip:focus-visible,
+.event-grid:focus-visible,
+.project-grid:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: -2px;
+}
+.collection-hint {
+  display: none;
+}
+.mission-panel {
+  background:
+    radial-gradient(ellipse at 12% 70%, #973f975e, transparent 60%),
+    linear-gradient(125deg, #28132d, #171b35);
+}
+.mission-panel .mission-copy {
+  padding-block: 48px;
+}
+.mission-art {
+  perspective: 900px;
+}
+.mission-art-label {
+  letter-spacing: 1.4px;
+}
+.projects-preview .project-visual {
+  background: radial-gradient(ellipse at 45% 25%, #423251, #14121b 80%);
+}
+.projects-preview .project-1 .project-visual {
+  background: radial-gradient(ellipse at 45% 25%, #15393e, #121b22 80%);
+}
+.projects-preview .project-2 .project-visual {
+  background: radial-gradient(ellipse at 45% 25%, #50323f, #211522 80%);
+}
+.learning-section {
+  background:
+    radial-gradient(ellipse at 5% 100%, #e8beed, transparent 60%), #d9ccfa;
+}
+.impact-section {
+  padding-block: 75px;
+}
+.impact-grid strong {
+  font-size: clamp(43px, 5vw, 67px);
+}
+
+/* An original, functional collage: each tile is a real doorway into PRISM. */
+.clubhouse {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.07fr;
+  align-items: center;
+  gap: 35px;
+  background:
+    radial-gradient(ellipse at 90% 40%, #4e337960, transparent 65%), #171220;
+  border-radius: 32px;
+  padding: 65px 60px;
+  margin-bottom: 35px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.clubhouse-copy {
+  position: relative;
+  z-index: 1;
+}
+.clubhouse h2 {
+  font-size: clamp(34px, 3.5vw, 50px);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -2.3px;
+  margin: 22px 0;
+}
+.clubhouse h2 span {
+  color: #c3a6fa;
+}
+.clubhouse-copy > p:not(.eyebrow) {
+  max-width: 430px;
+  font-size: 16px;
+  color: #c5b7d2;
+  line-height: 1.8;
+}
+.clubhouse-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+.clubhouse-actions .text-link {
+  font-size: 13px;
+  color: #d5c4ed;
+}
+.clubhouse-note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #bdaacc;
+  font-size: 12px;
+  margin-top: 20px;
+}
+.clubhouse-scene {
+  position: relative;
+  min-width: 0;
+  height: 460px;
+}
+.clubhouse-orbit {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  max-width: 100%;
+  border-radius: 50%;
+  top: 10px;
+  left: 5%;
+  background: radial-gradient(
+    circle,
+    transparent 41%,
+    #a88be811 41.5%,
+    #a88be811 42%,
+    transparent 42.5%,
+    transparent 60%,
+    #a88be811 60.5%,
+    #a88be811 61%,
+    transparent 61.5%
+  );
+}
+.clubhouse-star {
+  position: absolute;
+  font-size: 140px;
+  color: #b493ea;
+  bottom: 30px;
+  left: 5px;
+  transform: rotate(-15deg);
+  line-height: 1;
+}
+.clubhouse-sticker {
+  position: absolute;
+  right: 0;
+  top: 18px;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.5;
+  color: #241334;
+  background: #ccf58c;
+  transform: rotate(9deg);
+  padding: 13px 18px;
+  border-radius: 8px;
+  box-shadow: 0 8px 25px #0003;
+  z-index: 2;
+}
+.clubhouse-tile {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  text-decoration: none;
+  box-shadow: 0 16px 35px #08041130;
+  padding: 24px;
+  width: 53%;
+  max-width: 250px;
+  min-height: 232px;
+  border-radius: 24px;
+  color: #291839;
+  transition:
+    box-shadow 0.25s,
+    translate 0.25s;
+}
+.clubhouse-tile:hover {
+  translate: 0 -6px;
+  box-shadow: 0 22px 50px #07031055;
+}
+.clubhouse-tile:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 5px;
+}
+.clubhouse-tile strong {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin: 13px 0 18px;
+}
+.clubhouse-tile .eyebrow {
+  color: #594574;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+.tile-symbol {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #ffffff55;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.tile-action {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+  font-weight: 650;
+}
+.tile-question {
+  top: 15px;
+  left: 0;
+  background: #d4c2f7;
+  transform: rotate(-8deg);
+  z-index: 1;
+}
+.tile-build {
+  top: 105px;
+  right: 1%;
+  background: #a3e1d7;
+  transform: rotate(7deg);
+  z-index: 2;
+}
+.tile-build .eyebrow {
+  color: #315b55;
+}
+.tile-challenge {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 13px;
+  width: 78%;
+  max-width: none;
+  min-height: 0;
+  padding: 19px 22px;
+  left: 6%;
+  bottom: 6px;
+  background: #ffb8ce;
+  transform: rotate(-4deg);
+  border-radius: 18px;
+  z-index: 3;
+}
+.tile-challenge > svg {
+  flex-shrink: 0;
+}
+.tile-challenge > svg:last-child {
+  margin-left: auto;
+}
+.tile-challenge > span {
+  font-size: 15px;
+  font-weight: 700;
+}
+.tile-challenge small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+
+/* One discoverable menu, reachable with touch, mouse, or keyboard. */
+.navigation-dialog {
+  width: min(1000px, calc(100% - 40px));
+  max-width: 1000px;
+  padding: 30px 40px;
+  background:
+    radial-gradient(ellipse at 95% 0, #61488b45, transparent 55%), #17121e;
+  max-height: calc(100dvh - 48px);
+  border: 0;
+  box-shadow:
+    0 30px 100px #0009,
+    inset 0 1px #ffffff12;
+}
+.navigation-dialog::backdrop {
+  background: #06020eb5;
+  backdrop-filter: blur(12px);
+}
+.navigation-dialog .modal-header {
+  margin-bottom: 10px;
+}
+.navigation-welcome {
+  display: flex;
+  align-items: flex-end;
+  gap: 30px;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+.navigation-dialog .navigation-welcome h2 {
+  font-size: 39px;
+  letter-spacing: -1.7px;
+  line-height: 1.08;
+  margin: 0;
+}
+.navigation-welcome h2 span {
+  color: #bf9eed;
+}
+.navigation-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 17px;
+  font-size: 13px;
+  color: #e6d6f6;
+  background: #ffffff0b;
+  border: 0;
+  border-radius: 13px;
+  min-height: 48px;
+  cursor: pointer;
+}
+.navigation-search:hover {
+  background: #ffffff15;
+}
+.navigation-search kbd {
+  font-size: 10px;
+  color: #bca9ca;
+  margin-left: 15px;
+}
+.explore-navigation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+}
+.navigation-group h3 {
+  font-family: "Inter Variable", sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: #b5a2c5;
+  margin-bottom: 12px;
+}
+.navigation-group a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px;
+  margin-inline: -10px;
+  border-radius: 8px;
+  font-size: 16px;
+  color: #ede4f6;
+}
+.navigation-group a svg {
+  opacity: 0.4;
+}
+.navigation-group a:hover,
+.navigation-group a.active {
+  background: #ffffff09;
+  color: #dbbaff;
+}
+.navigation-group a:hover svg {
+  opacity: 1;
+  transform: translate(2px, -2px);
+}
+.navigation-feature {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 19px 22px;
+  border-radius: 16px;
+  margin-top: 27px;
+  background: linear-gradient(110deg, #513453, #2d2548);
+  color: #f8eaff;
+  font-size: 14px;
+}
+.navigation-feature > svg {
+  flex-shrink: 0;
+}
+.navigation-feature > svg:last-child {
+  margin-left: auto;
+}
+.navigation-feature small {
+  display: block;
+  color: #d3b6e1;
+  font-size: 12px;
+  margin-top: 4px;
+}
+.navigation-feature:hover {
+  background: linear-gradient(110deg, #664266, #403361);
+}
+
+/* Carry the same identity into the functional pages without obscuring their controls. */
+.pp-page .pp-intro {
+  position: relative;
+  isolation: isolate;
+  padding: 35px 0 44px;
+}
+.pp-page .pp-intro::before {
+  content: "";
+  position: absolute;
+  inset: -50px 0 -15px;
+  pointer-events: none;
+  z-index: -1;
+  background: radial-gradient(ellipse at 80% 10%, #6b3d7a28, transparent 65%);
+}
+.pp-page .pp-intro h1 {
+  text-wrap: balance;
+}
+.pp-page .pp-title-dot {
+  color: #ff80b6;
+}
+.pp-page .pp-filters {
+  padding-bottom: 6px;
+}
+.pp-page .pp-filters button {
+  border-radius: 12px;
+}
+.pp-page .pp-event-card,
+.pp-page .pp-project-card,
+.pp-page .pp-resource-card {
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.pp-page .pp-event-card:hover,
+.pp-page .pp-project-card:hover,
+.pp-page .pp-resource-card:hover {
+  translate: 0 -3px;
+  box-shadow: 0 16px 30px #0003;
+}
+.footer-wordmark {
+  background: linear-gradient(110deg, #a48ab5, #cfa1bc 45%, #8b79b6);
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+.footer-wordmark > span:not(.footer-asterisk),
+.footer-asterisk {
+  color: inherit;
+}
+
+@media (min-width: 1100px) {
+  #events-preview .event-grid {
+    grid-template-columns: 1.08fr 1fr;
+    gap: 20px;
+  }
+  #events-preview .event-card:first-child {
+    grid-row: span 2;
+  }
+  #events-preview .event-card:first-child .event-art {
+    height: 260px;
+  }
+  #events-preview .event-card:first-child h3 {
+    font-size: 29px;
+  }
+  #events-preview .event-card:not(:first-child) {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+  }
+  #events-preview .event-card:not(:first-child) .event-art {
+    height: 100%;
+    min-height: 260px;
+  }
+  #events-preview .event-card:not(:first-child) .art-word {
+    font-size: 22px;
+    left: 18px;
+    bottom: 28px;
+  }
+  #events-preview .event-card:not(:first-child) .art-code {
+    left: 18px;
+    font-size: 9px;
+  }
+  #events-preview .event-card:not(:first-child) .event-card-body {
+    padding: 24px;
+  }
+  #events-preview .event-card:not(:first-child) h3 {
+    font-size: 22px;
+  }
+  #events-preview .event-card:not(:first-child) .event-card-body > p {
+    font-size: 13px;
+  }
+  .projects-preview .project-card:nth-child(2) {
+    translate: 0 25px;
+  }
+  .projects-preview {
+    padding-bottom: 120px;
+  }
+}
+@media (max-width: 1150px) {
+  .desktop-nav {
+    gap: 17px;
+  }
+  .header-inner {
+    gap: 18px;
+  }
+  .clubhouse {
+    padding: 45px 35px;
+    gap: 25px;
+  }
+  .clubhouse-tile {
+    padding: 20px;
+  }
+  .clubhouse-tile strong {
+    font-size: 23px;
+  }
+}
+@media (max-width: 900px) {
+  .clubhouse {
+    grid-template-columns: 1fr;
+    padding: 45px;
+  }
+  .clubhouse-copy {
+    max-width: 560px;
+  }
+  .clubhouse h2 {
+    font-size: 45px;
+  }
+  .clubhouse-copy > p:not(.eyebrow) {
+    max-width: 500px;
+  }
+  .clubhouse-scene {
+    width: min(500px, 100%);
+    margin: 0 auto;
+  }
+  .clubhouse-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+  .navigation-dialog {
+    padding: 25px;
+  }
+  .navigation-welcome {
+    display: block;
+  }
+  .navigation-search {
+    margin-top: 20px;
+    width: 100%;
+  }
+  .navigation-search kbd {
+    margin-left: auto;
+  }
+  .explore-navigation {
+    gap: 25px;
+  }
+}
+@media (max-width: 700px) {
+  .hero h1 {
+    text-wrap: wrap;
+  }
+  .experience .hero-eyebrow {
+    font-size: 9px;
+  }
+  .experience .event-grid,
+  .experience .project-grid {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(86%, 350px);
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: #765b91 transparent;
+    padding-bottom: 18px;
+  }
+  .experience .event-card,
+  .experience .project-card {
+    scroll-snap-align: start;
+    min-width: 0;
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .experience .event-art {
+    height: 210px;
+  }
+  .experience .event-card-body,
+  .experience .project-info {
+    padding: 22px;
+  }
+  .experience .event-card h3,
+  .experience .project-info h3 {
+    font-size: 22px;
+  }
+  .experience .event-card-body > p,
+  .experience .project-info > p {
+    font-size: 13px;
+  }
+  .collection-hint {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #bdb0ca;
+    font-size: 11px;
+    margin: 0 0 15px;
+  }
+  .mission-panel .mission-copy {
+    padding: 25px 25px 32px;
+  }
+  .impact-section {
+    padding-block: 60px;
+  }
+  .clubhouse {
+    padding: 35px 25px 23px;
+    border-radius: 24px;
+    gap: 12px;
+    margin-bottom: 0;
+  }
+  .clubhouse .eyebrow {
+    font-size: 9px;
+  }
+  .clubhouse h2 {
+    font-size: 35px;
+    letter-spacing: -1.5px;
+  }
+  .clubhouse-copy > p:not(.eyebrow) {
+    font-size: 14px;
+  }
+  .clubhouse-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .clubhouse-note {
+    font-size: 11px;
+  }
+  .clubhouse-scene {
+    height: auto;
+    margin-top: 15px;
+    padding: 12px 0;
+    display: grid;
+    gap: 17px;
+  }
+  .clubhouse-tile {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    column-gap: 12px;
+    padding: 20px;
+    border-radius: 18px;
+  }
+  .clubhouse-tile strong {
+    font-size: 22px;
+    margin-top: 9px;
+    margin-bottom: 13px;
+    grid-column: 2;
+  }
+  .clubhouse-tile .eyebrow {
+    font-size: 9px;
+    grid-column: 2;
+    line-height: 1.5;
+  }
+  .tile-symbol {
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    margin-bottom: 0;
+    grid-row: 1 / 4;
+  }
+  .tile-symbol svg {
+    width: 18px;
+  }
+  .tile-action {
+    font-size: 11px;
+    gap: 5px;
+    grid-column: 2;
+  }
+  .tile-action svg {
+    width: 14px;
+  }
+  .tile-question {
+    transform: rotate(-3deg);
+  }
+  .tile-build {
+    transform: rotate(2deg);
+  }
+  .tile-challenge {
+    display: flex;
+    width: 100%;
+    padding: 16px;
+    min-height: 0;
+    flex-direction: row;
+    gap: 8px;
+    transform: rotate(-2deg);
+  }
+  .tile-challenge > span {
+    font-size: 12px;
+  }
+  .tile-challenge small {
+    font-size: 9px;
+  }
+  .tile-challenge > svg {
+    width: 20px;
+  }
+  .clubhouse-sticker,
+  .clubhouse-star {
+    display: none;
+  }
+  .navigation-dialog {
+    width: calc(100% - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 20px;
+    border-radius: 22px;
+  }
+  .navigation-dialog .navigation-welcome h2 {
+    font-size: 34px;
+  }
+  .explore-navigation {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 18px;
+  }
+  .navigation-group h3 {
+    font-size: 11px;
+    letter-spacing: 0.4px;
+    line-height: 1.5;
+    min-height: 32px;
+  }
+  .navigation-group a {
+    font-size: 14px;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .navigation-group a svg {
+    width: 13px;
+  }
+  .navigation-feature {
+    padding: 15px;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .navigation-feature small {
+    font-size: 11px;
+  }
+  .pp-page .pp-intro {
+    padding-block: 25px 30px;
+  }
+  .pp-page .pp-intro::before {
+    inset-inline: 0;
+  }
+}
+@media (max-width: 370px) {
+  .clubhouse {
+    padding-inline: 20px;
+  }
+  .clubhouse h2 {
+    font-size: 30px;
+  }
+  .clubhouse-tile {
+    padding: 15px;
+  }
+  .clubhouse-tile strong {
+    font-size: 19px;
+  }
+  .tile-action {
+    font-size: 9px;
+  }
+  .navigation-group a {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clubhouse-tile,
+  .pp-page .pp-event-card,
+  .pp-page .pp-project-card,
+  .pp-page .pp-resource-card {
+    translate: none !important;
+  }
+  .button svg,
+  .text-link svg,
+  .navigation-group a svg {
+    transition: none;
+  }
+}

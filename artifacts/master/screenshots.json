@@ -1,0 +1,26 @@
+{
+  "at": "2026-10-24T08:13:07.796Z",
+  "publicBase": "https://overview-allen-capable-tcp.trycloudflare.com",
+  "screenshots": [
+    "desktop-home",
+    "desktop-spectrum",
+    "desktop-events",
+    "desktop-projects",
+    "desktop-learn",
+    "desktop-promptverse",
+    "mobile-home",
+    "mobile-spectrum",
+    "mobile-events",
+    "mobile-projects",
+    "mobile-learn",
+    "mobile-promptverse",
+    "desktop-qa-project-submit",
+    "desktop-qa-admin-points",
+    "desktop-qa-admin-publishing",
+    "mobile-qa-project-submit",
+    "mobile-qa-admin-points",
+    "mobile-qa-admin-publishing"
+  ],
+  "errors": [],
+  "privateScreens": "Screens with qa in their name use a disposable in-memory database and contain no real student records."
+}

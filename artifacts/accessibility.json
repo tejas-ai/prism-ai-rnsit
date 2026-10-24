@@ -1,0 +1,90 @@
+[
+  {
+    "surface": "/",
+    "violations": []
+  },
+  {
+    "surface": "/about",
+    "violations": []
+  },
+  {
+    "surface": "/events",
+    "violations": []
+  },
+  {
+    "surface": "/events/agentic-ai-lab",
+    "violations": []
+  },
+  {
+    "surface": "/projects",
+    "violations": []
+  },
+  {
+    "surface": "/projects/campus-copilot",
+    "violations": []
+  },
+  {
+    "surface": "/learn",
+    "violations": []
+  },
+  {
+    "surface": "/roadmaps",
+    "violations": []
+  },
+  {
+    "surface": "/tools",
+    "violations": []
+  },
+  {
+    "surface": "/promptverse",
+    "violations": []
+  },
+  {
+    "surface": "/leaderboard",
+    "violations": []
+  },
+  {
+    "surface": "/community",
+    "violations": []
+  },
+  {
+    "surface": "/news",
+    "violations": []
+  },
+  {
+    "surface": "/gallery",
+    "violations": []
+  },
+  {
+    "surface": "/announcements",
+    "violations": []
+  },
+  {
+    "surface": "/recruitment",
+    "violations": []
+  },
+  {
+    "surface": "/playground",
+    "violations": []
+  },
+  {
+    "surface": "/profile",
+    "violations": []
+  },
+  {
+    "surface": "/admin",
+    "violations": []
+  },
+  {
+    "surface": "signup dialog",
+    "violations": []
+  },
+  {
+    "surface": "club guide",
+    "violations": []
+  },
+  {
+    "surface": "mobile menu",
+    "violations": []
+  }
+]

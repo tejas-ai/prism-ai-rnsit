@@ -1,0 +1,980 @@
+/* Native scroll chapters, connected by an optical light installation. */
+.spectrum-story.spectrum-journey {
+  --spectrum-progress: 0;
+  --spectrum-color: #baa0ff;
+  --spectrum-header-height: 88px;
+  padding: 92px 0 30px;
+  scroll-margin-top: 110px;
+  position: relative;
+}
+.spectrum-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: 42px;
+}
+.spectrum-heading .eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 500;
+  color: #bcb5cd;
+  margin-bottom: 22px;
+  gap: 10px;
+}
+.spectrum-heading-mark {
+  width: 5px;
+  height: 5px;
+  background: #cbb5ed;
+  box-shadow: 0 0 13px #a581e265;
+  transform: rotate(45deg);
+}
+.spectrum-heading h2 {
+  font-size: clamp(38px, 4.2vw, 59px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+  font-weight: 550;
+}
+.spectrum-heading h2 > span {
+  background: linear-gradient(110deg, #e8dffc, #bb9bed 50%, #e6a4d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.spectrum-heading-aside {
+  padding-bottom: 5px;
+}
+.spectrum-heading-aside p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #afa6bb;
+  margin-bottom: 23px;
+}
+.spectrum-heading-aside > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 8px;
+  letter-spacing: 1.3px;
+  color: #aa9cba;
+}
+.spectrum-heading-aside svg {
+  color: #b59dca;
+}
+.spectrum-navigation {
+  position: sticky;
+  top: var(--spectrum-header-height);
+  z-index: 25;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  min-height: 69px;
+  margin-bottom: 30px;
+  padding: 10px 5px;
+  background: #09090bed;
+  backdrop-filter: blur(18px);
+  border-top: 1px solid #ffffff0b;
+  border-bottom: 1px solid #ffffff12;
+}
+.spectrum-nav-links {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.spectrum-nav-links button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 13px 20px;
+  min-height: 46px;
+  min-width: 153px;
+  background: transparent;
+  color: #afa6bd;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    color 0.3s,
+    background 0.3s,
+    border-color 0.3s;
+}
+.spectrum-nav-links button:hover {
+  color: #f9f5ff;
+  background: #ffffff05;
+}
+.spectrum-nav-links button[aria-current="step"] {
+  color: #f0e8fa;
+  background: color-mix(in srgb, var(--spectrum-color) 7%, #101017);
+  border-color: color-mix(in srgb, var(--spectrum-color) 22%, transparent);
+}
+.spectrum-nav-number {
+  font-size: 9px;
+  color: #9887ac;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.spectrum-nav-links button[aria-current="step"] .spectrum-nav-number {
+  color: var(--spectrum-color);
+}
+.spectrum-nav-links button > svg {
+  color: #a88cba;
+}
+.spectrum-nav-links button[aria-current="step"] > svg {
+  color: var(--spectrum-color);
+}
+.spectrum-nav-light {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-left: auto;
+  opacity: 0;
+}
+.spectrum-nav-links button[aria-current="step"] .spectrum-nav-light {
+  background: var(--spectrum-color);
+  box-shadow: 0 0 12px var(--spectrum-color);
+  opacity: 1;
+}
+.spectrum-nav-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a89caf;
+  font-size: 8px;
+  letter-spacing: 1.4px;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+.spectrum-nav-hint > span {
+  width: 3px;
+  height: 3px;
+  background: var(--spectrum-color);
+  border-radius: 50%;
+}
+.spectrum-navigation-progress {
+  position: absolute;
+  height: 1px;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  transform: scaleX(var(--spectrum-progress));
+  transform-origin: left;
+  background: linear-gradient(90deg, #9139f4, #12d9ee 55%, #e339ce);
+  box-shadow: 0 0 9px #b86de45c;
+}
+.spectrum-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+.spectrum-observatory {
+  position: sticky;
+  top: calc(var(--spectrum-header-height) + 98px);
+  height: min(610px, calc(100svh - 210px));
+  min-height: 350px;
+  border: 1px solid #ae8cce23;
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 50% 20%, #3420443a, transparent 65%), #101016;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow:
+    inset 0 1px #ffffff04,
+    0 18px 55px #00000018;
+}
+.spectrum-observatory::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 1px;
+  left: 15%;
+  top: 0;
+  background: linear-gradient(90deg, transparent, #b99adf7a, transparent);
+  z-index: 2;
+}
+.spectrum-instrument-label {
+  position: absolute;
+  top: 22px;
+  left: 23px;
+  right: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  color: #9988a8;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  z-index: 2;
+  pointer-events: none;
+}
+.spectrum-live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 6px;
+  letter-spacing: 1px;
+}
+.spectrum-live i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--spectrum-color);
+  box-shadow: 0 0 10px var(--spectrum-color);
+}
+.spectrum-beam-scene {
+  position: absolute;
+  inset: 24px 0 74px;
+  width: 100%;
+}
+.spectrum-beam-scene canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.spectrum-observatory-caption {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 21px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff0b;
+}
+.spectrum-signal-icon {
+  width: 33px;
+  height: 33px;
+  border: 1px solid #a88cba26;
+  background: #b685d70a;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--spectrum-color);
+}
+.spectrum-observatory-caption > div:nth-child(2) {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.spectrum-observatory-caption > div > span {
+  font-size: 6px;
+  letter-spacing: 1.2px;
+  color: #9a85a9;
+}
+.spectrum-observatory-caption strong {
+  color: #ccb9d9;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+}
+.spectrum-signal-index {
+  margin-left: auto;
+  color: var(--spectrum-color);
+  font-size: 21px;
+  font-family: var(--font-heading);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.spectrum-signal-index small {
+  font-size: 9px;
+  color: #85738e;
+}
+.spectrum-observatory-corner {
+  position: absolute;
+  right: 11px;
+  bottom: 10px;
+  width: 5px;
+  height: 5px;
+  border-right: 1px solid #b39ac84d;
+  border-bottom: 1px solid #b39ac84d;
+}
+.spectrum-chapters {
+  position: relative;
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+}
+.spectrum-chapters::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  bottom: 32px;
+  left: -33px;
+  width: 1px;
+  background: linear-gradient(180deg, #aa85ee60, #12d9ee4a 50%, #e339ce55);
+}
+.spectrum-chapters::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: -34px;
+  width: 3px;
+  height: calc(100% - 64px);
+  background: linear-gradient(180deg, #c09aff90, #64d5e9b0 50%, #f59cddb0);
+  transform: scaleY(var(--spectrum-progress));
+  transform-origin: top;
+  filter: blur(1px);
+  pointer-events: none;
+}
+.spectrum-scroll-light {
+  position: absolute;
+  top: calc(35px + var(--spectrum-travel, 0px));
+  left: -35px;
+  width: 5px;
+  height: 55px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--spectrum-color) 30%,
+    #f3eaff 50%,
+    var(--spectrum-color) 70%,
+    transparent
+  );
+  box-shadow: 0 0 14px
+    color-mix(in srgb, var(--spectrum-color) 40%, transparent);
+  opacity: 0.7;
+  z-index: 1;
+  pointer-events: none;
+}
+.spectrum-chapter {
+  position: relative;
+  border: 1px solid #ffffff0b;
+  border-radius: 14px;
+  padding: 25px 30px 26px;
+  background: linear-gradient(135deg, #17141e77, #12101766);
+  scroll-margin-top: 180px;
+  min-width: 0;
+  transition:
+    border-color 0.5s ease,
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+  isolation: isolate;
+}
+.spectrum-chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at 0% 0%,
+    var(--chapter-glow),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.55s ease;
+  z-index: -1;
+  pointer-events: none;
+}
+.spectrum-chapter.is-active {
+  border-color: color-mix(in srgb, var(--chapter-color) 27%, transparent);
+  box-shadow:
+    inset 0 1px #ffffff03,
+    0 6px 38px #0000000d;
+}
+.spectrum-chapter.is-active::before {
+  opacity: 1;
+}
+.spectrum-chapter-node {
+  position: absolute;
+  top: 31px;
+  left: -38px;
+  height: 9px;
+  width: 9px;
+  border: 1px solid #a38aba6b;
+  border-radius: 50%;
+  background: #0e0b15;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.spectrum-chapter-node i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a190ad;
+  transition: background 0.4s;
+}
+.spectrum-chapter.is-active .spectrum-chapter-node {
+  border-color: var(--chapter-color);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--chapter-color) 9%, transparent),
+    0 0 20px color-mix(in srgb, var(--chapter-color) 40%, transparent);
+}
+.spectrum-chapter.is-active .spectrum-chapter-node i {
+  background: var(--chapter-color);
+}
+.spectrum-chapter-connector {
+  position: absolute;
+  left: -29px;
+  width: 28px;
+  top: 35px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--chapter-color), transparent);
+  opacity: 0.14;
+  transition: opacity 0.5s;
+}
+.spectrum-chapter.is-active .spectrum-chapter-connector {
+  opacity: 0.6;
+}
+.spectrum-chapter-topline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  color: #7f6e8b;
+}
+.spectrum-chapter-identity {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c7bacf;
+}
+.spectrum-chapter-identity > span {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: #a38ab5;
+  margin-right: 4px;
+}
+.spectrum-chapter-identity svg {
+  color: #a88abd;
+}
+.spectrum-chapter.is-active .spectrum-chapter-identity > span,
+.spectrum-chapter.is-active .spectrum-chapter-identity svg {
+  color: var(--chapter-color);
+}
+.spectrum-chapter-kicker {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #b5a0c5;
+  margin-top: 26px;
+}
+.spectrum-chapter h3 {
+  font-size: clamp(28px, 2.65vw, 38px);
+  font-weight: 550;
+  letter-spacing: -1.3px;
+  line-height: 1.16;
+  margin-top: 13px;
+}
+.spectrum-chapter h3 > span {
+  display: block;
+}
+.spectrum-chapter h3 > span:last-child {
+  color: #b4a6bf;
+  transition: color 0.5s;
+}
+.spectrum-chapter.is-active h3 > span:last-child {
+  color: var(--chapter-color);
+}
+.spectrum-chapter-copy {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #b9aec3;
+  margin-top: 18px;
+  max-width: 450px;
+}
+.spectrum-chapter-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 23px;
+}
+.spectrum-action-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  min-height: 45px;
+  border: 1px solid #eae3f0;
+  background: #eae3f0;
+  border-radius: 7px;
+  padding: 12px 16px;
+  color: #17111e;
+  font-size: 12px;
+  font-weight: 500;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+.spectrum-chapter.is-active .spectrum-action-primary {
+  color: #17111e;
+  background: #f0eaf8;
+  border-color: #f0eaf8;
+}
+.spectrum-action-primary:hover {
+  background: #fff;
+  transform: translateY(-2px);
+  border-color: #ffffff40;
+}
+.spectrum-chapter.is-active .spectrum-action-primary:hover {
+  background: #fff;
+  border-color: #fff;
+}
+.spectrum-action-primary svg,
+.spectrum-action-secondary svg {
+  transition: transform 0.25s;
+}
+.spectrum-action-primary:hover svg,
+.spectrum-action-secondary:hover svg {
+  transform: translate(2px, -2px);
+}
+.spectrum-action-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  line-height: 1.6;
+  min-height: 44px;
+  color: #c8b9d3;
+}
+.spectrum-action-secondary:hover {
+  color: #fff;
+}
+.spectrum-chapter-tag {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 7px;
+  letter-spacing: 1.1px;
+  color: #a38bb1;
+  margin-top: 21px;
+}
+.spectrum-chapter-tag > span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--chapter-color);
+  opacity: 0.7;
+}
+.spectrum-endnote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 34px;
+  padding-top: 20px;
+  border-top: 1px solid #ffffff0a;
+  color: #b3a0c0;
+}
+.spectrum-endnote > span:first-child {
+  font-size: 8px;
+  letter-spacing: 1.4px;
+}
+.spectrum-endnote > span:last-child {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  font-size: 10px;
+  color: #9e8bac;
+}
+
+@media (min-width: 1600px) {
+  .spectrum-chapter {
+    padding: 30px 36px;
+  }
+  .spectrum-chapter h3 {
+    font-size: 37px;
+  }
+  .spectrum-chapter-copy {
+    font-size: 13px;
+  }
+}
+@media (max-width: 1100px) {
+  .spectrum-layout {
+    gap: 45px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .spectrum-chapters::before {
+    left: -23px;
+  }
+  .spectrum-chapters::after {
+    left: -24px;
+  }
+  .spectrum-scroll-light {
+    left: -25px;
+  }
+  .spectrum-chapter-node {
+    left: -28px;
+  }
+  .spectrum-chapter-connector {
+    left: -19px;
+    width: 18px;
+  }
+  .spectrum-chapter {
+    padding: 24px;
+  }
+  .spectrum-heading h2 {
+    font-size: 48px;
+  }
+  .spectrum-observatory-caption {
+    left: 18px;
+    right: 18px;
+    gap: 9px;
+  }
+  .spectrum-observatory-caption strong {
+    font-size: 7px;
+    letter-spacing: 0.3px;
+  }
+  .spectrum-observatory-caption > div > span {
+    font-size: 5px;
+    letter-spacing: 0.7px;
+  }
+  .spectrum-instrument-label {
+    left: 19px;
+    right: 19px;
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+  .spectrum-live {
+    font-size: 5px;
+  }
+  .spectrum-signal-index {
+    font-size: 18px;
+  }
+  .spectrum-chapter-actions {
+    gap: 4px 16px;
+  }
+}
+@media (max-width: 850px) {
+  .spectrum-story.spectrum-journey {
+    padding-top: 67px;
+  }
+  .spectrum-heading h2 {
+    font-size: 42px;
+    letter-spacing: -1.7px;
+  }
+  .spectrum-heading-aside p {
+    font-size: 11px;
+  }
+  .spectrum-heading-aside > span {
+    font-size: 6px;
+    letter-spacing: 0.6px;
+  }
+  .spectrum-nav-hint {
+    display: none;
+  }
+  .spectrum-nav-links {
+    width: 100%;
+    gap: 6px;
+  }
+  .spectrum-nav-links button {
+    flex: 1;
+    min-width: 0;
+    justify-content: center;
+  }
+  .spectrum-nav-light {
+    margin-left: 3px;
+  }
+  .spectrum-layout {
+    gap: 34px;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+  .spectrum-chapters::before {
+    left: -18px;
+  }
+  .spectrum-chapters::after {
+    left: -19px;
+  }
+  .spectrum-scroll-light {
+    left: -20px;
+  }
+  .spectrum-chapter-node {
+    left: -23px;
+  }
+  .spectrum-chapter-connector {
+    left: -14px;
+    width: 13px;
+  }
+  .spectrum-chapter {
+    padding: 23px 21px;
+  }
+  .spectrum-chapter h3 {
+    font-size: 27px;
+    letter-spacing: -0.9px;
+  }
+  .spectrum-chapter-copy {
+    font-size: 13px;
+  }
+  .spectrum-chapter-kicker {
+    font-size: 7px;
+    letter-spacing: 0.9px;
+  }
+  .spectrum-signal-icon {
+    display: none;
+  }
+  .spectrum-instrument-label {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .spectrum-story.spectrum-journey {
+    --spectrum-header-height: 76px;
+    padding-top: 58px;
+  }
+  .spectrum-heading {
+    display: block;
+    margin-bottom: 27px;
+  }
+  .spectrum-heading .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    margin-bottom: 19px;
+  }
+  .spectrum-heading h2 {
+    font-size: clamp(36px, 8.8vw, 49px);
+    letter-spacing: -1.8px;
+  }
+  .spectrum-heading-aside {
+    margin-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 0;
+  }
+  .spectrum-heading-aside p {
+    font-size: 11px;
+    margin: 0;
+    line-height: 1.8;
+  }
+  .spectrum-heading-aside > span {
+    display: none;
+  }
+  .spectrum-navigation {
+    min-height: 61px;
+    margin-bottom: 23px;
+    padding: 8px 0;
+    gap: 0;
+  }
+  .spectrum-nav-links {
+    gap: 5px;
+  }
+  .spectrum-nav-links button {
+    padding: 11px 8px;
+    min-height: 44px;
+    gap: 7px;
+    font-size: 11px;
+  }
+  .spectrum-nav-links button > svg {
+    display: none;
+  }
+  .spectrum-nav-number {
+    font-size: 8px;
+  }
+  .spectrum-nav-light {
+    margin: 0 0 0 3px;
+    width: 3px;
+    height: 3px;
+  }
+  .spectrum-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  .spectrum-observatory {
+    position: relative;
+    top: auto;
+    width: 100%;
+    height: 290px;
+    min-height: 0;
+    border-radius: 13px;
+  }
+  .spectrum-beam-scene {
+    inset: 5px 0 41px;
+  }
+  .spectrum-instrument-label {
+    flex-direction: row;
+    left: 18px;
+    right: 18px;
+    top: 15px;
+    font-size: 6px;
+    letter-spacing: 0.9px;
+  }
+  .spectrum-live {
+    font-size: 5px;
+  }
+  .spectrum-observatory-caption {
+    bottom: 13px;
+    left: 18px;
+    right: 18px;
+    padding-top: 12px;
+  }
+  .spectrum-observatory-caption > div > span {
+    display: none;
+  }
+  .spectrum-observatory-caption strong {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+  }
+  .spectrum-signal-index {
+    font-size: 17px;
+    line-height: 1;
+  }
+  .spectrum-signal-index small {
+    font-size: 8px;
+  }
+  .spectrum-observatory-corner {
+    bottom: 7px;
+    right: 7px;
+  }
+  .spectrum-chapters {
+    width: 100%;
+    gap: 17px;
+    padding-left: 18px;
+  }
+  .spectrum-chapters::before {
+    left: 3px;
+    top: 30px;
+    bottom: 30px;
+  }
+  .spectrum-chapters::after {
+    left: 2px;
+    height: calc(100% - 60px);
+    top: 30px;
+  }
+  .spectrum-scroll-light {
+    left: 1px;
+  }
+  .spectrum-chapter-node {
+    left: -20px;
+    top: 26px;
+    width: 8px;
+    height: 8px;
+  }
+  .spectrum-chapter-connector {
+    left: -12px;
+    width: 11px;
+    top: 30px;
+  }
+  .spectrum-chapter {
+    padding: 22px 22px 23px;
+    border-radius: 11px;
+    scroll-margin-top: 155px;
+  }
+  .spectrum-chapter-topline {
+    gap: 15px;
+  }
+  .spectrum-chapter-topline > svg {
+    width: 14px;
+  }
+  .spectrum-chapter-identity {
+    font-size: 11px;
+    gap: 9px;
+  }
+  .spectrum-chapter-identity > span {
+    font-size: 8px;
+    margin-right: 1px;
+  }
+  .spectrum-chapter-identity svg {
+    width: 14px;
+  }
+  .spectrum-chapter-kicker {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 23px;
+  }
+  .spectrum-chapter h3 {
+    font-size: clamp(25px, 6.4vw, 33px);
+    line-height: 1.16;
+    letter-spacing: -1px;
+    margin-top: 12px;
+  }
+  .spectrum-chapter-copy {
+    font-size: 13px;
+    line-height: 1.85;
+    margin-top: 17px;
+  }
+  .spectrum-chapter-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-top: 21px;
+  }
+  .spectrum-action-primary {
+    font-size: 11px;
+    padding-inline: 14px;
+    min-height: 44px;
+    gap: 12px;
+  }
+  .spectrum-action-secondary {
+    font-size: 11px;
+    min-height: 40px;
+  }
+  .spectrum-chapter-tag {
+    font-size: 7px;
+    letter-spacing: 0.7px;
+    margin-top: 16px;
+    line-height: 1.8;
+  }
+  .spectrum-endnote {
+    margin-top: 25px;
+    padding-top: 18px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .spectrum-endnote > span:first-child {
+    font-size: 6px;
+    letter-spacing: 1.2px;
+  }
+  .spectrum-endnote > span:last-child {
+    font-size: 9px;
+  }
+}
+@media (max-width: 370px) {
+  .spectrum-nav-links button {
+    font-size: 10px;
+    gap: 5px;
+    padding-inline: 6px;
+  }
+  .spectrum-nav-light {
+    display: none;
+  }
+  .spectrum-chapter {
+    padding: 20px 17px;
+  }
+  .spectrum-chapter h3 {
+    font-size: 24px;
+  }
+  .spectrum-chapter-tag {
+    font-size: 6px;
+    letter-spacing: 0.3px;
+  }
+}
+@media (max-height: 700px) and (min-width: 701px) {
+  .spectrum-observatory {
+    height: 390px;
+    min-height: 0;
+    top: calc(var(--spectrum-header-height) + 80px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spectrum-chapter,
+  .spectrum-chapter::before,
+  .spectrum-chapter-node,
+  .spectrum-action-primary,
+  .spectrum-action-secondary {
+    transition: none;
+  }
+  .spectrum-action-primary:hover {
+    transform: none;
+  }
+}

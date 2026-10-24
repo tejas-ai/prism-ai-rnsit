@@ -1,0 +1,122 @@
+{
+  "url": "https://cant-controversy-increase-computing.trycloudflare.com",
+  "verifiedAt": "2026-10-20T15:40:11.843Z",
+  "results": [
+    {
+      "homeStatus": 200,
+      "title": "PRISM AI — Explore. Innovate. Impact.",
+      "heading": "Stay curious.\nBuild what’s\nnext.✳"
+    },
+    {
+      "journeyTabs": "passed",
+      "navigationDialog": "passed"
+    },
+    {
+      "path": "/",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/events",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/projects",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/learn",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/promptverse",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/community",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/profile",
+      "width": 390,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/about",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/events",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/projects",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/learn",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/promptverse",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/community",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "path": "/profile",
+      "width": 1440,
+      "status": 200,
+      "overflow": false
+    },
+    {
+      "health": 200,
+      "session": 200,
+      "signedOutGuard": 401,
+      "originGuard": 403
+    },
+    {
+      "localPreviewApi": 200
+    }
+  ],
+  "errors": [],
+  "failures": []
+}

@@ -1,0 +1,163 @@
+{
+  "at": "2026-10-24T07:35:41.849Z",
+  "base": "https://overview-allen-capable-tcp.trycloudflare.com",
+  "routes": [
+    {
+      "path": "/",
+      "httpStatus": 200,
+      "heading": "Stay curious.\nBuild what’s\nnext.✳",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/about",
+      "httpStatus": 200,
+      "heading": "Many minds. One brighter future.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/events",
+      "httpStatus": 200,
+      "heading": "Where curiosity meets action.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/projects",
+      "httpStatus": 200,
+      "heading": "Less hypothetical. More built.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/learn",
+      "httpStatus": 200,
+      "heading": "Your curiosity. A clear direction.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/promptverse",
+      "httpStatus": 200,
+      "heading": "One mission. Infinite approaches.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/roadmaps",
+      "httpStatus": 200,
+      "heading": "Find your next version.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/community",
+      "httpStatus": 200,
+      "heading": "Find your kind of curious.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/tools",
+      "httpStatus": 200,
+      "heading": "A new tool. A new possibility.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/announcements",
+      "httpStatus": 200,
+      "heading": "Good things on the horizon.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/recruitment",
+      "httpStatus": 200,
+      "heading": "Bring your kind of brilliant.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/news",
+      "httpStatus": 200,
+      "heading": "Keep your perspective ahead.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/gallery",
+      "httpStatus": 200,
+      "heading": "Moments that make a movement.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/playground",
+      "httpStatus": 200,
+      "heading": "A little room to experiment.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/leaderboard",
+      "httpStatus": 200,
+      "heading": "Curiosity has its rewards.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/admin",
+      "httpStatus": 200,
+      "heading": "Make the next chapter happen.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/profile",
+      "httpStatus": 200,
+      "heading": "A place for your progress.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/events/agentic-ai-lab",
+      "httpStatus": 200,
+      "heading": "Build your first AI agent.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    },
+    {
+      "path": "/projects/campus-copilot",
+      "httpStatus": 200,
+      "heading": "Campus Copilot.",
+      "fallback": false,
+      "errors": [],
+      "badAssets": []
+    }
+  ],
+  "missingAsset": {
+    "status": 404,
+    "contentType": "text/plain; charset=utf-8",
+    "bodyPrefix": "Asset not found. Refresh the page to load the current build."
+  }
+}
