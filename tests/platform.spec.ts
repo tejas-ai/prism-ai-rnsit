@@ -22,13 +22,26 @@ function spectrumNavigation(page: Page) {
   });
 }
 async function expectPaintedSpectrum(page: Page) {
-  await page.locator('.spectrum-observatory').evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
-  await expect.poll(() => page.locator('.spectrum-beam-scene canvas').evaluate((element: HTMLCanvasElement) => {
-    const pixels = element.getContext('2d')!.getImageData(0, 0, element.width, element.height).data;
-    let painted = 0;
-    for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 20) painted++;
-    return painted;
-  })).toBeGreaterThan(100);
+  await page
+    .locator(".spectrum-observatory")
+    .evaluate((element) =>
+      element.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+  await expect
+    .poll(() =>
+      page
+        .locator(".spectrum-beam-scene canvas")
+        .evaluate((element: HTMLCanvasElement) => {
+          const pixels = element
+            .getContext("2d")!
+            .getImageData(0, 0, element.width, element.height).data;
+          let painted = 0;
+          for (let index = 3; index < pixels.length; index += 4)
+            if (pixels[index] > 20) painted++;
+          return painted;
+        }),
+    )
+    .toBeGreaterThan(100);
 }
 
 const paths = [
@@ -220,12 +233,9 @@ test("administrator can publish, update and delete an announcement", async ({
   await page
     .getByLabel("Publication", { exact: true })
     .selectOption("published");
-  await page.getByLabel("Additional fields (JSON)").fill(
-    JSON.stringify({
-      demo: false,
-      date: new Date().toISOString().slice(0, 10),
-    }),
-  );
+  await page
+    .getByLabel("Announcement date", { exact: true })
+    .fill(new Date().toISOString().slice(0, 10));
   await page.getByRole("button", { name: "Save content", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: title, exact: true }),
@@ -298,10 +308,9 @@ test("dialogs, mobile navigation, URL filters and reduced motion", async ({
   ).toHaveAttribute("aria-pressed", "true");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Open menu", exact: true }).click();
-  await page
-    .getByRole("navigation", { name: "Explore navigation" })
-    .getByRole("link", { name: "Community", exact: true })
-    .click();
+  const mobileNav = page.getByRole("navigation", { name: "Explore navigation" });
+  await mobileNav.getByText("Find your people", { exact: true }).click();
+  await mobileNav.getByRole("link", { name: "Community", exact: true }).click();
   await expect(page).toHaveURL(/community/);
   await expect(
     page.getByRole("navigation", { name: "Explore navigation" }),
@@ -408,11 +417,13 @@ test("discovery paths work with a keyboard and navigation returns focus", async 
   await page.setViewportSize({ width: 390, height: 844 });
   const menu = page.getByRole("button", { name: "Open menu", exact: true });
   await menu.click();
-  await expect(
-    page
-      .getByRole("navigation", { name: "Explore navigation" })
-      .getByRole("link"),
-  ).toHaveCount(15);
+  const mobileNav = page.getByRole("navigation", { name: "Explore navigation" });
+  // All 15 routes remain present, but accordion links become available
+  // to assistive technology only after the corresponding group is expanded.
+  await expect(mobileNav.locator("a")).toHaveCount(15);
+  await expect(mobileNav.getByRole("link")).toHaveCount(0);
+  await mobileNav.getByText("Find your people", { exact: true }).click();
+  await expect(mobileNav.getByRole("link")).toHaveCount(5);
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
   await menu.click();

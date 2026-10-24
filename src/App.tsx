@@ -28,7 +28,8 @@ import {
 import Home from "./Home";
 import { api } from "./api";
 import { PlatformContext } from "./context";
-const PlatformPages = lazy(() => import("./pages/PlatformPages"));
+import { loadPlatformPages } from "./loadPlatformPages";
+const PlatformPages = lazy(loadPlatformPages);
 const emptyContent = {
   events: [],
   projects: [],
@@ -90,6 +91,23 @@ const navigationGroups = [
       ["My space", "/profile"],
     ],
   },
+];
+
+const footerGroups = [
+  { title: "Explore", links: [
+    ["About PRISM AI", "/about"], ["Events & workshops", "/events"],
+    ["The project lab", "/projects"], ["PromptVerse", "/promptverse"],
+    ["Digital gallery", "/gallery"],
+  ] },
+  { title: "Keep growing", links: [
+    ["Knowledge hub", "/learn"], ["Career roadmaps", "/roadmaps"],
+    ["AI tools", "/tools"], ["News & research", "/news"],
+    ["AI playground", "/playground"],
+  ] },
+  { title: "Find your people", links: [
+    ["Community", "/community"], ["Leaderboard", "/leaderboard"],
+    ["Join the team", "/recruitment"], ["Announcements", "/announcements"],
+  ] },
 ];
 
 function Brand({ footer = false }: { footer?: boolean }) {
@@ -808,7 +826,7 @@ function Platform() {
               </h2>
               <button
                 className="navigation-search"
-                onClick={() => openDialog("search")}
+                onClick={() => { setMenu(false); openDialog("search"); }}
               >
                 <Search size={18} />
                 <span>Find something good</span>
@@ -826,6 +844,20 @@ function Platform() {
                     </NavLink>
                   ))}
                 </div>
+              ))}
+            </nav>
+            <nav className="mobile-explore-navigation" aria-label="Explore navigation">
+              {navigationGroups.map((group) => (
+                <details key={group.title}>
+                  <summary>{group.title} <ChevronDown size={18} aria-hidden="true" /></summary>
+                  <div className="mobile-menu-links">
+                    {group.links.map(([title, to]) => (
+                      <NavLink key={to} to={to} onClick={() => setMenu(false)}>
+                        {title}<ArrowUpRight size={15} aria-hidden="true" />
+                      </NavLink>
+                    ))}
+                  </div>
+                </details>
               ))}
             </nav>
             <button
@@ -934,50 +966,34 @@ function Platform() {
               </div>
             </div>
             <div className="footer-links">
-              <div>
-                <h3>EXPLORE</h3>
-                {[
-                  ["About PRISM AI", "/about"],
-                  ["Events & workshops", "/events"],
-                  ["The project lab", "/projects"],
-                  ["PromptVerse", "/promptverse"],
-                  ["Digital gallery", "/gallery"],
-                ].map(([t, p]) => (
-                  <Link key={p} to={p}>
-                    {t}
-                  </Link>
-                ))}
-              </div>
-              <div>
-                <h3>KEEP GROWING</h3>
-                {[
-                  ["Knowledge hub", "/learn"],
-                  ["Career roadmaps", "/roadmaps"],
-                  ["AI tools", "/tools"],
-                  ["News & research", "/news"],
-                  ["AI playground", "/playground"],
-                ].map(([t, p]) => (
-                  <Link key={p} to={p}>
-                    {t}
-                  </Link>
-                ))}
-              </div>
-              <div>
-                <h3>FIND YOUR PEOPLE</h3>
-                {[
-                  ["Community", "/community"],
-                  ["Leaderboard", "/leaderboard"],
-                  ["Join the team", "/recruitment"],
-                  ["Announcements", "/announcements"],
-                ].map(([t, p]) => (
-                  <Link key={p} to={p}>
-                    {t}
-                  </Link>
-                ))}
-                <button onClick={() => openDialog("subscribe")}>
-                  Stay in the loop <ArrowUpRight size={13} />
-                </button>
-              </div>
+              {footerGroups.map((group) => (
+                <div key={group.title}>
+                  <h3>{group.title.toUpperCase()}</h3>
+                  {group.links.map(([title, to]) => (
+                    <Link key={to} to={to}>{title}</Link>
+                  ))}
+                  {group.title === "Find your people" && (
+                    <button onClick={() => openDialog("subscribe")}>
+                      Stay in the loop <ArrowUpRight size={13} />
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div className="mobile-footer-links" aria-label="Footer navigation">
+              {footerGroups.map((group) => (
+                <details key={group.title}>
+                  <summary>{group.title}<ChevronDown size={18} aria-hidden="true" /></summary>
+                  <div>
+                    {group.links.map(([title, to]) => (
+                      <Link key={to} to={to}>{title}</Link>
+                    ))}
+                    {group.title === "Find your people" && (
+                      <button onClick={() => openDialog("subscribe")}>Stay in the loop <ArrowUpRight size={14}/></button>
+                    )}
+                  </div>
+                </details>
+              ))}
             </div>
           </div>
           <div className="footer-wordmark" aria-hidden="true">

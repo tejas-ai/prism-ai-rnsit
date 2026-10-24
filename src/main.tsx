@@ -7,10 +7,17 @@ import "./cinematic.css";
 import "./experience.css";
 import "./spectrum.css";
 import "./workflows.css";
-ReactDOM.createRoot(document.getElementById("root")!).render(
+import "./mobile-polish.css";
+const root = document.getElementById("root")!;
+const application = (
   <React.StrictMode>
     <BrowserRouter>
       <App />
     </BrowserRouter>
-  </React.StrictMode>,
+  </React.StrictMode>
 );
+if (root.dataset.prerendered === "true")
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => ReactDOM.hydrateRoot(root, application)),
+  );
+else ReactDOM.createRoot(root).render(application);

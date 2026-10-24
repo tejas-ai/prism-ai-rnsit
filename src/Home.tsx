@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   ArrowRight,
   ChevronRight,
+  ChevronLeft,
   Sparkles,
   Code2,
   Cpu,
@@ -96,6 +97,20 @@ function Art({ variant = 0 }: { variant?: number }) {
 export default function Home() {
   const { content, openAuth, user } = usePlatform();
   const root = useRef<HTMLDivElement>(null);
+  const projectCarouselRef = useRef<HTMLDivElement>(null);
+  const [activeProject, setActiveProject] = useState(0);
+  const moveProject = (direction: number) => {
+    const track = projectCarouselRef.current;
+    if (!track) return;
+    const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-card"));
+    if (!cards.length) return;
+    const nearest = cards.reduce((closest, card, index) =>
+      Math.abs(card.getBoundingClientRect().left - track.getBoundingClientRect().left) < Math.abs(cards[closest].getBoundingClientRect().left - track.getBoundingClientRect().left)
+        ? index : closest, 0);
+    const next = Math.max(0, Math.min(cards.length - 1, nearest + direction));
+    track.scrollTo({ left: track.scrollLeft + cards[next].getBoundingClientRect().left - track.getBoundingClientRect().left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    setActiveProject(next);
+  };
   useCinematicMotion(root);
   const events = (content.events || [])
     .filter((event: any) => ["upcoming", "ongoing"].includes(event.status))
@@ -409,9 +424,19 @@ export default function Home() {
         </p>
         <div
           className="project-grid"
+          ref={projectCarouselRef}
+          onScroll={(event) => {
+            const track = event.currentTarget;
+            const cards = Array.from(track.querySelectorAll<HTMLElement>(".project-card"));
+            if (!cards.length) return;
+            const nearest = cards.reduce((closest, card, index) =>
+              Math.abs(card.getBoundingClientRect().left - track.getBoundingClientRect().left) < Math.abs(cards[closest].getBoundingClientRect().left - track.getBoundingClientRect().left)
+                ? index : closest, 0);
+            setActiveProject(nearest);
+          }}
           tabIndex={0}
           role="region"
-          aria-label="Featured projects"
+          aria-label="Featured projects carousel"
         >
           {projects.map((project: any, i: number) => (
             <Link
@@ -494,6 +519,26 @@ export default function Home() {
             </Link>
           ))}
         </div>
+        {projects.length > 1 && (
+          <div className="project-carousel-controls" aria-label="Featured project carousel controls">
+            <span className="project-carousel-count" aria-live="polite">{activeProject + 1} / {projects.length}</span>
+            <div className="project-carousel-dots" role="group" aria-label="Choose a project">
+              {projects.map((project: any, index: number) => (
+                <button key={project.id} type="button" aria-label={`Show project ${index + 1}: ${project.title}`}
+                  aria-current={activeProject === index ? "true" : undefined}
+                  onClick={() => {
+                    const card = projectCarouselRef.current?.querySelectorAll<HTMLElement>(".project-card")[index];
+                    if (card) projectCarouselRef.current?.scrollTo({left: projectCarouselRef.current.scrollLeft + card.getBoundingClientRect().left - projectCarouselRef.current.getBoundingClientRect().left, behavior: "smooth"});
+                    setActiveProject(index);
+                  }} />
+              ))}
+            </div>
+            <div className="project-carousel-arrows">
+              <button type="button" onClick={() => moveProject(-1)} disabled={activeProject === 0} aria-label="Previous project"><ChevronLeft size={19}/></button>
+              <button type="button" onClick={() => moveProject(1)} disabled={activeProject >= projects.length - 1} aria-label="Next project"><ChevronRight size={19}/></button>
+            </div>
+          </div>
+        )}
         {content.demo && projects.length > 0 && (
           <p className="quiet-note">
             Concept project showcases. Club submissions will appear here after
