@@ -26,7 +26,7 @@ function isAutomatedTestBypass(): boolean {
   }
 }
 
-// Non-WebGL / context-lost accessible vector fallback
+// Section B: Studio Glass Look SVG Poster Fallback
 function PrismFallbackSVG({ progress }: { progress: number }) {
   const pNorm = Math.min(1.0, Math.max(0.0, progress / 100));
   return (
@@ -36,83 +36,129 @@ function PrismFallbackSVG({ progress }: { progress: number }) {
         style={{ width: "100%", height: "100%", maxHeight: "80vh" }}
       >
         <defs>
-          <linearGradient id="fallback-floor" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#080410" stopOpacity="0.8" />
+          {/* Lit Horizon Band behind the prism */}
+          <linearGradient id="fallback-horizon" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#cfc4ff" stopOpacity="0.45" />
+            <stop offset="60%" stopColor="#a855ff" stopOpacity="0.20" />
             <stop offset="100%" stopColor="#05030a" stopOpacity="0" />
           </linearGradient>
-          <radialGradient id="fallback-shadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#000000" stopOpacity="0.9" />
-            <stop offset="50%" stopColor="#05020c" stopOpacity="0.5" />
+
+          {/* Lit Floor Pool */}
+          <radialGradient id="fallback-floor-pool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#281a42" stopOpacity="0.75" />
+            <stop offset="45%" stopColor="#150d26" stopOpacity="0.45" />
             <stop offset="100%" stopColor="#05030a" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="fallback-glass-left" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#1e1035" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#07030e" stopOpacity="0.98" />
+
+          {/* Contact Shadow */}
+          <radialGradient id="fallback-shadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#000000" stopOpacity="0.95" />
+            <stop offset="40%" stopColor="#05020c" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#05030a" stopOpacity="0" />
+          </radialGradient>
+
+          {/* Transparent Glass Face Gradients */}
+          <linearGradient id="fallback-glass-front" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#f3edff" stopOpacity="0.22" />
+            <stop offset="40%" stopColor="#9b85c8" stopOpacity="0.10" />
+            <stop offset="100%" stopColor="#48336d" stopOpacity="0.18" />
           </linearGradient>
-          <linearGradient id="fallback-glass-right" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#281545" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#090412" stopOpacity="0.98" />
+          <linearGradient id="fallback-glass-side" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#e2d8fa" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#281845" stopOpacity="0.12" />
           </linearGradient>
+
+          {/* Thick Incident White Beam with Taper */}
           <linearGradient id="fallback-beam" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.1" />
+            <stop offset="25%" stopColor="#ffffff" stopOpacity="0.95" />
+            <stop offset="85%" stopColor="#ffffff" stopOpacity="0.98" />
             <stop offset="100%" stopColor="#ffffff" stopOpacity="0.9" />
+          </linearGradient>
+
+          {/* Internal Rainbow Path Gradient */}
+          <linearGradient id="fallback-rainbow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="20%" stopColor="#ff5fd2" />
+            <stop offset="45%" stopColor="#ffd84a" />
+            <stop offset="70%" stopColor="#4be38a" />
+            <stop offset="90%" stopColor="#35c9ff" />
+            <stop offset="100%" stopColor="#a957ff" />
           </linearGradient>
         </defs>
 
-        {/* Glossy Floor & Feathered Shadow */}
-        <ellipse cx="400" cy="450" rx="340" ry="110" fill="url(#fallback-floor)" />
-        <ellipse cx="400" cy="430" rx="140" ry="38" fill="url(#fallback-shadow)" />
+        {/* Lit Horizon Band */}
+        <ellipse cx="400" cy="310" rx="360" ry="140" fill="url(#fallback-horizon)" />
 
-        {/* Incident White Beam entering left */}
+        {/* Lit Floor Pool & Contact Shadow */}
+        <ellipse cx="400" cy="450" rx="320" ry="90" fill="url(#fallback-floor-pool)" />
+        <ellipse cx="400" cy="435" rx="130" ry="32" fill="url(#fallback-shadow)" />
+
+        {/* Back Edges (Visible through transparent glass body) */}
+        <line x1="390" y1="185" x2="490" y2="400" stroke="#cfc4ff" strokeWidth="1.2" strokeOpacity="0.38" />
+        <line x1="490" y1="400" x2="310" y2="400" stroke="#cfc4ff" strokeWidth="1.2" strokeOpacity="0.38" />
+        <line x1="310" y1="400" x2="390" y2="185" stroke="#cfc4ff" strokeWidth="1.2" strokeOpacity="0.38" />
+        {/* Lateral Back Edges */}
+        <line x1="400" y1="170" x2="390" y2="185" stroke="#cfc4ff" strokeWidth="1.0" strokeOpacity="0.32" />
+        <line x1="480" y1="425" x2="490" y2="400" stroke="#cfc4ff" strokeWidth="1.0" strokeOpacity="0.32" />
+        <line x1="320" y1="425" x2="310" y2="400" stroke="#cfc4ff" strokeWidth="1.0" strokeOpacity="0.32" />
+
+        {/* Thick Incident White Beam entering front-left edge */}
         <polygon
-          points="80,240 80,244 340,312 340,308"
+          points="60,250 60,268 360,314 360,310"
           fill="url(#fallback-beam)"
-          opacity={0.3 + 0.7 * pNorm}
+          opacity={0.35 + 0.65 * pNorm}
         />
 
-        {/* 3D Triangular Monolith Faces */}
-        {/* Left Face */}
+        {/* Internal Rainbow Path with hot spots at entry & exit */}
         <polygon
-          points="400,160 300,410 400,430"
-          fill="url(#fallback-glass-left)"
-          stroke="#ff5fd2"
-          strokeWidth="1.2"
-          strokeOpacity="0.4"
+          points="360,312 440,326 440,334 360,314"
+          fill="url(#fallback-rainbow)"
+          opacity={0.4 + 0.6 * pNorm}
         />
-        {/* Right Face */}
+        {/* Entry and Exit Hot Spots */}
+        <circle cx="360" cy="313" r="5" fill="#ffffff" opacity={0.9 * pNorm} />
+        <circle cx="440" cy="330" r="7" fill="#ffffff" opacity={0.95 * pNorm} />
+
+        {/* Transparent Glass Front Face */}
         <polygon
-          points="400,160 500,410 400,430"
-          fill="url(#fallback-glass-right)"
-          stroke="#5b7bff"
-          strokeWidth="1.2"
-          strokeOpacity="0.4"
-        />
-        {/* Front Edge Highlight */}
-        <line
-          x1="400"
-          y1="160"
-          x2="400"
-          y2="430"
-          stroke="#ffffff"
-          strokeWidth="1.5"
-          strokeOpacity="0.6"
+          points="400,170 480,425 320,425"
+          fill="url(#fallback-glass-front)"
         />
 
-        {/* 7 Dispersed Spectrum Beams leaving right */}
+        {/* Glass Thickness Double-Line (1.5% Inner Offset) */}
+        <polygon
+          points="400,176 477,422 323,422"
+          fill="none"
+          stroke="#efe9ff"
+          strokeWidth="1.0"
+          strokeOpacity="0.25"
+        />
+
+        {/* Front Edge Highlights (Razor sharp white-lavender) */}
+        <polygon
+          points="400,170 480,425 320,425"
+          fill="none"
+          stroke="#f6f2ff"
+          strokeWidth="1.6"
+          strokeOpacity="0.88"
+        />
+
+        {/* 7 Dispersed Spectrum Beams leaving right edge */}
         {[
-          { color: "#FF3B4E", y: 310 },
-          { color: "#FF8A3D", y: 326 },
-          { color: "#FFD84A", y: 342 },
-          { color: "#4BE38A", y: 358 },
-          { color: "#35C9FF", y: 374 },
-          { color: "#4F6BFF", y: 390 },
-          { color: "#A957FF", y: 406 },
+          { color: "#FF3B4E", y: 305 },
+          { color: "#FF8A3D", y: 320 },
+          { color: "#FFD84A", y: 335 },
+          { color: "#4BE38A", y: 350 },
+          { color: "#35C9FF", y: 365 },
+          { color: "#4F6BFF", y: 380 },
+          { color: "#A957FF", y: 395 },
         ].map((band, idx) => (
           <polygon
             key={band.color}
-            points={`460,${340 + idx * 2} 760,${band.y} 760,${band.y + 12} 460,${342 + idx * 2}`}
+            points={`440,${326 + idx * 1.5} 780,${band.y} 780,${band.y + 14} 440,${328 + idx * 1.5}`}
             fill={band.color}
-            opacity={(0.25 + 0.65 * pNorm) * 0.75}
+            opacity={(0.30 + 0.65 * pNorm) * 0.85}
           />
         ))}
       </svg>
