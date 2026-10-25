@@ -1,0 +1,34 @@
+[
+  {
+    "path": "src/main.tsx",
+    "sha256": "25C3A338C50BB4D7314CBE2A8040FC9F60771FBE4C5C8383E59BD19BA9050E07"
+  },
+  {
+    "path": "tests/backend.test.mjs",
+    "sha256": "251B499ADF37217E24CDF65295DFD93EDB1885E95DBDBCAD246F186F1050E024"
+  },
+  {
+    "path": "tests/mobile-polish.spec.ts",
+    "sha256": "C4506EC1329CE241F062CDC3A09B37C62A4FA4E498634C6E33CEA29F85B5F3A2"
+  },
+  {
+    "path": "tests/platform.spec.ts",
+    "sha256": "29FD8C4D901D0C053E998067256D45932BE1BF0019F6871A868DCF3FBA08506F"
+  },
+  {
+    "path": "tests/prism-intro-screen.spec.ts",
+    "sha256": "D1374C63926FC4069E91A6A0A8808C6A4AC86E9BE73BCB393D7B7E26C7BE3ECA"
+  },
+  {
+    "path": "tests/prism-optics.test.mjs",
+    "sha256": "A08A521F0D87BBB72A19A0A4EA87A6DC4F9E8BB6E65F41ECDA6299821832A220"
+  },
+  {
+    "path": "tests/stabilization.spec.ts",
+    "sha256": "C2704A0BD38D4476C5A1F03DF1E603E83760767B9C169734CF6279AF8DFECCDE"
+  },
+  {
+    "path": "tests/workflows.spec.ts",
+    "sha256": "DFF968DC90C26988A8B0A103CAE6090CB347D8FFDDC4E3217F847002C4877410"
+  }
+]

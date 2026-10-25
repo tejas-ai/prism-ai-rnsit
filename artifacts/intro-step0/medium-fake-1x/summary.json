@@ -1,0 +1,1673 @@
+{
+  "createdAt": "2026-10-25T14:24:42.474Z",
+  "quality": "medium",
+  "glass": "fake",
+  "cpuThrottle": 1,
+  "headless": false,
+  "browser": "156.0.8078.47",
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 9634,
+        "subSysId": 926421059,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.15.9579"
+      },
+      {
+        "vendorId": 4098,
+        "deviceId": 5761,
+        "subSysId": 926421059,
+        "revision": 11,
+        "vendorString": "",
+        "deviceString": "AMD Radeon(TM) Graphics",
+        "driverVendor": "",
+        "driverVersion": "32.0.11036.4"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9711"
+      }
+    ],
+    "auxAttributes": {
+      "amdSwitchable": false,
+      "bgra8OverlaySupport": "SCALING",
+      "canSupportThreadedTextureMailbox": false,
+      "directComposition": true,
+      "directMLFeatureLevel": "Not supported",
+      "directRenderingVersion": "",
+      "displayType": "ANGLE_D3D11",
+      "dx12FeatureLevel": "Not supported",
+      "glExtensions": "GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_copy_texture_3d GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_multiview_multisample GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_texture_usage GL_ANGLE_translated_shader_source GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_compressed_texture GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_EGL_image_external_wrap_modes GL_EXT_base_instance GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_clip_cull_distance GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_NV_EGL_stream_consumer_external GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_depth24 GL_OES_depth32 GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object GL_OVR_multiview GL_OVR_multiview2 ",
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9579)",
+      "glResetNotificationStrategy": 33362,
+      "glVendor": "Google Inc. (NVIDIA)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.28973 git hash: 3b89d84e9d59)",
+      "glWsExtensions": "EGL_EXT_create_context_robustness EGL_ANGLE_d3d_share_handle_client_buffer EGL_ANGLE_d3d_texture_client_buffer EGL_ANGLE_surface_d3d_texture_2d_share_handle EGL_ANGLE_query_surface_pointer EGL_ANGLE_window_fixed_size EGL_ANGLE_keyed_mutex EGL_ANGLE_surface_orientation EGL_ANGLE_direct_composition EGL_NV_post_sub_buffer EGL_KHR_create_context EGL_KHR_image EGL_KHR_image_base EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_stream EGL_KHR_stream_consumer_gltexture EGL_NV_stream_consumer_gltexture_yuv EGL_ANGLE_stream_producer_d3d_texture EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_CHROMIUM_sync_control EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_image_d3d11_texture EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_KHR_create_context_no_error EGL_KHR_reusable_sync EGL_ANGLE_memory_usage_report ",
+      "glWsVendor": "Google Inc. (NVIDIA)",
+      "glWsVersion": "1.5 (ANGLE 2.1.28973 git hash: 3b89d84e9d59)",
+      "inProcessGpu": false,
+      "initializationTime": 0.738063,
+      "isAsan": false,
+      "isClangCoverage": false,
+      "jpegDecodeAcceleratorSupported": false,
+      "maxMsaaSamples": "8",
+      "nv12OverlaySupport": "SCALING",
+      "optimus": false,
+      "p010OverlaySupport": "SCALING",
+      "passthroughCmdDecoder": true,
+      "pixelShaderVersion": "5.0",
+      "processCrashCount": 0,
+      "rgb10a2OverlaySupport": "SCALING",
+      "sandboxed": false,
+      "skiaBackendType": "GaneshGL",
+      "subpixelFontRendering": true,
+      "supportsD3dSharedImages": false,
+      "supportsDirectML": false,
+      "supportsDx12": false,
+      "supportsOverlays": true,
+      "supportsVulkan": false,
+      "targetCpuBits": 64,
+      "vertexShaderVersion": "5.0",
+      "visibilityCallbackCallCount": 0,
+      "vulkanVersion": "Not supported",
+      "yuy2OverlaySupport": "SCALING"
+    },
+    "featureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "raw_draw": "disabled_off_ok",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": [
+      "disable_d3d11_vp9_ksvc_decoding",
+      "enable_webgl_timer_query_extensions",
+      "exit_on_context_lost",
+      "unpack_overlapping_rows_separately_unpack_buffer",
+      "use_g22_topleft_color_space_for_yuv_vp",
+      "disabled_extension_GL_KHR_blend_equation_advanced",
+      "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+    ],
+    "videoDecoding": [],
+    "videoEncoding": []
+  },
+  "buildSha256": "4117b809f04cb0cef5fe5b4a7f6a584e23d58d8f959a830b4bf3ca74a83870f5",
+  "runs": [
+    {
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "posterDomAtMs": 547.6000000014901,
+      "liveCanvasClassAtMs": 2916.60000000149,
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 952
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 952
+        }
+      ],
+      "rendererCreations": 5,
+      "renderCpuMs": {
+        "samples": 272,
+        "mean": 1.1459558822817224,
+        "p50": 0.6999999992549419,
+        "p95": 1.2000000029802322,
+        "max": 91.80000000074506
+      },
+      "sceneRafWorkMs": {
+        "samples": 272,
+        "mean": 1.3191176470067791,
+        "p50": 0.8000000007450581,
+        "p95": 1.5,
+        "max": 92.19999999925494
+      },
+      "steadySceneRafWorkMs": {
+        "samples": 265,
+        "mean": 0.8732075471360728,
+        "p50": 0.8000000007450581,
+        "p95": 1.3999999985098839,
+        "max": 2
+      },
+      "gpuMs": {
+        "samples": 269,
+        "mean": 0.5402017546468398,
+        "p50": 0.19456,
+        "p95": 0.772096,
+        "max": 54.765568
+      },
+      "displayCadenceMs": {
+        "samples": 541,
+        "mean": 12.560813308687615,
+        "p50": 7,
+        "p95": 7.100000000000364,
+        "max": 1112.8000000000002
+      },
+      "longTasksFirst3s": [
+        {
+          "start": 226,
+          "duration": 240
+        },
+        {
+          "start": 551.2000000029802,
+          "duration": 70
+        },
+        {
+          "start": 940.5,
+          "duration": 1117
+        },
+        {
+          "start": 2099.900000002235,
+          "duration": 460
+        },
+        {
+          "start": 2578.2000000029802,
+          "duration": 51
+        },
+        {
+          "start": 2641.900000002235,
+          "duration": 123
+        },
+        {
+          "start": 2797,
+          "duration": 64
+        },
+        {
+          "start": 2968.7000000029802,
+          "duration": 93
+        }
+      ],
+      "longTasksAfterFirstPaint": [
+        {
+          "start": 2099.900000002235,
+          "duration": 460
+        },
+        {
+          "start": 2578.2000000029802,
+          "duration": 51
+        },
+        {
+          "start": 2641.900000002235,
+          "duration": 123
+        },
+        {
+          "start": 2797,
+          "duration": 64
+        },
+        {
+          "start": 2968.7000000029802,
+          "duration": 93
+        }
+      ],
+      "rendererInfoLast": {
+        "start": 7018.60000000149,
+        "duration": 0.3999999985098839,
+        "rendererId": 4,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      "gpuProcessesCpuTime": [
+        {
+          "id": 43732,
+          "cpuSeconds": 5.532677
+        }
+      ],
+      "consoleErrorCount": 258,
+      "errors": [
+        "THREE.WebGLProgram: Program Info Log: (210,86-138): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,39-65): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,87-113): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,39-65): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,87-113): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets"
+      ],
+      "afterExit": {
+        "dialogPresent": false,
+        "renderers": [
+          {
+            "createdAt": 2045.5,
+            "disposedAt": 2100.800000000745,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2550.2000000029802,
+            "disposedAt": 2578.5,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2620.7000000029802,
+            "disposedAt": 2642.2000000029802,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2737,
+            "disposedAt": 2917.400000002235,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2944.400000002235,
+            "disposedAt": 7195.20000000298,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 7216.400000002235,
+            "disposedAt": 8105,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          }
+        ],
+        "frameCount": 311
+      },
+      "loadingCapture": {
+        "requestedProgress": 37,
+        "actualProgress": "33",
+        "frozenAt": {
+          "time": 852.8999999985099,
+          "progress": 37
+        },
+        "canvasReady": false
+      },
+      "measuredSteadyRendersPerSecond": 66.01599180489737
+    },
+    {
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "posterDomAtMs": 286.1000000014901,
+      "liveCanvasClassAtMs": 1916.300000000745,
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 348
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 348
+        }
+      ],
+      "rendererCreations": 16,
+      "renderCpuMs": {
+        "samples": 329,
+        "mean": 1.5513677810712245,
+        "p50": 0.6999999992549419,
+        "p95": 1.300000000745058,
+        "max": 57.80000000074506
+      },
+      "sceneRafWorkMs": {
+        "samples": 329,
+        "mean": 1.7264437688837297,
+        "p50": 0.8000000007450581,
+        "p95": 1.5999999977648258,
+        "max": 59.69999999925494
+      },
+      "steadySceneRafWorkMs": {
+        "samples": 251,
+        "mean": 0.7800796811591344,
+        "p50": 0.7999999970197678,
+        "p95": 1.1000000014901161,
+        "max": 1.5999999977648258
+      },
+      "gpuMs": {
+        "samples": 307,
+        "mean": 0.5701533811074916,
+        "p50": 0.146432,
+        "p95": 0.818176,
+        "max": 20.27712
+      },
+      "displayCadenceMs": {
+        "samples": 660,
+        "mean": 10.063484848484853,
+        "p50": 7,
+        "p95": 20.799999999999955,
+        "max": 313
+      },
+      "longTasksFirst3s": [
+        {
+          "start": 115.80000000074506,
+          "duration": 124
+        },
+        {
+          "start": 381.69999999925494,
+          "duration": 315
+        },
+        {
+          "start": 718.8000000007451,
+          "duration": 173
+        },
+        {
+          "start": 966.8999999985099,
+          "duration": 103
+        },
+        {
+          "start": 1210.5,
+          "duration": 50
+        },
+        {
+          "start": 1367.699999999255,
+          "duration": 54
+        },
+        {
+          "start": 2172.5,
+          "duration": 53
+        }
+      ],
+      "longTasksAfterFirstPaint": [
+        {
+          "start": 381.69999999925494,
+          "duration": 315
+        },
+        {
+          "start": 718.8000000007451,
+          "duration": 173
+        },
+        {
+          "start": 966.8999999985099,
+          "duration": 103
+        },
+        {
+          "start": 1210.5,
+          "duration": 50
+        },
+        {
+          "start": 1367.699999999255,
+          "duration": 54
+        },
+        {
+          "start": 2172.5,
+          "duration": 53
+        }
+      ],
+      "rendererInfoLast": {
+        "start": 6754.300000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 15,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      "gpuProcessesCpuTime": [
+        {
+          "id": 43732,
+          "cpuSeconds": 4.339485999999999
+        }
+      ],
+      "consoleErrorCount": 257,
+      "errors": [
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets"
+      ],
+      "afterExit": {
+        "dialogPresent": false,
+        "renderers": [
+          {
+            "createdAt": 681.3000000007451,
+            "disposedAt": 719.3000000007451,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 872,
+            "disposedAt": 1090,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1128.8999999985099,
+            "disposedAt": 1152.699999999255,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1194.800000000745,
+            "disposedAt": 1210.699999999255,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1252.1000000014901,
+            "disposedAt": 1276.1000000014901,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1314.8999999985099,
+            "disposedAt": 1368.3999999985099,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1411.6000000014901,
+            "disposedAt": 1467.1000000014901,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1504.8999999985099,
+            "disposedAt": 1564,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1604.3999999985099,
+            "disposedAt": 1656.300000000745,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1689.3999999985099,
+            "disposedAt": 1735.8999999985099,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1771,
+            "disposedAt": 1824.8999999985099,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1855.300000000745,
+            "disposedAt": 1916.800000000745,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1946.800000000745,
+            "disposedAt": 2007.1000000014901,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2043.3999999985099,
+            "disposedAt": 2110.699999999255,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2150.39999999851,
+            "disposedAt": 2172.699999999255,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2210.699999999255,
+            "disposedAt": 6942.60000000149,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 6978.89999999851,
+            "disposedAt": 7847.300000000745,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          }
+        ],
+        "frameCount": 368
+      },
+      "loadingCapture": {
+        "requestedProgress": 37,
+        "actualProgress": "35",
+        "frozenAt": {
+          "time": 624.3000000007451,
+          "progress": 35
+        },
+        "canvasReady": true
+      },
+      "measuredSteadyRendersPerSecond": 65.26691706177225
+    },
+    {
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "posterDomAtMs": 264,
+      "liveCanvasClassAtMs": 2078.800000000745,
+      "paint": [
+        {
+          "name": "first-paint",
+          "start": 728
+        },
+        {
+          "name": "first-contentful-paint",
+          "start": 728
+        }
+      ],
+      "rendererCreations": 15,
+      "renderCpuMs": {
+        "samples": 339,
+        "mean": 1.5404129793048784,
+        "p50": 0.6000000014901161,
+        "p95": 1.5,
+        "max": 74.80000000074506
+      },
+      "sceneRafWorkMs": {
+        "samples": 339,
+        "mean": 1.7168141593359916,
+        "p50": 0.8000000007450581,
+        "p95": 1.800000000745058,
+        "max": 76.90000000223517
+      },
+      "steadySceneRafWorkMs": {
+        "samples": 247,
+        "mean": 0.7842105264032659,
+        "p50": 0.6999999992549419,
+        "p95": 1.1000000014901161,
+        "max": 8.100000001490116
+      },
+      "gpuMs": {
+        "samples": 317,
+        "mean": 0.6785868517350155,
+        "p50": 0.29696,
+        "p95": 2.484224,
+        "max": 17.814368
+      },
+      "displayCadenceMs": {
+        "samples": 673,
+        "mean": 9.413967310549785,
+        "p50": 7,
+        "p95": 14,
+        "max": 507.7
+      },
+      "longTasksFirst3s": [
+        {
+          "start": 110.69999999925494,
+          "duration": 106
+        },
+        {
+          "start": 266.6000000014901,
+          "duration": 50
+        },
+        {
+          "start": 632.1000000014901,
+          "duration": 204
+        },
+        {
+          "start": 865.1000000014901,
+          "duration": 79
+        },
+        {
+          "start": 944.6999999992549,
+          "duration": 51
+        },
+        {
+          "start": 1104.199999999255,
+          "duration": 51
+        }
+      ],
+      "longTasksAfterFirstPaint": [
+        {
+          "start": 865.1000000014901,
+          "duration": 79
+        },
+        {
+          "start": 944.6999999992549,
+          "duration": 51
+        },
+        {
+          "start": 1104.199999999255,
+          "duration": 51
+        }
+      ],
+      "rendererInfoLast": {
+        "start": 6443.900000002235,
+        "duration": 0.5999999977648258,
+        "rendererId": 14,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      "gpuProcessesCpuTime": [
+        {
+          "id": 43732,
+          "cpuSeconds": 4.662490000000002
+        }
+      ],
+      "consoleErrorCount": 257,
+      "errors": [
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+        "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets"
+      ],
+      "afterExit": {
+        "dialogPresent": false,
+        "renderers": [
+          {
+            "createdAt": 825.5,
+            "disposedAt": 945.6000000014901,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 986.8000000007451,
+            "disposedAt": 1013.9000000022352,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1050.800000000745,
+            "disposedAt": 1160.9000000022352,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1198,
+            "disposedAt": 1212,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1251.1000000014901,
+            "disposedAt": 1271.199999999255,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 0,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 0,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1304,
+            "disposedAt": 1354.800000000745,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1382.300000000745,
+            "disposedAt": 1446.6000000014901,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1477.4000000022352,
+            "disposedAt": 1536.4000000022352,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1572.300000000745,
+            "disposedAt": 1626.4000000022352,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1657.4000000022352,
+            "disposedAt": 1717.199999999255,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1749.6000000014901,
+            "disposedAt": 1808.5,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1841.300000000745,
+            "disposedAt": 1898,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 1929.1000000014901,
+            "disposedAt": 1989.9000000022352,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2021.699999999255,
+            "disposedAt": 2079.300000000745,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 2109.900000002235,
+            "disposedAt": 6692,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          },
+          {
+            "createdAt": 6711.5,
+            "disposedAt": 7596.699999999255,
+            "drawsAfterDispose": 0,
+            "gpuTimerSupported": true,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "attributes": {
+              "alpha": true,
+              "antialias": true,
+              "depth": true,
+              "desynchronized": false,
+              "failIfMajorPerformanceCaveat": false,
+              "powerPreference": "default",
+              "premultipliedAlpha": true,
+              "preserveDrawingBuffer": false,
+              "stencil": false,
+              "xrCompatible": false
+            },
+            "memoryBeforeDispose": {
+              "geometries": 1,
+              "textures": 1
+            },
+            "memoryAfterDispose": {
+              "geometries": 1,
+              "textures": 1
+            }
+          }
+        ],
+        "frameCount": 397
+      },
+      "loadingCapture": {
+        "requestedProgress": 37,
+        "actualProgress": "37",
+        "frozenAt": {
+          "time": 1064.3999999985099,
+          "progress": 37
+        },
+        "canvasReady": false
+      },
+      "measuredSteadyRendersPerSecond": 70.70741408022208
+    }
+  ]
+}

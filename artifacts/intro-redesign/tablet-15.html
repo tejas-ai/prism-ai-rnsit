@@ -1,0 +1,245 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>R0 storyboard · tablet · 15</title>
+  <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+  @font-face{font-family:Space;src:url('fonts/space-grotesk-latin.woff2') format('woff2');font-weight:300 700;font-display:swap}
+  @font-face{font-family:Mono;src:url('fonts/jetbrains-mono-latin.woff2') format('woff2');font-weight:100 800;font-display:swap}
+  :root{--intro-bg:#05030A;--intro-text:#EEF0F7;--intro-muted:#B4A8D6;--intro-glass:#D9D0FF;--intro-violet:#A855FF;--intro-magenta:#FF5FD2;--intro-blue:#5B7BFF;--intro-hairline:rgba(255,255,255,.12);--intro-pill:999px}
+  *{box-sizing:border-box}body{margin:0;background:var(--intro-bg);color:var(--intro-text);font-family:Space,sans-serif}button{font:inherit;cursor:default}button:focus-visible{outline:2px solid var(--intro-violet);outline-offset:3px}
+  .intro{position:relative;width:100vw;height:100vh;overflow:hidden;background:#05030A}.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .header{position:absolute;top:24px;left:24px;right:24px;height:44px;z-index:2}.wordmark{position:absolute;left:50%;top:10px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;white-space:nowrap;height:24px;font-weight:700}.name{font-size:14px;letter-spacing:.34em}.divider{color:var(--intro-muted);font-weight:500}.club{font:500 12px Mono,monospace;letter-spacing:.14em;color:var(--intro-muted)}.short{display:none}
+  .skip{position:absolute;right:0;top:0;height:44px;padding:0 19px;white-space:nowrap;background:#0D0914;border:1px solid var(--intro-hairline);border-radius:var(--intro-pill);font:500 12px Space,sans-serif;color:var(--intro-text)}.skip span{margin-left:8px}
+  .hint{position:absolute;top:96px;left:50%;transform:translateX(-50%);padding:9px 14px;white-space:nowrap;border:1px solid var(--intro-hairline);border-radius:var(--intro-pill);font:400 11px Mono,monospace;letter-spacing:.07em;color:var(--intro-muted)}
+  .footer{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:min(492px,calc(100% - 48px));height:116px;display:flex;flex-direction:column;align-items:center;z-index:2}.status{margin:0 0 16px;font:400 12px/18px Mono,monospace;letter-spacing:.14em;text-align:center;color:var(--intro-muted)}.action{height:48px;width:100%;display:flex;align-items:center;justify-content:center}.rail{display:flex;gap:6px;flex:1;align-items:center}.segment{position:relative;flex:1;height:3px;background:#22192f;overflow:hidden;border-radius:2px}.segment i{display:block;width:calc(var(--fill)*100%);height:100%;background:var(--band)}.percentage{font:500 13px Mono,monospace;font-variant-numeric:tabular-nums;width:46px;text-align:right;margin-left:16px;color:var(--intro-text)}.enter{height:48px;min-width:222px;padding:0 30px;border:0;border-radius:var(--intro-pill);background:#fff;color:#05030A;font:700 13px Space,sans-serif;letter-spacing:.13em;outline:1px solid #A855FF;outline-offset:4px;box-shadow:0 0 24px #A855FF18}.tagline{margin:12px 0 0;white-space:nowrap;font:400 10px/16px Mono,monospace;letter-spacing:.10em;color:var(--intro-muted)}
+  .home-underlay{position:absolute;inset:0;background:linear-gradient(90deg,#05030A88,transparent),url('home-art.webp') center/cover;opacity:.65}.home-copy{position:absolute;left:9%;top:26%;font-size:clamp(40px,5.5vw,100px);font-weight:700;line-height:1.05;color:#EEF0F7;opacity:.35;letter-spacing:-.05em}.exit-mid .art{opacity:.95}.exit-mid .header,.exit-mid .footer{opacity:.20}
+  @media(max-width:640px){.header{top:16px;left:24px;right:24px;height:92px}.wordmark{top:68px;height:20px;gap:10px}.name{font-size:13px;letter-spacing:.24em}.club{font-size:11px;letter-spacing:.1em}.full{display:none}.short{display:inline}.skip{height:44px;padding:0 16px}.hint{top:136px;font-size:10px;padding:9px 12px;letter-spacing:.035em}.tagline{font-size:9px;letter-spacing:.07em}.home-copy{left:8%;top:28%;font-size:46px}.footer{height:116px}.status{font-size:12px;letter-spacing:.11em}}
+  @media(max-height:499px){.header{top:16px}.hint{display:none}.footer{height:48px;bottom:16px;width:min(720px,calc(100% - 48px));flex-direction:row;gap:22px}.status{margin:0;white-space:nowrap;font-size:11px}.action{flex:1}.tagline{display:none}.enter{height:44px;min-width:206px}.home-copy{top:25%;font-size:56px}}
+  </style></head><body><section class="intro " role="dialog" aria-modal="true" aria-label="Enter PRISM AI" data-testid="prism-entrance">
+  
+  <svg class="art" viewBox="0 0 768 1024" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Background Ambient Halo behind canvas -->
+      <radialGradient id="halo"><stop stop-color="#A855FF" stop-opacity=".06"/><stop offset="1" stop-color="#05030A" stop-opacity="0"/></radialGradient>
+
+      <!-- Wide Feathered Horizon Band extending across the entire scene beyond the prism -->
+      <radialGradient id="horizon-band" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#CFC4FF" stop-opacity=".32"/>
+        <stop offset="25%" stop-color="#A855FF" stop-opacity=".15"/>
+        <stop offset="65%" stop-color="#3D2860" stop-opacity=".05"/>
+        <stop offset="100%" stop-color="#05030A" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Lit Floor Pool under the prism -->
+      <radialGradient id="pool" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#553a7a" stop-opacity=".22"/>
+        <stop offset="45%" stop-color="#281a42" stop-opacity=".10"/>
+        <stop offset="100%" stop-color="#05030A" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Soft Radial Sprites for Entry/Exit Flares (No square clipped plane) -->
+      <radialGradient id="flare"><stop stop-color="#fff"/><stop offset=".12" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="#D9D0FF" stop-opacity=".35"/><stop offset="1" stop-color="#D9D0FF" stop-opacity="0"/></radialGradient>
+
+      <!-- Floor Spectral Spill -->
+      <radialGradient id="spill"><stop stop-color="#35C9FF" stop-opacity=".16"/><stop offset=".4" stop-color="#A957FF" stop-opacity=".06"/><stop offset="1" stop-color="#05030A" stop-opacity="0"/></radialGradient>
+
+      <!-- Distinct Face Gradients for Extruded Solid -->
+      <!-- Front Face: dark reflective glass with vertical sheen -->
+      <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f3edff" stop-opacity=".14"/>
+        <stop offset="35%" stop-color="#a892d1" stop-opacity=".05"/>
+        <stop offset="80%" stop-color="#48336d" stop-opacity=".08"/>
+        <stop offset="100%" stop-color="#281a42" stop-opacity=".12"/>
+      </linearGradient>
+
+      <!-- Right Side Face: illuminated cool lavender slab -->
+      <linearGradient id="side-right" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e8e2fa" stop-opacity=".22"/>
+        <stop offset="45%" stop-color="#cfc4ff" stop-opacity=".14"/>
+        <stop offset="100%" stop-color="#a855ff" stop-opacity=".06"/>
+      </linearGradient>
+
+      <!-- Left Side Face: deep violet internal glass reflection -->
+      <linearGradient id="side-left" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#5b7bff" stop-opacity=".09"/>
+        <stop offset="60%" stop-color="#382159" stop-opacity=".05"/>
+        <stop offset="100%" stop-color="#1b0f2e" stop-opacity=".03"/>
+      </linearGradient>
+
+      <!-- Base Slab Face: grounding tint -->
+      <linearGradient id="side-base" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#26173d" stop-opacity=".12"/>
+        <stop offset="100%" stop-color="#0a0514" stop-opacity=".05"/>
+      </linearGradient>
+
+      <!-- Incident White Beam Gradient -->
+      <linearGradient id="beam"><stop stop-color="#fff" stop-opacity=".1"/><stop offset=".28" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff"/></linearGradient>
+
+      <!-- Internal Rainbow Path Gradient connecting entry to exit -->
+      <linearGradient id="internal"><stop offset="0%" stop-color="#fff"/><stop offset="25%" stop-color="#ffd84a"/><stop offset="55%" stop-color="#4be38a"/><stop offset="80%" stop-color="#35c9ff"/><stop offset="100%" stop-color="#a957ff"/></linearGradient>
+
+      <!-- Floor Reflection Fade -->
+      <linearGradient id="reflection" x1="0" y1="0" x2="0" y2="1"><stop stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="black"/></linearGradient>
+      <mask id="reflection-mask"><rect x="0" y="716.8" width="768" height="125.33760000000001" fill="url(#reflection)"/></mask>
+
+      <!-- Soft Gaussian Blur Filter -->
+      <filter id="soft" x="-40%" y="-200%" width="180%" height="500%"><feGaussianBlur stdDeviation="3.82976"/></filter>
+    </defs>
+
+    <!-- Ambient CSS Halo representation -->
+    <ellipse cx="337.92" cy="542.7199999999999" rx="522.24" ry="400.384" fill="url(#halo)"/>
+
+    <!-- Wide Feathered Horizon Band extending across the entire scene beyond both sides of the prism -->
+    <rect x="0" y="560.1279999999999" width="768" height="250.67520000000002" fill="url(#horizon-band)"/>
+
+    <!-- Lit Floor Pool on the ground -->
+    <ellipse cx="337.92" cy="737.6895999999999" rx="504.832" ry="76.5952" fill="url(#pool)"/>
+
+    <!-- Contact Shadow directly under the prism base -->
+    <ellipse cx="337.92" cy="721.6742399999999" rx="205.03047511548132" ry="7.65952" fill="#010003" opacity=".92"/>
+
+    <!-- Soft Floor Reflection of the Prism -->
+    <g mask="url(#reflection-mask)">
+      <path d="M 136.9097302789399 716.8 L 337.92 849.1007999999999 L 538.9302697210601 716.8 Z" fill="url(#face)" stroke="#D9D0FF" stroke-width=".8" stroke-opacity=".4"/>
+      <path d="M 169.98493027893988 716.8 L 370.9952 835.1744" stroke="#D9D0FF" stroke-width="1.6" stroke-opacity=".3"/>
+    </g>
+
+    <!-- Extruded Prism Solid: Faint Tinted Fills on All Faces -->
+    <!-- Intro prism fades within 250ms of exit, represented by low opacity in exit-mid -->
+    <g opacity="0.65">
+      <!-- Bottom Base Slab Face -->
+      <polygon points="136.9097302789399,716.8 169.98493027893988,704.6143999999999 572.0054697210601,704.6143999999999 538.9302697210601,716.8" fill="url(#side-base)"/>
+
+      <!-- Left Side Slab Face (seen through glass) -->
+      <polygon points="337.92,368.63999999999993 370.9952,356.4543999999999 169.98493027893988,704.6143999999999 136.9097302789399,716.8" fill="url(#side-left)"/>
+
+      <!-- Right Side Slab Face -->
+      <polygon points="337.92,368.63999999999993 370.9952,356.4543999999999 572.0054697210601,704.6143999999999 538.9302697210601,716.8" fill="url(#side-right)"/>
+
+      <!-- Front Triangular Face -->
+      <polygon points="337.92,368.63999999999993 538.9302697210601,716.8 136.9097302789399,716.8" fill="url(#face)"/>
+
+      <!-- Back Triangle Edges (visible through clear glass) -->
+      <polygon points="370.9952,356.4543999999999 572.0054697210601,704.6143999999999 169.98493027893988,704.6143999999999" fill="none" stroke="#D9D0FF" stroke-width=".9" stroke-opacity=".36"/>
+
+      <!-- Three Connecting Edges connecting front & back corners (ONE extruded solid) -->
+      <line x1="337.92" y1="368.63999999999993" x2="370.9952" y2="356.4543999999999" stroke="#D9D0FF" stroke-width=".95" stroke-opacity=".52"/>
+      <line x1="136.9097302789399" y1="716.8" x2="169.98493027893988" y2="704.6143999999999" stroke="#D9D0FF" stroke-width=".95" stroke-opacity=".52"/>
+      <line x1="538.9302697210601" y1="716.8" x2="572.0054697210601" y2="704.6143999999999" stroke="#D9D0FF" stroke-width=".95" stroke-opacity=".52"/>
+
+      <!-- Front Edge Highlights (Single, razor-sharp line) -->
+      <polygon points="337.92,368.63999999999993 538.9302697210601,716.8 136.9097302789399,716.8" fill="none" stroke="#f6f2ff" stroke-width="1.2" stroke-opacity=".92"/>
+
+      <!-- Deliberate 1.5% Inner Thickness Offset Line -->
+      <polygon points="337.92,373.8623999999999 534.3070335174757,713.66656 141.53296648252427,713.66656" fill="none" stroke="#D9D0FF" stroke-width=".6" stroke-opacity=".25"/>
+    </g>
+
+    <!-- Incident Beam and Internal Path -->
+    <g opacity="0.18">
+      <!-- Incident Beam Halo and Core -->
+      <path d="M 19.200000000000003 534.931114400357 L 43.45608522741422 539.2081166723142" stroke="url(#beam)" stroke-width="8.35584" filter="url(#soft)" opacity=".5"/>
+      <path d="M 19.200000000000003 534.931114400357 L 43.45608522741422 539.2081166723142" stroke="url(#beam)" stroke-width="2.08896"/>
+      <circle cx="19.200000000000003" cy="534.931114400357" r="9.74848" fill="url(#flare)"/>
+
+      <!-- Entry Flare (Round soft radial sprite) -->
+      
+
+      <!-- Internal Path connecting entry to exit through glass -->
+      
+    </g>
+
+    <!-- Floor Spectral Spill -->
+    <ellipse cx="640.6465726214785" cy="748.1343999999999" rx="313.34400000000005" ry="48.74240000000001" fill="url(#spill)" opacity="0"/>
+
+    <!-- Continuous Glossy Spectrum Bands Fan -->
+    
+      <linearGradient id="band-0" gradientUnits="userSpaceOnUse" x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="633.8763680988427">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".04" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".12" stop-color="#FF3B4E"/>
+        <stop offset=".70" stop-color="#FF3B4E" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#FF3B4E" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Contiguous glossy ribbon wedge -->
+      <polygon points="466.5665726214785,591.4623999999999 806.4000000000001,627.1803325023332 806.4000000000001,640.5724036953521" fill="url(#band-0)" opacity="0"/>
+      <!-- Soft bloom ribbon along boundary -->
+      <line x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="633.8763680988427" stroke="url(#band-0)" stroke-width="4" opacity="0" filter="url(#soft)"/>
+    
+      <linearGradient id="band-1" gradientUnits="userSpaceOnUse" x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="647.3439884384339">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".04" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".12" stop-color="#FF8A3D"/>
+        <stop offset=".70" stop-color="#FF8A3D" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#FF8A3D" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Contiguous glossy ribbon wedge -->
+      <polygon points="466.5665726214785,591.4623999999999 806.4000000000001,640.5724036953521 806.4000000000001,654.1155731815157" fill="url(#band-1)" opacity="0"/>
+      <!-- Soft bloom ribbon along boundary -->
+      <line x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="647.3439884384339" stroke="url(#band-1)" stroke-width="4" opacity="0" filter="url(#soft)"/>
+    
+      <linearGradient id="band-2" gradientUnits="userSpaceOnUse" x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="660.9847807559645">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".04" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".12" stop-color="#FFD84A"/>
+        <stop offset=".70" stop-color="#FFD84A" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#FFD84A" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Contiguous glossy ribbon wedge -->
+      <polygon points="466.5665726214785,591.4623999999999 806.4000000000001,654.1155731815157 806.4000000000001,667.8539883304131" fill="url(#band-2)" opacity="0"/>
+      <!-- Soft bloom ribbon along boundary -->
+      <line x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="660.9847807559645" stroke="url(#band-2)" stroke-width="4" opacity="0" filter="url(#soft)"/>
+    
+      <linearGradient id="band-3" gradientUnits="userSpaceOnUse" x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="674.8441323457436">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".04" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".12" stop-color="#4BE38A"/>
+        <stop offset=".70" stop-color="#4BE38A" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#4BE38A" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Contiguous glossy ribbon wedge -->
+      <polygon points="466.5665726214785,591.4623999999999 806.4000000000001,667.8539883304131 806.4000000000001,681.834276361074" fill="url(#band-3)" opacity="0"/>
+      <!-- Soft bloom ribbon along boundary -->
+      <line x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="674.8441323457436" stroke="url(#band-3)" stroke-width="4" opacity="0" filter="url(#soft)"/>
+    
+      <linearGradient id="band-4" gradientUnits="userSpaceOnUse" x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="688.9702429073161">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".04" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".12" stop-color="#35C9FF"/>
+        <stop offset=".70" stop-color="#35C9FF" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#35C9FF" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Contiguous glossy ribbon wedge -->
+      <polygon points="466.5665726214785,591.4623999999999 806.4000000000001,681.834276361074 806.4000000000001,696.1062094535583" fill="url(#band-4)" opacity="0"/>
+      <!-- Soft bloom ribbon along boundary -->
+      <line x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="688.9702429073161" stroke="url(#band-4)" stroke-width="4" opacity="0" filter="url(#soft)"/>
+    
+      <linearGradient id="band-5" gradientUnits="userSpaceOnUse" x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="703.4148343291617">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".04" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".12" stop-color="#4F6BFF"/>
+        <stop offset=".70" stop-color="#4F6BFF" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#4F6BFF" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Contiguous glossy ribbon wedge -->
+      <polygon points="466.5665726214785,591.4623999999999 806.4000000000001,696.1062094535583 806.4000000000001,710.7234592047653" fill="url(#band-5)" opacity="0"/>
+      <!-- Soft bloom ribbon along boundary -->
+      <line x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="703.4148343291617" stroke="url(#band-5)" stroke-width="4" opacity="0" filter="url(#soft)"/>
+    
+      <linearGradient id="band-6" gradientUnits="userSpaceOnUse" x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="718.233962571281">
+        <stop offset="0" stop-color="#ffffff"/>
+        <stop offset=".04" stop-color="#ffffff" stop-opacity=".95"/>
+        <stop offset=".12" stop-color="#A957FF"/>
+        <stop offset=".70" stop-color="#A957FF" stop-opacity=".85"/>
+        <stop offset="1" stop-color="#A957FF" stop-opacity="0"/>
+      </linearGradient>
+      <!-- Contiguous glossy ribbon wedge -->
+      <polygon points="466.5665726214785,591.4623999999999 806.4000000000001,710.7234592047653 806.4000000000001,725.7444659377968" fill="url(#band-6)" opacity="0"/>
+      <!-- Soft bloom ribbon along boundary -->
+      <line x1="466.5665726214785" y1="591.4623999999999" x2="806.4000000000001" y2="718.233962571281" stroke="url(#band-6)" stroke-width="4" opacity="0" filter="url(#soft)"/>
+    
+
+    <!-- Exit Flare (Round soft radial sprite) -->
+    
+  </svg>
+  <header class="header"><button class="skip" aria-label="Skip intro">Skip intro<span aria-hidden="true">↗</span></button><div class="wordmark"><span class="name">PRISM AI</span><span class="divider">|</span><span class="club"><span class="full">RNSIT AI CLUB</span><span class="short">RNSIT AI</span></span></div></header>
+  <div class="hint">DRAG TO ROTATE / MOVE TO BEND THE LIGHT</div>
+  <footer class="footer"><p class="status">ALIGNING OPTICS</p><div class="action"><div class="rail" role="progressbar" aria-label="Intro loading progress" aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"><span class="segment" style="--band:#FF3B4E;--fill:1"><i></i></span><span class="segment" style="--band:#FF8A3D;--fill:0.050000000000000044"><i></i></span><span class="segment" style="--band:#FFD84A;--fill:0"><i></i></span><span class="segment" style="--band:#4BE38A;--fill:0"><i></i></span><span class="segment" style="--band:#35C9FF;--fill:0"><i></i></span><span class="segment" style="--band:#4F6BFF;--fill:0"><i></i></span><span class="segment" style="--band:#A957FF;--fill:0"><i></i></span></div><span class="percentage">15%</span></div><p class="tagline" style="visibility:hidden">STAY CURIOUS. BUILD WHAT'S NEXT.</p></footer>
+  </section></body></html>

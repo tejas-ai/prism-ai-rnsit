@@ -1,0 +1,1111 @@
+{
+  "generatedAt": "2026-10-25T16:00:34.971Z",
+  "kind": "R0 static HTML/SVG mock, not implementation or performance evidence",
+  "totalFrames": 42,
+  "protectedTests": [
+    {
+      "file": "tests/prism-intro-screen.spec.ts",
+      "sha256": "d1374c63926fc4069e91a6a0a8808c6a4ac86e9be73bcb393d7b7e26c7be3eca"
+    },
+    {
+      "file": "tests/mobile-polish.spec.ts",
+      "sha256": "c4506ec1329ce241f062cdc3a09b37c62a4fa4e498634c6e33cea29f85b5f3a2"
+    },
+    {
+      "file": "tests/stabilization.spec.ts",
+      "sha256": "c2704a0bd38d4476c5a1f03df1e603e83760767b9c169734cf6279af8dfeccde"
+    }
+  ],
+  "fonts": [
+    "@fontsource-variable/space-grotesk@5.3.0 Latin variable 22,288 bytes",
+    "@fontsource-variable/jetbrains-mono@5.3.0 Latin variable 40,404 bytes"
+  ],
+  "crops": [
+    "bottom-ui-desktop-1440.png",
+    "bottom-ui-desktop-progress-1440.png",
+    "bottom-ui-mobile-390.png",
+    "bottom-ui-mobile-progress-390.png"
+  ],
+  "frames": [
+    {
+      "name": "desktop-0",
+      "state": 0,
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "IGNITING SOURCE",
+        "segments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-15",
+      "state": 15,
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          0.050000000000000044,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-37",
+      "state": 37,
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          1,
+          0.5899999999999999,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-62",
+      "state": 62,
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "SPLITTING THE SPECTRUM",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          0.33999999999999986,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-85",
+      "state": 85,
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "CALIBRATING",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.9500000000000002,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-100",
+      "state": 100,
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": true
+      }
+    },
+    {
+      "name": "desktop-exit-mid",
+      "state": "exit-mid",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-0",
+      "state": 0,
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "IGNITING SOURCE",
+        "segments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-15",
+      "state": 15,
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          0.050000000000000044,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-37",
+      "state": 37,
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          1,
+          0.5899999999999999,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-62",
+      "state": 62,
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "SPLITTING THE SPECTRUM",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          0.33999999999999986,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-85",
+      "state": 85,
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "CALIBRATING",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.9500000000000002,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-100",
+      "state": 100,
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": true
+      }
+    },
+    {
+      "name": "tablet-exit-mid",
+      "state": "exit-mid",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-0",
+      "state": 0,
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "IGNITING SOURCE",
+        "segments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-15",
+      "state": 15,
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          0.050000000000000044,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-37",
+      "state": 37,
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          1,
+          0.5899999999999999,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-62",
+      "state": 62,
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "SPLITTING THE SPECTRUM",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          0.33999999999999986,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-85",
+      "state": 85,
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "CALIBRATING",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.9500000000000002,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-100",
+      "state": 100,
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": true
+      }
+    },
+    {
+      "name": "mobile-exit-mid",
+      "state": "exit-mid",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-0",
+      "state": 0,
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "IGNITING SOURCE",
+        "segments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-15",
+      "state": 15,
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          0.050000000000000044,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-37",
+      "state": 37,
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          1,
+          0.5899999999999999,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-62",
+      "state": 62,
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "SPLITTING THE SPECTRUM",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          0.33999999999999986,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-85",
+      "state": 85,
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "CALIBRATING",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.9500000000000002,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-100",
+      "state": 100,
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": true
+      }
+    },
+    {
+      "name": "large-desktop-exit-mid",
+      "state": "exit-mid",
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-0",
+      "state": 0,
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "IGNITING SOURCE",
+        "segments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-15",
+      "state": 15,
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          0.050000000000000044,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-37",
+      "state": 37,
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          1,
+          0.5899999999999999,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-62",
+      "state": 62,
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "SPLITTING THE SPECTRUM",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          0.33999999999999986,
+          0,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-85",
+      "state": 85,
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "CALIBRATING",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.9500000000000002,
+          0
+        ],
+        "hintHidden": false,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-100",
+      "state": 100,
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": true
+      }
+    },
+    {
+      "name": "ultrawide-exit-mid",
+      "state": "exit-mid",
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-0",
+      "state": 0,
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "IGNITING SOURCE",
+        "segments": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": true,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-15",
+      "state": 15,
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          0.050000000000000044,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": true,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-37",
+      "state": 37,
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "ALIGNING OPTICS",
+        "segments": [
+          1,
+          1,
+          0.5899999999999999,
+          0,
+          0,
+          0,
+          0
+        ],
+        "hintHidden": true,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-62",
+      "state": 62,
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "SPLITTING THE SPECTRUM",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          0.33999999999999986,
+          0,
+          0
+        ],
+        "hintHidden": true,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-85",
+      "state": 85,
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "CALIBRATING",
+        "segments": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0.9500000000000002,
+          0
+        ],
+        "hintHidden": true,
+        "hasCTA": false,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-100",
+      "state": 100,
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": true
+      }
+    },
+    {
+      "name": "landscape-phone-exit-mid",
+      "state": "exit-mid",
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    }
+  ]
+}

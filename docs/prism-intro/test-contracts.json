@@ -1,0 +1,655 @@
+[
+  {
+    "file": "tests/prism-intro-screen.spec.ts",
+    "sha256": "d1374c63926fc4069e91a6a0a8808c6a4ac86e9be73bcb393d7b7e26c7be3eca",
+    "calls": [
+      {
+        "line": 8,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"dialog\", { name: \"Enter PRISM AI\" })"
+      },
+      {
+        "line": 11,
+        "method": "getByRole",
+        "expression": "intro.getByRole(\"button\", { name: /Enter the PRISM/i })"
+      },
+      {
+        "line": 12,
+        "method": "getByRole",
+        "expression": "intro.getByRole(\"button\", { name: /Skip intro/i })"
+      },
+      {
+        "line": 18,
+        "method": "getByRole",
+        "expression": "intro.getByRole(\"button\", { name: /Enter the PRISM/i })"
+      },
+      {
+        "line": 24,
+        "method": "getByRole",
+        "expression": "intro.getByRole(\"button\", { name: /Skip intro/i })"
+      },
+      {
+        "line": 26,
+        "method": "toHaveURL",
+        "expression": "expect(page).toHaveURL(/\\/events$/)"
+      },
+      {
+        "line": 33,
+        "method": "getByRole",
+        "expression": "intro.getByRole(\"button\", { name: /Enter the PRISM/i })"
+      },
+      {
+        "line": 35,
+        "method": "toHaveURL",
+        "expression": "expect(page).not.toHaveURL(/prismIntro=1/)"
+      },
+      {
+        "line": 42,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"dialog\", { name: \"Enter PRISM AI\" })"
+      }
+    ]
+  },
+  {
+    "file": "tests/mobile-polish.spec.ts",
+    "sha256": "c4506ec1329ce241f062cdc3a09b37c62a4fa4e498634c6e33cea29f85b5f3a2",
+    "calls": [
+      {
+        "line": 8,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Open menu\" })"
+      },
+      {
+        "line": 9,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"dialog\", { name: \"EXPLORE YOUR PRISM\" })"
+      },
+      {
+        "line": 14,
+        "method": "locator",
+        "expression": "dialog.locator(\".mobile-explore-navigation summary\")"
+      },
+      {
+        "line": 15,
+        "method": "getByRole",
+        "expression": "dialog.getByRole(\"link\", { name: \"Events\", exact: true })"
+      },
+      {
+        "line": 16,
+        "method": "toHaveURL",
+        "expression": "expect(page).toHaveURL(/\\/events$/)"
+      },
+      {
+        "line": 24,
+        "method": "locator",
+        "expression": "page.locator(\"footer.site-footer\")"
+      },
+      {
+        "line": 26,
+        "method": "locator",
+        "expression": "footer.locator(\".mobile-footer-links\")"
+      },
+      {
+        "line": 27,
+        "method": "locator",
+        "expression": "footer.locator(\".footer-wordmark\")"
+      },
+      {
+        "line": 28,
+        "method": "locator",
+        "expression": "footer.locator(\".mobile-footer-links summary\")"
+      },
+      {
+        "line": 30,
+        "method": "getByRole",
+        "expression": "footer.getByRole(\"link\", { name: \"Events & workshops\" })"
+      },
+      {
+        "line": 32,
+        "method": "locator",
+        "expression": "page.locator('a[href=\"/admin\"]')"
+      },
+      {
+        "line": 41,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"region\", { name: \"Featured projects carousel\", })"
+      },
+      {
+        "line": 45,
+        "method": "locator",
+        "expression": "carousel.locator(\".project-card\")"
+      },
+      {
+        "line": 49,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Next project\" })"
+      },
+      {
+        "line": 51,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Next project\" })"
+      },
+      {
+        "line": 52,
+        "method": "toHaveText",
+        "expression": "expect(page.locator(\".project-carousel-count\")).toHaveText( `2 / ${cardCount}`, )"
+      },
+      {
+        "line": 52,
+        "method": "locator",
+        "expression": "page.locator(\".project-carousel-count\")"
+      },
+      {
+        "line": 60,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Previous project\" })"
+      },
+      {
+        "line": 61,
+        "method": "toHaveText",
+        "expression": "expect(page.locator(\".project-carousel-count\")).toHaveText( `1 / ${cardCount}`, )"
+      },
+      {
+        "line": 61,
+        "method": "locator",
+        "expression": "page.locator(\".project-carousel-count\")"
+      }
+    ]
+  },
+  {
+    "file": "tests/stabilization.spec.ts",
+    "sha256": "c2704a0bd38d4476c5a1f03df1e603e83760767b9c169734cf6279af8dfeccde",
+    "calls": [
+      {
+        "line": 14,
+        "method": "toHaveText",
+        "expression": "expect(page.locator(\"h1\")).not.toHaveText(\"A small detour.\")"
+      },
+      {
+        "line": 14,
+        "method": "locator",
+        "expression": "page.locator(\"h1\")"
+      },
+      {
+        "line": 15,
+        "method": "toBe",
+        "expression": "expect.poll(() => attempts).toBe(2)"
+      },
+      {
+        "line": 16,
+        "method": "locator",
+        "expression": "page.locator(\".pp-intro h1\")"
+      },
+      {
+        "line": 17,
+        "method": "toHaveURL",
+        "expression": "expect(page).toHaveURL(new RegExp(`${path}$`))"
+      },
+      {
+        "line": 40,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"heading\", { name: \"A small detour.\" })"
+      },
+      {
+        "line": 45,
+        "method": "toBe",
+        "expression": "expect(documentLoads).toBe(2)"
+      },
+      {
+        "line": 47,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Reload the platform\" })"
+      },
+      {
+        "line": 50,
+        "method": "toBe",
+        "expression": "expect(documentLoads).toBe(2)"
+      },
+      {
+        "line": 56,
+        "method": "locator",
+        "expression": "page.locator(\".pp-intro h1\")"
+      },
+      {
+        "line": 58,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"heading\", { name: \"A small detour.\" })"
+      },
+      {
+        "line": 74,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Content\", exact: true })"
+      },
+      {
+        "line": 75,
+        "method": "selectOption",
+        "expression": "page.getByLabel(\"Content collection\").selectOption(\"events\")"
+      },
+      {
+        "line": 75,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Content collection\")"
+      },
+      {
+        "line": 76,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Add item\", exact: true })"
+      },
+      {
+        "line": 78,
+        "method": "getByText",
+        "expression": "page.getByText(\"Additional fields (JSON)\", { exact: true })"
+      },
+      {
+        "line": 80,
+        "method": "fill",
+        "expression": "page.getByLabel(\"Title\", { exact: true }).fill(\"Stabilization event\")"
+      },
+      {
+        "line": 80,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Title\", { exact: true })"
+      },
+      {
+        "line": 81,
+        "method": "fill",
+        "expression": "page .getByLabel(\"Description\", { exact: true }) .fill(\"A structured event saved entirely through the visual editor.\")"
+      },
+      {
+        "line": 81,
+        "method": "getByLabel",
+        "expression": "page .getByLabel(\"Description\", { exact: true })"
+      },
+      {
+        "line": 84,
+        "method": "fill",
+        "expression": "page.getByLabel(\"Starts at\", { exact: true }).fill(\"2030-02-03T14:00\")"
+      },
+      {
+        "line": 84,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Starts at\", { exact: true })"
+      },
+      {
+        "line": 85,
+        "method": "fill",
+        "expression": "page.getByLabel(\"Ends at\", { exact: true }).fill(\"2030-02-03T13:00\")"
+      },
+      {
+        "line": 85,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Ends at\", { exact: true })"
+      },
+      {
+        "line": 86,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Save content\", exact: true })"
+      },
+      {
+        "line": 87,
+        "method": "toContainText",
+        "expression": "expect(page.locator(\".cms-editor\").getByRole(\"alert\")).toContainText( \"end after it starts\", )"
+      },
+      {
+        "line": 87,
+        "method": "getByRole",
+        "expression": "page.locator(\".cms-editor\").getByRole(\"alert\")"
+      },
+      {
+        "line": 87,
+        "method": "locator",
+        "expression": "page.locator(\".cms-editor\")"
+      },
+      {
+        "line": 90,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Ends at\", { exact: true })"
+      },
+      {
+        "line": 91,
+        "method": "fill",
+        "expression": "page.getByLabel(\"Ends at\", { exact: true }).fill(\"2030-02-03T16:00\")"
+      },
+      {
+        "line": 91,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Ends at\", { exact: true })"
+      },
+      {
+        "line": 92,
+        "method": "fill",
+        "expression": "page .getByLabel(\"Registration closes\", { exact: true }) .fill(\"2030-02-03T13:00\")"
+      },
+      {
+        "line": 92,
+        "method": "getByLabel",
+        "expression": "page .getByLabel(\"Registration closes\", { exact: true })"
+      },
+      {
+        "line": 95,
+        "method": "fill",
+        "expression": "page .getByLabel(\"Event display timezone\", { exact: true }) .fill(\"Asia/Kolkata\")"
+      },
+      {
+        "line": 95,
+        "method": "getByLabel",
+        "expression": "page .getByLabel(\"Event display timezone\", { exact: true })"
+      },
+      {
+        "line": 98,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Add speakers\", exact: true })"
+      },
+      {
+        "line": 99,
+        "method": "fill",
+        "expression": "page.getByLabel(\"Name 1\", { exact: true }).fill(\"QA Speaker\")"
+      },
+      {
+        "line": 99,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Name 1\", { exact: true })"
+      },
+      {
+        "line": 100,
+        "method": "fill",
+        "expression": "page.getByLabel(\"Role 1\", { exact: true }).fill(\"Research facilitator\")"
+      },
+      {
+        "line": 100,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Role 1\", { exact: true })"
+      },
+      {
+        "line": 101,
+        "method": "pressSequentially",
+        "expression": "page .getByLabel(\"What to bring\", { exact: true }) .pressSequentially(\"Laptop\")"
+      },
+      {
+        "line": 101,
+        "method": "getByLabel",
+        "expression": "page .getByLabel(\"What to bring\", { exact: true })"
+      },
+      {
+        "line": 104,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"What to bring\", { exact: true })"
+      },
+      {
+        "line": 105,
+        "method": "pressSequentially",
+        "expression": "page .getByLabel(\"What to bring\", { exact: true }) .pressSequentially(\"Curiosity\")"
+      },
+      {
+        "line": 105,
+        "method": "getByLabel",
+        "expression": "page .getByLabel(\"What to bring\", { exact: true })"
+      },
+      {
+        "line": 108,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Save content\", exact: true })"
+      },
+      {
+        "line": 109,
+        "method": "locator",
+        "expression": "page.locator(\".cms-editor\")"
+      },
+      {
+        "line": 114,
+        "method": "toBe",
+        "expression": "expect(item.startsAt).toBe(\"2030-02-03T08:30:00.000Z\")"
+      },
+      {
+        "line": 115,
+        "method": "toBe",
+        "expression": "expect(item.endsAt).toBe(\"2030-02-03T10:30:00.000Z\")"
+      },
+      {
+        "line": 116,
+        "method": "toEqual",
+        "expression": "expect(item.speakers).toEqual([ { name: \"QA Speaker\", role: \"Research facilitator\" }, ])"
+      },
+      {
+        "line": 119,
+        "method": "toEqual",
+        "expression": "expect(item.requirements).toEqual([\"Laptop\", \"Curiosity\"])"
+      },
+      {
+        "line": 120,
+        "method": "toBe",
+        "expression": "expect(item.publicationStatus).toBe(\"draft\")"
+      },
+      {
+        "line": 121,
+        "method": "locator",
+        "expression": "page.locator(\".pp-admin-record\")"
+      },
+      {
+        "line": 122,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"heading\", { name: \"Stabilization event\", exact: true, })"
+      },
+      {
+        "line": 127,
+        "method": "getByRole",
+        "expression": "record.getByRole(\"button\", { name: \"Edit\", exact: true })"
+      },
+      {
+        "line": 128,
+        "method": "toHaveValue",
+        "expression": "expect(page.getByLabel(\"Starts at\", { exact: true })).toHaveValue( \"2030-02-03T14:00\", )"
+      },
+      {
+        "line": 128,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Starts at\", { exact: true })"
+      },
+      {
+        "line": 131,
+        "method": "toHaveValue",
+        "expression": "expect(page.getByLabel(\"Role 1\", { exact: true })).toHaveValue( \"Research facilitator\", )"
+      },
+      {
+        "line": 131,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Role 1\", { exact: true })"
+      },
+      {
+        "line": 136,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Close content editor\" })"
+      },
+      {
+        "line": 148,
+        "method": "toBe",
+        "expression": "expect(update.ok()).toBe(true)"
+      },
+      {
+        "line": 150,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Content\", exact: true })"
+      },
+      {
+        "line": 151,
+        "method": "selectOption",
+        "expression": "page.getByLabel(\"Content collection\").selectOption(\"events\")"
+      },
+      {
+        "line": 151,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Content collection\")"
+      },
+      {
+        "line": 152,
+        "method": "getByRole",
+        "expression": "record.getByRole(\"button\", { name: \"Edit\", exact: true })"
+      },
+      {
+        "line": 153,
+        "method": "fill",
+        "expression": "page.getByLabel(\"Starts at\", { exact: true }).fill(\"2030-02-03T17:00\")"
+      },
+      {
+        "line": 153,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Starts at\", { exact: true })"
+      },
+      {
+        "line": 154,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"button\", { name: \"Save content\", exact: true })"
+      },
+      {
+        "line": 155,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Ends at\", { exact: true })"
+      },
+      {
+        "line": 156,
+        "method": "toContainText",
+        "expression": "expect(page.locator(\".cms-editor\").getByRole(\"alert\")).toContainText( \"end after it starts\", )"
+      },
+      {
+        "line": 156,
+        "method": "getByRole",
+        "expression": "page.locator(\".cms-editor\").getByRole(\"alert\")"
+      },
+      {
+        "line": 156,
+        "method": "locator",
+        "expression": "page.locator(\".cms-editor\")"
+      },
+      {
+        "line": 167,
+        "method": "locator",
+        "expression": "page.locator(\".spectrum-beam-scene\")"
+      },
+      {
+        "line": 169,
+        "method": "toHaveAttribute",
+        "expression": "expect(scene).toHaveAttribute(\"data-painted\", \"true\")"
+      },
+      {
+        "line": 172,
+        "method": "toHaveAttribute",
+        "expression": "expect(scene).toHaveAttribute(\"data-painted\", \"true\")"
+      },
+      {
+        "line": 174,
+        "method": "locator",
+        "expression": "scene.locator(\"canvas\")"
+      },
+      {
+        "line": 175,
+        "method": "locator",
+        "expression": "scene.locator(\".spectrum-static\")"
+      },
+      {
+        "line": 176,
+        "method": "toHaveCSS",
+        "expression": "expect(scene.locator(\"canvas\")).toHaveCSS(\"opacity\", \"0\")"
+      },
+      {
+        "line": 176,
+        "method": "locator",
+        "expression": "scene.locator(\"canvas\")"
+      },
+      {
+        "line": 177,
+        "method": "locator",
+        "expression": "scene.locator(\"canvas\")"
+      },
+      {
+        "line": 178,
+        "method": "toHaveAttribute",
+        "expression": "expect(scene).toHaveAttribute(\"data-painted\", \"true\")"
+      },
+      {
+        "line": 184,
+        "method": "toHaveAttribute",
+        "expression": "expect(scene).toHaveAttribute(\"data-painted\", \"true\")"
+      },
+      {
+        "line": 185,
+        "method": "locator",
+        "expression": "scene .locator(\"canvas\")"
+      },
+      {
+        "line": 193,
+        "method": "toBe",
+        "expression": "expect(painted).toBe(true)"
+      },
+      {
+        "line": 204,
+        "method": "locator",
+        "expression": "page.locator(\".spectrum-static\")"
+      },
+      {
+        "line": 222,
+        "method": "getByLabel",
+        "expression": "page.getByLabel(\"Project title\", { exact: true })"
+      },
+      {
+        "line": 226,
+        "method": "fill",
+        "expression": "title.fill(\"Mobile campus assistant\")"
+      },
+      {
+        "line": 232,
+        "method": "fill",
+        "expression": "page .getByLabel(label, { exact: true }) .fill( \"A useful campus project with documented evaluation and accessible design.\", )"
+      },
+      {
+        "line": 232,
+        "method": "getByLabel",
+        "expression": "page .getByLabel(label, { exact: true })"
+      },
+      {
+        "line": 237,
+        "method": "getByRole",
+        "expression": "page .getByRole(\"button\", { name: \"Submit for review\", exact: true })"
+      },
+      {
+        "line": 241,
+        "method": "getByText",
+        "expression": "page.getByText(\"Saved. Your project is awaiting review.\")"
+      },
+      {
+        "line": 244,
+        "method": "toHaveText",
+        "expression": "expect(page.locator(\".workflow-record h3\")).toHaveText( \"Mobile campus assistant\", )"
+      },
+      {
+        "line": 244,
+        "method": "locator",
+        "expression": "page.locator(\".workflow-record h3\")"
+      },
+      {
+        "line": 254,
+        "method": "toContain",
+        "expression": "expect(html).toContain('data-prerendered=\"true\"')"
+      },
+      {
+        "line": 255,
+        "method": "toContain",
+        "expression": "expect(html).toContain('id=\"hero-title\"')"
+      },
+      {
+        "line": 262,
+        "method": "getByRole",
+        "expression": "page .getByRole(\"button\", { name: \"Find your people\", exact: true })"
+      },
+      {
+        "line": 266,
+        "method": "getByRole",
+        "expression": "page.getByRole(\"dialog\")"
+      },
+      {
+        "line": 267,
+        "method": "toEqual",
+        "expression": "expect(errors).toEqual([])"
+      }
+    ]
+  }
+]

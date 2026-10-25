@@ -1,0 +1,5163 @@
+{
+  "beforeExit": {
+    "renderers": [
+      {
+        "createdAt": 1931.800000000745,
+        "disposedAt": 1954.3999999985099,
+        "drawsAfterDispose": 0,
+        "gpuTimerSupported": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "memoryBeforeDispose": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "memoryAfterDispose": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      {
+        "createdAt": 2073,
+        "disposedAt": 2097.89999999851,
+        "drawsAfterDispose": 0,
+        "gpuTimerSupported": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "memoryBeforeDispose": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "memoryAfterDispose": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      {
+        "createdAt": 2132.5,
+        "disposedAt": 2153.800000000745,
+        "drawsAfterDispose": 0,
+        "gpuTimerSupported": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "memoryBeforeDispose": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "memoryAfterDispose": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      {
+        "createdAt": 2186.699999999255,
+        "disposedAt": 2303,
+        "drawsAfterDispose": 0,
+        "gpuTimerSupported": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "memoryBeforeDispose": {
+          "geometries": 1,
+          "textures": 1
+        },
+        "memoryAfterDispose": {
+          "geometries": 1,
+          "textures": 1
+        }
+      },
+      {
+        "createdAt": 2334,
+        "disposedAt": 2354.39999999851,
+        "drawsAfterDispose": 0,
+        "gpuTimerSupported": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "memoryBeforeDispose": {
+          "geometries": 0,
+          "textures": 1
+        },
+        "memoryAfterDispose": {
+          "geometries": 0,
+          "textures": 1
+        }
+      },
+      {
+        "createdAt": 2422.5,
+        "disposedAt": 2504,
+        "drawsAfterDispose": 0,
+        "gpuTimerSupported": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        },
+        "memoryBeforeDispose": {
+          "geometries": 1,
+          "textures": 1
+        },
+        "memoryAfterDispose": {
+          "geometries": 1,
+          "textures": 1
+        }
+      },
+      {
+        "createdAt": 2530.39999999851,
+        "disposedAt": null,
+        "drawsAfterDispose": 0,
+        "gpuTimerSupported": true,
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "attributes": {
+          "alpha": true,
+          "antialias": true,
+          "depth": true,
+          "desynchronized": false,
+          "failIfMajorPerformanceCaveat": false,
+          "powerPreference": "default",
+          "premultipliedAlpha": true,
+          "preserveDrawingBuffer": false,
+          "stencil": false,
+          "xrCompatible": false
+        }
+      }
+    ],
+    "frames": [
+      {
+        "start": 2280.300000000745,
+        "duration": 20.599999997764826,
+        "rendererId": 3,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2466.099999997765,
+        "duration": 16.600000001490116,
+        "rendererId": 5,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2493.89999999851,
+        "duration": 1.9000000022351742,
+        "rendererId": 5,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2500.800000000745,
+        "duration": 1.0999999977648258,
+        "rendererId": 5,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2570.099999997765,
+        "duration": 17.600000001490116,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2604.89999999851,
+        "duration": 1.300000000745058,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2633,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2639.800000000745,
+        "duration": 1.2999999970197678,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2667.599999997765,
+        "duration": 1.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2702.300000000745,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2737,
+        "duration": 1.199999999254942,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2771.800000000745,
+        "duration": 1.3999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2799.800000000745,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2806.599999997765,
+        "duration": 0.9000000022351742,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2834.5,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2869.300000000745,
+        "duration": 0.7999999970197678,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2904,
+        "duration": 1.199999999254942,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2938.699999999255,
+        "duration": 1.199999999254942,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2966.5,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 2973.699999999255,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3001.39999999851,
+        "duration": 1.199999999254942,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3036.099999997765,
+        "duration": 1.2000000029802322,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3071.599999997765,
+        "duration": 1.1000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3106.300000000745,
+        "duration": 1.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3133.800000000745,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3140.300000000745,
+        "duration": 1.0999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3168.199999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3203.199999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3238.89999999851,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3265.89999999851,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3272.699999999255,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3301,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3307.300000000745,
+        "duration": 1.199999999254942,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3335.5,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3370.099999997765,
+        "duration": 0.7000000029802322,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3404.699999999255,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3432.800000000745,
+        "duration": 0.7999999970197678,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3439.5,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3467.5,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3502.39999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3537.099999997765,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3571.800000000745,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3599.300000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3606.39999999851,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3634.300000000745,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3669.300000000745,
+        "duration": 0.3999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3703.699999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3738.5,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3766.5,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3773.199999999255,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3801.199999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3835.699999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3870.599999997765,
+        "duration": 0.9000000022351742,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3905.599999997765,
+        "duration": 0.7000000029802322,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3933.699999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3939.89999999851,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 3968.099999997765,
+        "duration": 0.7000000029802322,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4002.89999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4037.300000000745,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4072.5,
+        "duration": 1.199999999254942,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4100.300000000745,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4107.300000000745,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4135.099999997765,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4170,
+        "duration": 1.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4204.300000000745,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4239.599999997765,
+        "duration": 1.1000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4267,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4274,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4301.800000000745,
+        "duration": 1.0999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4336.699999999255,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4371.5,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4399.300000000745,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4406.099999997765,
+        "duration": 1.4000000022351742,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4434.199999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4468.5,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4503.699999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4538.300000000745,
+        "duration": 1.3999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4567.5,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4573,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4601.099999997765,
+        "duration": 0.7000000029802322,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4635.699999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4671,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4705.39999999851,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4733.5,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4740.300000000745,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4767.800000000745,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4802.89999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4837.5,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4872.199999999255,
+        "duration": 1.3999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4900.099999997765,
+        "duration": 0.7000000029802322,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4907,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4934.800000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 4969.5,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5004.39999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5039,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5066.699999999255,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5073.699999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5101.39999999851,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5136.199999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5171.199999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5198.89999999851,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5205.89999999851,
+        "duration": 0.9000000022351742,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5233.800000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5240.599999997765,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5268.39999999851,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5303.300000000745,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5337.89999999851,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5365.699999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5372.599999997765,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5400.89999999851,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5435.39999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5470.199999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5505.099999997765,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5532.800000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5539.800000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5567.5,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5602.300000000745,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5637.300000000745,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5671.89999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5699.5,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5706.699999999255,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5734.699999999255,
+        "duration": 1.1000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5769.89999999851,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5804.300000000745,
+        "duration": 1,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5839.099999997765,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5866.89999999851,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5873.699999999255,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5901.599999997765,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5936.5,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 5971.300000000745,
+        "duration": 0.7999999970197678,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6005.89999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6033.699999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6040.5,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6068.699999999255,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6103.199999999255,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6137.89999999851,
+        "duration": 0.9000000022351742,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6172.699999999255,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6200.300000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6207.300000000745,
+        "duration": 0.5,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6235.199999999255,
+        "duration": 0.3999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6270,
+        "duration": 1.199999999254942,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6305.199999999255,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6332.699999999255,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6339.699999999255,
+        "duration": 0.8999999985098839,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6367.699999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6402,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6437.199999999255,
+        "duration": 0.6999999992549419,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6533,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6534.300000000745,
+        "duration": 0.5999999977648258,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6568.89999999851,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6603.699999999255,
+        "duration": 0.8000000007450581,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6638.89999999851,
+        "duration": 0.6000000014901161,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      },
+      {
+        "start": 6903.300000000745,
+        "duration": 0.7999999970197678,
+        "rendererId": 6,
+        "calls": 18,
+        "triangles": 234,
+        "dpr": 1.0000000149011612,
+        "memory": {
+          "geometries": 15,
+          "textures": 7
+        }
+      }
+    ],
+    "callbacks": [
+      {
+        "start": 2277,
+        "duration": 24
+      },
+      {
+        "start": 2465.800000000745,
+        "duration": 17
+      },
+      {
+        "start": 2493.5,
+        "duration": 2.399999998509884
+      },
+      {
+        "start": 2500.5,
+        "duration": 1.5
+      },
+      {
+        "start": 2570,
+        "duration": 17.699999999254942
+      },
+      {
+        "start": 2604.699999999255,
+        "duration": 1.6000000014901161
+      },
+      {
+        "start": 2632.699999999255,
+        "duration": 1.300000000745058
+      },
+      {
+        "start": 2639.599999997765,
+        "duration": 1.5
+      },
+      {
+        "start": 2667.300000000745,
+        "duration": 1.7999999970197678
+      },
+      {
+        "start": 2702.199999999255,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 2736.89999999851,
+        "duration": 1.300000000745058
+      },
+      {
+        "start": 2771.800000000745,
+        "duration": 1.3999999985098839
+      },
+      {
+        "start": 2799.599999997765,
+        "duration": 1.2000000029802322
+      },
+      {
+        "start": 2806.5,
+        "duration": 1
+      },
+      {
+        "start": 2834.300000000745,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 2869.099999997765,
+        "duration": 1
+      },
+      {
+        "start": 2903.89999999851,
+        "duration": 1.300000000745058
+      },
+      {
+        "start": 2938.599999997765,
+        "duration": 1.300000000745058
+      },
+      {
+        "start": 2966.39999999851,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 2973.5,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 3001.199999999255,
+        "duration": 1.5
+      },
+      {
+        "start": 3035.89999999851,
+        "duration": 1.4000000022351742
+      },
+      {
+        "start": 3071.39999999851,
+        "duration": 1.4000000022351742
+      },
+      {
+        "start": 3106,
+        "duration": 1.800000000745058
+      },
+      {
+        "start": 3133.599999997765,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 3140.199999999255,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 3168.099999997765,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 3203,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 3238.800000000745,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 3265.699999999255,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 3272.5,
+        "duration": 1
+      },
+      {
+        "start": 3300.800000000745,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 3307.199999999255,
+        "duration": 1.300000000745058
+      },
+      {
+        "start": 3335.300000000745,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 3369.89999999851,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 3404.699999999255,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 3432.599999997765,
+        "duration": 1
+      },
+      {
+        "start": 3439.39999999851,
+        "duration": 1
+      },
+      {
+        "start": 3467.300000000745,
+        "duration": 0.7999999970197678
+      },
+      {
+        "start": 3502.300000000745,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 3536.89999999851,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 3571.599999997765,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 3599.199999999255,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 3606.300000000745,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 3634.199999999255,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 3669.099999997765,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 3703.599999997765,
+        "duration": 0.7000000029802322
+      },
+      {
+        "start": 3738.39999999851,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 3766.300000000745,
+        "duration": 0.7999999970197678
+      },
+      {
+        "start": 3773,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 3801,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 3835.599999997765,
+        "duration": 0.7000000029802322
+      },
+      {
+        "start": 3870.5,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 3905.300000000745,
+        "duration": 1
+      },
+      {
+        "start": 3933.39999999851,
+        "duration": 1
+      },
+      {
+        "start": 3939.89999999851,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 3967.800000000745,
+        "duration": 1
+      },
+      {
+        "start": 4002.800000000745,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 4037.199999999255,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 4072.199999999255,
+        "duration": 1.5
+      },
+      {
+        "start": 4100.199999999255,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 4107.099999997765,
+        "duration": 1.2000000029802322
+      },
+      {
+        "start": 4135,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 4169.800000000745,
+        "duration": 2.099999997764826
+      },
+      {
+        "start": 4204.099999997765,
+        "duration": 1.1000000014901161
+      },
+      {
+        "start": 4239.39999999851,
+        "duration": 1.300000000745058
+      },
+      {
+        "start": 4266.89999999851,
+        "duration": 1
+      },
+      {
+        "start": 4273.800000000745,
+        "duration": 1
+      },
+      {
+        "start": 4301.599999997765,
+        "duration": 1.300000000745058
+      },
+      {
+        "start": 4336.599999997765,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 4371.300000000745,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 4399.099999997765,
+        "duration": 1.2000000029802322
+      },
+      {
+        "start": 4406.099999997765,
+        "duration": 1.4000000022351742
+      },
+      {
+        "start": 4433.89999999851,
+        "duration": 1
+      },
+      {
+        "start": 4468.5,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 4503.599999997765,
+        "duration": 0.7000000029802322
+      },
+      {
+        "start": 4538.099999997765,
+        "duration": 1.6000000014901161
+      },
+      {
+        "start": 4567.5,
+        "duration": 0.5999999977648258
+      },
+      {
+        "start": 4572.89999999851,
+        "duration": 1
+      },
+      {
+        "start": 4600.800000000745,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 4635.599999997765,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 4670.800000000745,
+        "duration": 1
+      },
+      {
+        "start": 4705.199999999255,
+        "duration": 1
+      },
+      {
+        "start": 4733.199999999255,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 4740.099999997765,
+        "duration": 1.2000000029802322
+      },
+      {
+        "start": 4767.599999997765,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 4802.699999999255,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 4837.39999999851,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 4872,
+        "duration": 1.699999999254942
+      },
+      {
+        "start": 4900,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 4906.800000000745,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 4934.599999997765,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 4969.5,
+        "duration": 0.5999999977648258
+      },
+      {
+        "start": 5004.300000000745,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5038.800000000745,
+        "duration": 1
+      },
+      {
+        "start": 5066.599999997765,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 5073.599999997765,
+        "duration": 0.7000000029802322
+      },
+      {
+        "start": 5101.300000000745,
+        "duration": 0.5999999977648258
+      },
+      {
+        "start": 5136.099999997765,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 5171.099999997765,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 5198.699999999255,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5205.800000000745,
+        "duration": 1
+      },
+      {
+        "start": 5233.699999999255,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5240.599999997765,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 5268.199999999255,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5303.199999999255,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 5337.800000000745,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 5365.699999999255,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 5372.5,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5400.800000000745,
+        "duration": 0.5999999977648258
+      },
+      {
+        "start": 5435.300000000745,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5470.099999997765,
+        "duration": 0.7000000029802322
+      },
+      {
+        "start": 5504.89999999851,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 5532.699999999255,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 5539.699999999255,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 5567.300000000745,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 5602.199999999255,
+        "duration": 0.6000000014901161
+      },
+      {
+        "start": 5637.099999997765,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 5671.800000000745,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5699.39999999851,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5706.599999997765,
+        "duration": 1
+      },
+      {
+        "start": 5734.599999997765,
+        "duration": 1.2000000029802322
+      },
+      {
+        "start": 5769.699999999255,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 5804.199999999255,
+        "duration": 1.1000000014901161
+      },
+      {
+        "start": 5838.699999999255,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 5866.699999999255,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 5873.5,
+        "duration": 1
+      },
+      {
+        "start": 5901.5,
+        "duration": 0.5999999977648258
+      },
+      {
+        "start": 5936.300000000745,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 5970.89999999851,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 6005.699999999255,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 6033.5,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 6040.300000000745,
+        "duration": 1.2999999970197678
+      },
+      {
+        "start": 6068.39999999851,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 6103,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 6137.800000000745,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 6172.39999999851,
+        "duration": 0.9000000022351742
+      },
+      {
+        "start": 6200.199999999255,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 6207.099999997765,
+        "duration": 0.7000000029802322
+      },
+      {
+        "start": 6235.199999999255,
+        "duration": 0.3999999985098839
+      },
+      {
+        "start": 6269.699999999255,
+        "duration": 1.5
+      },
+      {
+        "start": 6304.89999999851,
+        "duration": 1.199999999254942
+      },
+      {
+        "start": 6332.5,
+        "duration": 1
+      },
+      {
+        "start": 6339.5,
+        "duration": 1.0999999977648258
+      },
+      {
+        "start": 6367.5,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 6401.89999999851,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 6437,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 6532.89999999851,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 6534.199999999255,
+        "duration": 0.6999999992549419
+      },
+      {
+        "start": 6568.800000000745,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 6603.699999999255,
+        "duration": 0.8000000007450581
+      },
+      {
+        "start": 6638.699999999255,
+        "duration": 0.8999999985098839
+      },
+      {
+        "start": 6903.099999997765,
+        "duration": 1
+      }
+    ],
+    "cadence": [
+      167.3,
+      7,
+      424.20000000000005,
+      20.899999999999977,
+      333.69999999999993,
+      799.8,
+      146.0999999999999,
+      7,
+      48.70000000000027,
+      7,
+      48.59999999999991,
+      13.800000000000182,
+      55.69999999999982,
+      27.800000000000182,
+      48.69999999999982,
+      7,
+      83.40000000000009,
+      7,
+      6.900000000000091,
+      7,
+      6.899999999999636,
+      13.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      27.90000000000009,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      14,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      7,
+      6.799999999999727,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      6.900000000000091,
+      7,
+      7.099999999999909,
+      6.800000000000182,
+      6.899999999999636,
+      7.100000000000364,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7.099999999999909,
+      6.799999999999727,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      7.099999999999909,
+      6.900000000000091,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7.099999999999909,
+      6.800000000000182,
+      7,
+      7,
+      7,
+      7,
+      6.800000000000182,
+      6.899999999999636,
+      7.100000000000364,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7.099999999999909,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7.099999999999909,
+      6.799999999999727,
+      6.900000000000091,
+      7,
+      7,
+      7.099999999999909,
+      6.800000000000182,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7.099999999999909,
+      6.900000000000091,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7,
+      7.099999999999909,
+      6.800000000000182,
+      7,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      6.899999999999636,
+      6.900000000000091,
+      7,
+      7,
+      7.200000000000273,
+      6.699999999999818,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7.099999999999909,
+      6.900000000000091,
+      6.800000000000182,
+      7.099999999999909,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.799999999999727,
+      7,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      7,
+      6.899999999999636,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7.099999999999909,
+      6.900000000000091,
+      6.900000000000091,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      6.900000000000091,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7,
+      6.900000000000091,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7,
+      7,
+      6.800000000000182,
+      7.099999999999909,
+      6.900000000000091,
+      6.900000000000091,
+      7,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000091,
+      7.099999999999909,
+      6.800000000000182,
+      7,
+      6.900000000000091,
+      6.900000000000091,
+      7.099999999999909,
+      6.900000000000091,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      7.100000000000364,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.800000000000182,
+      7.100000000000364,
+      7,
+      6.899999999999636,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7.199999999999818,
+      6.800000000000182,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      6.900000000000546,
+      6.800000000000182,
+      7.099999999999454,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      7.100000000000364,
+      6.699999999999818,
+      7,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7.100000000000364,
+      6.899999999999636,
+      6.899999999999636,
+      6.900000000000546,
+      7.099999999999454,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7.100000000000364,
+      7,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.899999999999636,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      7,
+      7,
+      6.899999999999636,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.799999999999272,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      7,
+      6.800000000000182,
+      6.899999999999636,
+      7,
+      7.100000000000364,
+      6.899999999999636,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      7.100000000000364,
+      6.899999999999636,
+      6.800000000000182,
+      7,
+      7.100000000000364,
+      6.899999999999636,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.899999999999636,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      7.100000000000364,
+      6.899999999999636,
+      6.899999999999636,
+      7,
+      7,
+      6.800000000000182,
+      7.199999999999818,
+      6.700000000000728,
+      7,
+      7,
+      6.899999999999636,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      7.099999999999454,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      7.099999999999454,
+      6.800000000000182,
+      7,
+      6.900000000000546,
+      7.099999999999454,
+      6.900000000000546,
+      6.899999999999636,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      7,
+      7,
+      6.899999999999636,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7.100000000000364,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      7,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      7,
+      6.800000000000182,
+      7.300000000000182,
+      6.699999999999818,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7.099999999999454,
+      6.900000000000546,
+      7,
+      7,
+      6.800000000000182,
+      7,
+      7,
+      6.899999999999636,
+      6.899999999999636,
+      7.200000000000728,
+      6.799999999999272,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      6.900000000000546,
+      7,
+      7,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7,
+      62.600000000000364,
+      7,
+      6.899999999999636,
+      7,
+      6.900000000000546,
+      6.899999999999636,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      6.899999999999636,
+      7,
+      7,
+      6.900000000000546,
+      7,
+      264.2999999999993,
+      6.900000000000546
+    ],
+    "longTasks": [
+      {
+        "start": 194,
+        "duration": 170
+      },
+      {
+        "start": 435.80000000074506,
+        "duration": 55
+      },
+      {
+        "start": 837.3000000007451,
+        "duration": 1105
+      },
+      {
+        "start": 1953.8999999985099,
+        "duration": 128
+      },
+      {
+        "start": 2353.89999999851,
+        "duration": 81
+      }
+    ],
+    "gpu": [
+      {
+        "start": 2466.099999997765,
+        "ms": 5.480448,
+        "rendererId": 5
+      },
+      {
+        "start": 2570.099999997765,
+        "ms": 4.364288,
+        "rendererId": 6
+      },
+      {
+        "start": 2604.89999999851,
+        "ms": 0.282624,
+        "rendererId": 6
+      },
+      {
+        "start": 2633,
+        "ms": 0.326656,
+        "rendererId": 6
+      },
+      {
+        "start": 2639.800000000745,
+        "ms": 0.31232,
+        "rendererId": 6
+      },
+      {
+        "start": 2667.599999997765,
+        "ms": 0.243712,
+        "rendererId": 6
+      },
+      {
+        "start": 2702.300000000745,
+        "ms": 0.228352,
+        "rendererId": 6
+      },
+      {
+        "start": 2737,
+        "ms": 0.231424,
+        "rendererId": 6
+      },
+      {
+        "start": 2771.800000000745,
+        "ms": 0.33792,
+        "rendererId": 6
+      },
+      {
+        "start": 2799.800000000745,
+        "ms": 0.252928,
+        "rendererId": 6
+      },
+      {
+        "start": 2806.599999997765,
+        "ms": 0.29696,
+        "rendererId": 6
+      },
+      {
+        "start": 2834.5,
+        "ms": 0.232448,
+        "rendererId": 6
+      },
+      {
+        "start": 2869.300000000745,
+        "ms": 0.2304,
+        "rendererId": 6
+      },
+      {
+        "start": 2904,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 2938.699999999255,
+        "ms": 0.259072,
+        "rendererId": 6
+      },
+      {
+        "start": 2966.5,
+        "ms": 0.260096,
+        "rendererId": 6
+      },
+      {
+        "start": 2973.699999999255,
+        "ms": 0.259072,
+        "rendererId": 6
+      },
+      {
+        "start": 3001.39999999851,
+        "ms": 0.260096,
+        "rendererId": 6
+      },
+      {
+        "start": 3036.099999997765,
+        "ms": 0.27136,
+        "rendererId": 6
+      },
+      {
+        "start": 3071.599999997765,
+        "ms": 0.268288,
+        "rendererId": 6
+      },
+      {
+        "start": 3106.300000000745,
+        "ms": 0.262144,
+        "rendererId": 6
+      },
+      {
+        "start": 3133.800000000745,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3140.300000000745,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3168.199999999255,
+        "ms": 0.264192,
+        "rendererId": 6
+      },
+      {
+        "start": 3203.199999999255,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3238.89999999851,
+        "ms": 0.26112,
+        "rendererId": 6
+      },
+      {
+        "start": 3265.89999999851,
+        "ms": 0.259072,
+        "rendererId": 6
+      },
+      {
+        "start": 3272.699999999255,
+        "ms": 0.262144,
+        "rendererId": 6
+      },
+      {
+        "start": 3301,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3307.300000000745,
+        "ms": 0.265216,
+        "rendererId": 6
+      },
+      {
+        "start": 3335.5,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3370.099999997765,
+        "ms": 0.39936,
+        "rendererId": 6
+      },
+      {
+        "start": 3404.699999999255,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3432.800000000745,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3439.5,
+        "ms": 0.265216,
+        "rendererId": 6
+      },
+      {
+        "start": 3467.5,
+        "ms": 0.264192,
+        "rendererId": 6
+      },
+      {
+        "start": 3502.39999999851,
+        "ms": 0.26624,
+        "rendererId": 6
+      },
+      {
+        "start": 3537.099999997765,
+        "ms": 0.267264,
+        "rendererId": 6
+      },
+      {
+        "start": 3571.800000000745,
+        "ms": 0.26624,
+        "rendererId": 6
+      },
+      {
+        "start": 3599.300000000745,
+        "ms": 0.26624,
+        "rendererId": 6
+      },
+      {
+        "start": 3606.39999999851,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3634.300000000745,
+        "ms": 0.267264,
+        "rendererId": 6
+      },
+      {
+        "start": 3669.300000000745,
+        "ms": 0.272384,
+        "rendererId": 6
+      },
+      {
+        "start": 3703.699999999255,
+        "ms": 0.26624,
+        "rendererId": 6
+      },
+      {
+        "start": 3738.5,
+        "ms": 0.268288,
+        "rendererId": 6
+      },
+      {
+        "start": 3766.5,
+        "ms": 0.274432,
+        "rendererId": 6
+      },
+      {
+        "start": 3773.199999999255,
+        "ms": 0.236544,
+        "rendererId": 6
+      },
+      {
+        "start": 3801.199999999255,
+        "ms": 0.269312,
+        "rendererId": 6
+      },
+      {
+        "start": 3835.699999999255,
+        "ms": 0.27648,
+        "rendererId": 6
+      },
+      {
+        "start": 3870.599999997765,
+        "ms": 0.268288,
+        "rendererId": 6
+      },
+      {
+        "start": 3905.599999997765,
+        "ms": 0.267264,
+        "rendererId": 6
+      },
+      {
+        "start": 3933.699999999255,
+        "ms": 0.263168,
+        "rendererId": 6
+      },
+      {
+        "start": 3939.89999999851,
+        "ms": 0.264192,
+        "rendererId": 6
+      },
+      {
+        "start": 3968.099999997765,
+        "ms": 0.756736,
+        "rendererId": 6
+      },
+      {
+        "start": 4002.89999999851,
+        "ms": 0.851968,
+        "rendererId": 6
+      },
+      {
+        "start": 4037.300000000745,
+        "ms": 0.879616,
+        "rendererId": 6
+      },
+      {
+        "start": 4072.5,
+        "ms": 0.87552,
+        "rendererId": 6
+      },
+      {
+        "start": 4100.300000000745,
+        "ms": 0.871424,
+        "rendererId": 6
+      },
+      {
+        "start": 4107.300000000745,
+        "ms": 0.854016,
+        "rendererId": 6
+      },
+      {
+        "start": 4135.099999997765,
+        "ms": 0.842752,
+        "rendererId": 6
+      },
+      {
+        "start": 4170,
+        "ms": 0.85504,
+        "rendererId": 6
+      },
+      {
+        "start": 4204.300000000745,
+        "ms": 0.859136,
+        "rendererId": 6
+      },
+      {
+        "start": 4239.599999997765,
+        "ms": 0.85504,
+        "rendererId": 6
+      },
+      {
+        "start": 4267,
+        "ms": 0.878592,
+        "rendererId": 6
+      },
+      {
+        "start": 4274,
+        "ms": 0.86016,
+        "rendererId": 6
+      },
+      {
+        "start": 4301.800000000745,
+        "ms": 0.874496,
+        "rendererId": 6
+      },
+      {
+        "start": 4336.699999999255,
+        "ms": 0.8704,
+        "rendererId": 6
+      },
+      {
+        "start": 4371.5,
+        "ms": 0.89088,
+        "rendererId": 6
+      },
+      {
+        "start": 4399.300000000745,
+        "ms": 0.886784,
+        "rendererId": 6
+      },
+      {
+        "start": 4406.099999997765,
+        "ms": 0.871424,
+        "rendererId": 6
+      },
+      {
+        "start": 4434.199999999255,
+        "ms": 0.86528,
+        "rendererId": 6
+      },
+      {
+        "start": 4468.5,
+        "ms": 0.87552,
+        "rendererId": 6
+      },
+      {
+        "start": 4503.699999999255,
+        "ms": 0.891904,
+        "rendererId": 6
+      },
+      {
+        "start": 4538.300000000745,
+        "ms": 0.869376,
+        "rendererId": 6
+      },
+      {
+        "start": 4573,
+        "ms": 0.933888,
+        "rendererId": 6
+      },
+      {
+        "start": 4567.5,
+        "ms": 0.888832,
+        "rendererId": 6
+      },
+      {
+        "start": 4601.099999997765,
+        "ms": 0.883712,
+        "rendererId": 6
+      },
+      {
+        "start": 4635.699999999255,
+        "ms": 0.882688,
+        "rendererId": 6
+      },
+      {
+        "start": 4671,
+        "ms": 0.886784,
+        "rendererId": 6
+      },
+      {
+        "start": 4705.39999999851,
+        "ms": 0.891904,
+        "rendererId": 6
+      },
+      {
+        "start": 4733.5,
+        "ms": 0.884736,
+        "rendererId": 6
+      },
+      {
+        "start": 4740.300000000745,
+        "ms": 0.91648,
+        "rendererId": 6
+      },
+      {
+        "start": 4767.800000000745,
+        "ms": 0.90112,
+        "rendererId": 6
+      },
+      {
+        "start": 4802.89999999851,
+        "ms": 0.896,
+        "rendererId": 6
+      },
+      {
+        "start": 4837.5,
+        "ms": 0.894976,
+        "rendererId": 6
+      },
+      {
+        "start": 4872.199999999255,
+        "ms": 0.899072,
+        "rendererId": 6
+      },
+      {
+        "start": 4900.099999997765,
+        "ms": 0.904192,
+        "rendererId": 6
+      },
+      {
+        "start": 4907,
+        "ms": 0.896,
+        "rendererId": 6
+      },
+      {
+        "start": 4934.800000000745,
+        "ms": 0.898048,
+        "rendererId": 6
+      },
+      {
+        "start": 4969.5,
+        "ms": 0.91136,
+        "rendererId": 6
+      },
+      {
+        "start": 5004.39999999851,
+        "ms": 0.933888,
+        "rendererId": 6
+      },
+      {
+        "start": 5039,
+        "ms": 0.923648,
+        "rendererId": 6
+      },
+      {
+        "start": 5066.699999999255,
+        "ms": 0.923648,
+        "rendererId": 6
+      },
+      {
+        "start": 5073.699999999255,
+        "ms": 0.920576,
+        "rendererId": 6
+      },
+      {
+        "start": 5101.39999999851,
+        "ms": 0.920576,
+        "rendererId": 6
+      },
+      {
+        "start": 5136.199999999255,
+        "ms": 0.924672,
+        "rendererId": 6
+      },
+      {
+        "start": 5171.199999999255,
+        "ms": 0.937984,
+        "rendererId": 6
+      },
+      {
+        "start": 5198.89999999851,
+        "ms": 0.937984,
+        "rendererId": 6
+      },
+      {
+        "start": 5205.89999999851,
+        "ms": 0.93184,
+        "rendererId": 6
+      },
+      {
+        "start": 5233.800000000745,
+        "ms": 0.934912,
+        "rendererId": 6
+      },
+      {
+        "start": 5240.599999997765,
+        "ms": 0.935936,
+        "rendererId": 6
+      },
+      {
+        "start": 5268.39999999851,
+        "ms": 0.935936,
+        "rendererId": 6
+      },
+      {
+        "start": 5303.300000000745,
+        "ms": 0.93184,
+        "rendererId": 6
+      },
+      {
+        "start": 5337.89999999851,
+        "ms": 0.943104,
+        "rendererId": 6
+      },
+      {
+        "start": 5365.699999999255,
+        "ms": 0.946176,
+        "rendererId": 6
+      },
+      {
+        "start": 5372.599999997765,
+        "ms": 0.913408,
+        "rendererId": 6
+      },
+      {
+        "start": 5400.89999999851,
+        "ms": 0.949248,
+        "rendererId": 6
+      },
+      {
+        "start": 5435.39999999851,
+        "ms": 0.951296,
+        "rendererId": 6
+      },
+      {
+        "start": 5470.199999999255,
+        "ms": 0.954368,
+        "rendererId": 6
+      },
+      {
+        "start": 5505.099999997765,
+        "ms": 0.9472,
+        "rendererId": 6
+      },
+      {
+        "start": 5532.800000000745,
+        "ms": 0.950272,
+        "rendererId": 6
+      },
+      {
+        "start": 5539.800000000745,
+        "ms": 0.953344,
+        "rendererId": 6
+      },
+      {
+        "start": 5567.5,
+        "ms": 0.96256,
+        "rendererId": 6
+      },
+      {
+        "start": 5602.300000000745,
+        "ms": 0.966656,
+        "rendererId": 6
+      },
+      {
+        "start": 5637.300000000745,
+        "ms": 0.974848,
+        "rendererId": 6
+      },
+      {
+        "start": 5671.89999999851,
+        "ms": 0.968704,
+        "rendererId": 6
+      },
+      {
+        "start": 5699.5,
+        "ms": 0.96768,
+        "rendererId": 6
+      },
+      {
+        "start": 5706.699999999255,
+        "ms": 0.960512,
+        "rendererId": 6
+      },
+      {
+        "start": 5734.699999999255,
+        "ms": 0.966656,
+        "rendererId": 6
+      },
+      {
+        "start": 5769.89999999851,
+        "ms": 0.968704,
+        "rendererId": 6
+      },
+      {
+        "start": 5804.300000000745,
+        "ms": 0.966656,
+        "rendererId": 6
+      },
+      {
+        "start": 5839.099999997765,
+        "ms": 1.01888,
+        "rendererId": 6
+      },
+      {
+        "start": 5866.89999999851,
+        "ms": 0.970752,
+        "rendererId": 6
+      },
+      {
+        "start": 5873.699999999255,
+        "ms": 0.971776,
+        "rendererId": 6
+      },
+      {
+        "start": 5901.599999997765,
+        "ms": 0.968704,
+        "rendererId": 6
+      },
+      {
+        "start": 5936.5,
+        "ms": 0.96768,
+        "rendererId": 6
+      },
+      {
+        "start": 5971.300000000745,
+        "ms": 0.97792,
+        "rendererId": 6
+      },
+      {
+        "start": 6005.89999999851,
+        "ms": 1.00352,
+        "rendererId": 6
+      },
+      {
+        "start": 6040.5,
+        "ms": 0.990208,
+        "rendererId": 6
+      },
+      {
+        "start": 6033.699999999255,
+        "ms": 0.99328,
+        "rendererId": 6
+      },
+      {
+        "start": 6068.699999999255,
+        "ms": 0.986112,
+        "rendererId": 6
+      },
+      {
+        "start": 6103.199999999255,
+        "ms": 0.991232,
+        "rendererId": 6
+      },
+      {
+        "start": 6137.89999999851,
+        "ms": 0.991232,
+        "rendererId": 6
+      },
+      {
+        "start": 6172.699999999255,
+        "ms": 1.708032,
+        "rendererId": 6
+      },
+      {
+        "start": 6200.300000000745,
+        "ms": 1.722368,
+        "rendererId": 6
+      },
+      {
+        "start": 6207.300000000745,
+        "ms": 2.188288,
+        "rendererId": 6
+      },
+      {
+        "start": 6235.199999999255,
+        "ms": 1.72032,
+        "rendererId": 6
+      },
+      {
+        "start": 6270,
+        "ms": 1.77152,
+        "rendererId": 6
+      },
+      {
+        "start": 6305.199999999255,
+        "ms": 1.718272,
+        "rendererId": 6
+      },
+      {
+        "start": 6332.699999999255,
+        "ms": 2.97984,
+        "rendererId": 6
+      },
+      {
+        "start": 6339.699999999255,
+        "ms": 2.21184,
+        "rendererId": 6
+      },
+      {
+        "start": 6367.699999999255,
+        "ms": 1.696768,
+        "rendererId": 6
+      },
+      {
+        "start": 6402,
+        "ms": 2.808832,
+        "rendererId": 6
+      },
+      {
+        "start": 6437.199999999255,
+        "ms": 1.650688,
+        "rendererId": 6
+      },
+      {
+        "start": 6568.89999999851,
+        "ms": 1.038336,
+        "rendererId": 6
+      },
+      {
+        "start": 6534.300000000745,
+        "ms": 1.078272,
+        "rendererId": 6
+      },
+      {
+        "start": 6533,
+        "ms": 2.21696,
+        "rendererId": 6
+      },
+      {
+        "start": 6638.89999999851,
+        "ms": 0.827392,
+        "rendererId": 6
+      },
+      {
+        "start": 6603.699999999255,
+        "ms": 0.85504,
+        "rendererId": 6
+      }
+    ],
+    "errors": [
+      {
+        "time": 2301,
+        "code": 1282,
+        "rendererId": 3
+      },
+      {
+        "time": 2482.699999999255,
+        "code": 1282,
+        "rendererId": 5
+      },
+      {
+        "time": 2495.89999999851,
+        "code": 1282,
+        "rendererId": 5
+      },
+      {
+        "time": 2501.89999999851,
+        "code": 1282,
+        "rendererId": 5
+      },
+      {
+        "time": 2587.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2606.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2634,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2641.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2669.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2703,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2738.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2773.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2800.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2807.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2835.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2870.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2905.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2939.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2967.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 2974.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3002.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3037.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3072.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3107.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3134.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3141.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3168.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3203.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3239.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3266.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3273.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3301.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3308.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3336,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3370.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3405.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3433.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3440.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3468.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3503,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3537.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3572.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3599.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3607.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3634.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3669.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3704.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3739.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3767.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3774.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3801.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3836.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3871.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3906.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3934.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3940.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 3968.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4003.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4037.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4073.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4100.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4108.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4135.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4171.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4205.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4240.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4267.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4274.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4302.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4337.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4372.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4400.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4407.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4434.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4469.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4504.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4539.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4568.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4573.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4601.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4636.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4671.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4706.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4734.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4741.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4768.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4803.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4838.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4873.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4900.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4907.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4935.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 4970.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5005,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5039.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5067.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5074.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5101.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5137,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5171.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5199.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5206.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5234.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5241.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5268.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5304,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5338.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5366.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5373.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5401.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5436,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5470.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5505.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5533.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5540.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5568.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5602.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5638,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5672.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5700.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5707.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5735.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5770.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5805.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5839.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5867.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5874.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5902.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5937.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 5972.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6006.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6034.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6041.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6069.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6104.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6138.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6173.300000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6200.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6207.800000000745,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6235.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6271.199999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6306.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6333.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6340.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6368.39999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6402.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6437.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6533.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6534.89999999851,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6569.699999999255,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6604.5,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6639.599999997765,
+        "code": 1282,
+        "rendererId": 6
+      },
+      {
+        "time": 6904.099999997765,
+        "code": 1282,
+        "rendererId": 6
+      }
+    ],
+    "posterAt": 432.3999999985099,
+    "canvasAt": 2503.5,
+    "frozenAt": null,
+    "frozen": false,
+    "reported": {
+      "avgFrameTime": 36.2,
+      "mainThreadWorkMs": 0.88,
+      "fps": 28,
+      "tier": "low",
+      "glass": "fake",
+      "pixelRatio": 1.0000000149011612,
+      "drawCalls": 18,
+      "triangles": 234
+    },
+    "progress": "100",
+    "readyVisible": true
+  },
+  "summary": {
+    "viewport": {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    "posterDomAtMs": 432.3999999985099,
+    "liveCanvasClassAtMs": 2503.5,
+    "paint": [
+      {
+        "name": "first-paint",
+        "start": 800
+      },
+      {
+        "name": "first-contentful-paint",
+        "start": 800
+      }
+    ],
+    "rendererCreations": 7,
+    "renderCpuMs": {
+      "samples": 153,
+      "mean": 1.1405228756465553,
+      "p50": 0.7000000029802322,
+      "p95": 1.4000000022351742,
+      "max": 20.599999997764826
+    },
+    "sceneRafWorkMs": {
+      "samples": 153,
+      "mean": 1.3398692810700998,
+      "p50": 0.9000000022351742,
+      "p95": 1.699999999254942,
+      "max": 24
+    },
+    "steadySceneRafWorkMs": {
+      "samples": 133,
+      "mean": 0.9300751879923326,
+      "p50": 0.8999999985098839,
+      "p95": 1.5,
+      "max": 2.099999997764826
+    },
+    "gpuMs": {
+      "samples": 149,
+      "mean": 0.8413706308724831,
+      "p50": 0.886784,
+      "p95": 1.77152,
+      "max": 5.480448
+    },
+    "displayCadenceMs": {
+      "samples": 610,
+      "mean": 11.014098360655739,
+      "p50": 7,
+      "p95": 7.100000000000364,
+      "max": 799.8
+    },
+    "longTasksFirst3s": [
+      {
+        "start": 194,
+        "duration": 170
+      },
+      {
+        "start": 435.80000000074506,
+        "duration": 55
+      },
+      {
+        "start": 837.3000000007451,
+        "duration": 1105
+      },
+      {
+        "start": 1953.8999999985099,
+        "duration": 128
+      },
+      {
+        "start": 2353.89999999851,
+        "duration": 81
+      }
+    ],
+    "longTasksAfterFirstPaint": [
+      {
+        "start": 837.3000000007451,
+        "duration": 1105
+      },
+      {
+        "start": 1953.8999999985099,
+        "duration": 128
+      },
+      {
+        "start": 2353.89999999851,
+        "duration": 81
+      }
+    ],
+    "rendererInfoLast": {
+      "start": 6903.300000000745,
+      "duration": 0.7999999970197678,
+      "rendererId": 6,
+      "calls": 18,
+      "triangles": 234,
+      "dpr": 1.0000000149011612,
+      "memory": {
+        "geometries": 15,
+        "textures": 7
+      }
+    },
+    "gpuProcessesCpuTime": [
+      {
+        "id": 20688,
+        "cpuSeconds": 4.416275000000001
+      }
+    ],
+    "consoleErrorCount": 179,
+    "errors": [
+      "THREE.WebGLProgram: Program Info Log: (210,86-138): warning X4122: sum of 0.996094 and -2.98545e-017 cannot be represented accurately in double precision\n(209,39-65): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(210,87-113): warning X4122: sum of 1 and -1.49272e-017 cannot be represented accurately in double precision\n(209,39-65): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision\n(210,87-113): warning X4122: sum of 1 and -1.66644e-018 cannot be represented accurately in double precision",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets",
+      "WebGL: INVALID_OPERATION: bindTexture: textures can not be used with multiple targets"
+    ],
+    "afterExit": {
+      "dialogPresent": false,
+      "renderers": [
+        {
+          "createdAt": 1931.800000000745,
+          "disposedAt": 1954.3999999985099,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 0,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 0,
+            "textures": 1
+          }
+        },
+        {
+          "createdAt": 2073,
+          "disposedAt": 2097.89999999851,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 0,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 0,
+            "textures": 1
+          }
+        },
+        {
+          "createdAt": 2132.5,
+          "disposedAt": 2153.800000000745,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 0,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 0,
+            "textures": 1
+          }
+        },
+        {
+          "createdAt": 2186.699999999255,
+          "disposedAt": 2303,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 1,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "createdAt": 2334,
+          "disposedAt": 2354.39999999851,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 0,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 0,
+            "textures": 1
+          }
+        },
+        {
+          "createdAt": 2422.5,
+          "disposedAt": 2504,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 1,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "createdAt": 2530.39999999851,
+          "disposedAt": 7048.800000000745,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 1,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 1,
+            "textures": 1
+          }
+        },
+        {
+          "createdAt": 7069.300000000745,
+          "disposedAt": 7950.699999999255,
+          "drawsAfterDispose": 0,
+          "gpuTimerSupported": true,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "attributes": {
+            "alpha": true,
+            "antialias": true,
+            "depth": true,
+            "desynchronized": false,
+            "failIfMajorPerformanceCaveat": false,
+            "powerPreference": "default",
+            "premultipliedAlpha": true,
+            "preserveDrawingBuffer": false,
+            "stencil": false,
+            "xrCompatible": false
+          },
+          "memoryBeforeDispose": {
+            "geometries": 1,
+            "textures": 1
+          },
+          "memoryAfterDispose": {
+            "geometries": 1,
+            "textures": 1
+          }
+        }
+      ],
+      "frameCount": 178
+    },
+    "measuredSteadyRendersPerSecond": 33.22649886792488
+  }
+}
