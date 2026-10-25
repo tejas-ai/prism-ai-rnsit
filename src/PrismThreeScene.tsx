@@ -3,6 +3,14 @@ import * as THREE from "three";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import {
+  solvePrismOptics,
+  DEFAULT_WAVELENGTHS,
+  DEFAULT_ARTISTIC_GAIN,
+  type OpticsSolverOutput,
+  type PrismGeometryDef,
+  type RayDef,
+} from "./prismOptics";
 
 export interface PrismThreeSceneProps {
   progress: number; // 0 to 100
@@ -102,11 +110,57 @@ const ThickIncidentBeamShader = {
   `,
 };
 
-// Section B.4: Internal Rainbow Ribbon Shader (subtle chromatic dispersion inside glass)
-const InternalRainbowShader = {
+// Section C.4: Dynamic Internal Path Shader (chromatic dispersion inside glass)
+const InternalPathShader = {
   uniforms: {
     uOpacity: { value: 0.95 },
     uProgress: { value: 1.0 },
+  },
+  vertexShader: `
+    attribute vec2 aUv;
+    attribute vec3 color;
+    attribute float aIntensity;
+    varying vec2 vUv;
+    varying vec3 vColor;
+    varying float vIntensity;
+
+    void main() {
+      vUv = aUv;
+      vColor = color;
+      vIntensity = aIntensity;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    }
+  `,
+  fragmentShader: `
+    uniform float uOpacity;
+    uniform float uProgress;
+    varying vec2 vUv;
+    varying vec3 vColor;
+    varying float vIntensity;
+
+    void main() {
+      if (vIntensity <= 0.001) discard;
+
+      float widthFade = 1.0 - smoothstep(0.25, 1.0, abs(vUv.y));
+      widthFade = pow(widthFade, 1.4);
+
+      float core = exp(-3.5 * vUv.y * vUv.y);
+      // Whiter core near entry, colorful dispersion toward exit
+      vec3 col = mix(vColor, vec3(1.0), core * (0.65 - vUv.x * 0.35));
+
+      float alpha = widthFade * vIntensity * uOpacity * (0.40 + 0.60 * uProgress);
+      if (alpha <= 0.001) discard;
+
+      gl_FragColor = vec4(col, alpha);
+    }
+  `,
+};
+
+// Section C.2 & C.4: Reflected Ray Shader off Entry Face (Fresnel reflection)
+const ReflectedBeamShader = {
+  uniforms: {
+    uColor: { value: new THREE.Color(0xf0e6ff) },
+    uOpacity: { value: 0.15 },
   },
   vertexShader: `
     attribute vec2 aUv;
@@ -117,33 +171,16 @@ const InternalRainbowShader = {
     }
   `,
   fragmentShader: `
+    uniform vec3 uColor;
     uniform float uOpacity;
-    uniform float uProgress;
     varying vec2 vUv;
 
-    vec3 rainbow(float t) {
-      t = clamp(t, 0.0, 1.0);
-      vec3 c;
-      if (t < 0.16) c = mix(vec3(1.0, 1.0, 1.0), vec3(1.0, 0.23, 0.31), t / 0.16);
-      else if (t < 0.32) c = mix(vec3(1.0, 0.23, 0.31), vec3(1.0, 0.54, 0.24), (t - 0.16) / 0.16);
-      else if (t < 0.48) c = mix(vec3(1.0, 0.54, 0.24), vec3(1.0, 0.85, 0.29), (t - 0.32) / 0.16);
-      else if (t < 0.64) c = mix(vec3(1.0, 0.85, 0.29), vec3(0.29, 0.89, 0.54), (t - 0.48) / 0.16);
-      else if (t < 0.80) c = mix(vec3(0.29, 0.89, 0.54), vec3(0.21, 0.79, 1.0), (t - 0.64) / 0.16);
-      else c = mix(vec3(0.21, 0.79, 1.0), vec3(0.66, 0.34, 1.0), (t - 0.80) / 0.20);
-      return c;
-    }
-
     void main() {
-      float widthFade = 1.0 - smoothstep(0.3, 1.0, abs(vUv.y));
-      widthFade = pow(widthFade, 1.4);
-
-      vec3 col = rainbow(vUv.x * 0.85 + abs(vUv.y) * 0.15);
-      float core = exp(-4.0 * vUv.y * vUv.y);
-      col = mix(col, vec3(1.0), core * 0.45);
-
-      float alpha = widthFade * uOpacity * (0.4 + 0.6 * uProgress);
+      float widthFade = 1.0 - smoothstep(0.15, 1.0, abs(vUv.y));
+      float lengthFade = smoothstep(0.0, 0.05, vUv.x) * (1.0 - smoothstep(0.65, 1.0, vUv.x));
+      float alpha = widthFade * lengthFade * uOpacity;
       if (alpha <= 0.001) discard;
-      gl_FragColor = vec4(col, alpha);
+      gl_FragColor = vec4(uColor, alpha);
     }
   `,
 };
@@ -241,36 +278,54 @@ const FakeGlassFrontShader = {
   `,
 };
 
-// Section C.6 & C.7: Luminous, soft-edged spectrum wedge shader
-const SpectrumWedgeShader = {
+// Section C.4: Dynamic Spectrum Ribbon Shader (7-band dynamic mesh with luminous core and smooth fade)
+const SpectrumRibbonShader = {
   uniforms: {
-    uColor: { value: new THREE.Color(0xffffff) },
-    uOpacity: { value: 0.48 },
+    uOpacity: { value: 0.85 },
+    uProgress: { value: 1.0 },
     uReveal: { value: 0.0 },
   },
   vertexShader: `
     attribute vec2 aUv;
+    attribute vec3 color;
+    attribute float aIntensity;
     varying vec2 vUv;
+    varying vec3 vColor;
+    varying float vIntensity;
+
     void main() {
       vUv = aUv;
+      vColor = color;
+      vIntensity = aIntensity;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
   `,
   fragmentShader: `
-    uniform vec3 uColor;
     uniform float uOpacity;
+    uniform float uProgress;
     uniform float uReveal;
     varying vec2 vUv;
+    varying vec3 vColor;
+    varying float vIntensity;
 
     void main() {
-      float widthFade = 1.0 - smoothstep(0.35, 1.0, abs(vUv.y));
-      widthFade = pow(widthFade, 1.3);
+      if (vIntensity <= 0.001) discard;
 
-      float lengthFade = smoothstep(0.0, 0.04, vUv.x) * (1.0 - smoothstep(0.75, 1.0, vUv.x));
-      float alpha = widthFade * lengthFade * uOpacity;
+      // Transverse soft Gaussian falloff across ribbon width
+      float widthFade = 1.0 - smoothstep(0.18, 1.0, abs(vUv.y));
+      widthFade = pow(widthFade, 1.35);
+
+      // Longitudinal fade: soft entrance at P2, extended fade-out past viewport
+      float lengthFade = smoothstep(0.0, 0.035, vUv.x) * (1.0 - smoothstep(0.72, 1.0, vUv.x));
+
+      // Luminous hot core near exit point
+      float hotCore = exp(-vUv.x * 6.5) * exp(-4.0 * vUv.y * vUv.y);
+      vec3 col = mix(vColor * 1.15, vec3(1.0), hotCore * 0.70);
+      col += vColor * (uReveal * 1.8);
+
+      float alpha = widthFade * lengthFade * vIntensity * uOpacity * (0.35 + 0.65 * uProgress);
       if (alpha <= 0.001) discard;
 
-      vec3 col = uColor * (1.05 + uReveal * 1.5);
       gl_FragColor = vec4(col, alpha);
     }
   `,
@@ -792,21 +847,36 @@ export default function PrismThreeScene({
     const innerEdgeLines = new LineSegments2(innerEdgeGeo, innerEdgeMat);
     prismGroup.add(innerEdgeLines);
 
-    // 8. Beam Entry & Exit Points
+    // 8. Section C.1: Physical Prism Geometry & Fixed World-Space Incoming Beam
+    const prismGeoDef: PrismGeometryDef = {
+      side: 2.0,
+      depth: 1.2,
+      apexAngleDeg: 60,
+    };
+
     const beamSource = new THREE.Vector3(
       isMobile ? -4.5 : -5.4,
-      isMobile ? 1.5 : 1.75,
-      0.45
+      isMobile ? 0.35 : 0.25,
+      0.15
     );
-    const localEntry = new THREE.Vector3(-0.50, 0.0, zF);
-    const localExit = new THREE.Vector3(0.50, 0.0, zF);
+    const beamTarget = new THREE.Vector3(
+      isMobile ? -0.75 : -0.50,
+      0.90,
+      0.15
+    );
+    const beamDirVec = new THREE.Vector3().subVectors(beamTarget, beamSource).normalize();
+    const beamDef: RayDef = {
+      origin: [beamSource.x, beamSource.y, beamSource.z],
+      direction: [beamDirVec.x, beamDirVec.y, beamDirVec.z],
+      width: 0.1,
+    };
 
-    // Section B.4: Thick Incident White Beam (tapered softly at entry point)
+    // Section B.4 & C.2: Thick Incident White Beam (slides dynamically along entry face or shoots through air)
     const incidentBeamGeo = new THREE.BufferGeometry();
     const incidentBeamPos = new Float32Array(18);
     const incidentBeamUvs = new Float32Array([
       0, 1,   0, -1,   1, 1,
-      1, 1,   0, -1,   1, -1
+      1, 1,   0, -1,   1, -1,
     ]);
     incidentBeamGeo.setAttribute("position", new THREE.BufferAttribute(incidentBeamPos, 3));
     incidentBeamGeo.setAttribute("aUv", new THREE.BufferAttribute(incidentBeamUvs, 2));
@@ -821,38 +891,112 @@ export default function PrismThreeScene({
     const incidentBeamMesh = new THREE.Mesh(incidentBeamGeo, incidentBeamMat);
     scene.add(incidentBeamMesh);
 
-    // Section B.4: Internal Rainbow Ribbon (4-6% of base width ~0.10, soft edges, chromatic dispersion)
-    const ribbonHalfWidth = 0.05;
-    const internalRainbowGeo = new THREE.BufferGeometry();
-    const internalRainbowPos = new Float32Array([
-      localEntry.x, localEntry.y + ribbonHalfWidth, localEntry.z,
-      localEntry.x, localEntry.y - ribbonHalfWidth, localEntry.z,
-      localExit.x, localExit.y + ribbonHalfWidth, localExit.z,
-      localExit.x, localExit.y - ribbonHalfWidth, localExit.z,
-    ]);
-    const internalRainbowUvs = new Float32Array([
-      0, 1,
-      0, -1,
-      1, 1,
-      1, -1,
-    ]);
-    internalRainbowGeo.setAttribute("position", new THREE.BufferAttribute(internalRainbowPos, 3));
-    internalRainbowGeo.setAttribute("aUv", new THREE.BufferAttribute(internalRainbowUvs, 2));
-    internalRainbowGeo.setIndex([0, 1, 2, 2, 1, 3]);
+    // Section C.4: Dynamic Internal Chromatic Path (ONE draw call, 7 quads with progressive dispersion)
+    const internalPathGeo = new THREE.BufferGeometry();
+    const internalPathPos = new Float32Array(28 * 3); // 7 quads * 4 verts * 3
+    const internalPathColors = new Float32Array(28 * 3);
+    const internalPathUvs = new Float32Array(28 * 2);
+    const internalPathIntensities = new Float32Array(28);
+    const internalPathIndices: number[] = [];
 
-    const internalRainbowMat = new THREE.ShaderMaterial({
-      ...InternalRainbowShader,
+    for (let i = 0; i < 7; i++) {
+      const col = SPECTRUM_COLORS[i];
+      const base = i * 4;
+      for (let v = 0; v < 4; v++) {
+        internalPathColors[(base + v) * 3 + 0] = col.r;
+        internalPathColors[(base + v) * 3 + 1] = col.g;
+        internalPathColors[(base + v) * 3 + 2] = col.b;
+        internalPathIntensities[base + v] = 1.0;
+      }
+      internalPathUvs[base * 2 + 0] = 0; internalPathUvs[base * 2 + 1] = 1;
+      internalPathUvs[base * 2 + 2] = 0; internalPathUvs[base * 2 + 3] = -1;
+      internalPathUvs[base * 2 + 4] = 1; internalPathUvs[base * 2 + 5] = 1;
+      internalPathUvs[base * 2 + 6] = 1; internalPathUvs[base * 2 + 7] = -1;
+
+      internalPathIndices.push(base, base + 1, base + 2, base + 2, base + 1, base + 3);
+    }
+    internalPathGeo.setAttribute("position", new THREE.BufferAttribute(internalPathPos, 3));
+    internalPathGeo.setAttribute("color", new THREE.BufferAttribute(internalPathColors, 3));
+    internalPathGeo.setAttribute("aUv", new THREE.BufferAttribute(internalPathUvs, 2));
+    internalPathGeo.setAttribute("aIntensity", new THREE.BufferAttribute(internalPathIntensities, 1));
+    internalPathGeo.setIndex(internalPathIndices);
+
+    const internalPathMat = new THREE.ShaderMaterial({
+      ...InternalPathShader,
       transparent: true,
       blending: THREE.AdditiveBlending,
-      depthTest: false, // Drawn after glass (Section B.4)
+      depthTest: false,
       depthWrite: false,
       side: THREE.DoubleSide,
     });
-    const internalRainbowMesh = new THREE.Mesh(internalRainbowGeo, internalRainbowMat);
-    internalRainbowMesh.renderOrder = 3;
-    prismGroup.add(internalRainbowMesh);
+    const internalPathMesh = new THREE.Mesh(internalPathGeo, internalPathMat);
+    internalPathMesh.renderOrder = 3;
+    scene.add(internalPathMesh);
 
-    // Section B.4: Soft Additive Glow Hot Spots at Entry and Exit
+    // Section C.4: Dynamic Spectrum Ribbon Mesh (ONE draw call, 7 dynamic bands from solver P2 and exit angles)
+    const spectrumRibbonGeo = new THREE.BufferGeometry();
+    const spectrumRibbonPos = new Float32Array(28 * 3);
+    const spectrumRibbonColors = new Float32Array(28 * 3);
+    const spectrumRibbonUvs = new Float32Array(28 * 2);
+    const spectrumRibbonIntensities = new Float32Array(28);
+    const spectrumRibbonIndices: number[] = [];
+
+    for (let i = 0; i < 7; i++) {
+      const col = SPECTRUM_COLORS[i];
+      const base = i * 4;
+      for (let v = 0; v < 4; v++) {
+        spectrumRibbonColors[(base + v) * 3 + 0] = col.r;
+        spectrumRibbonColors[(base + v) * 3 + 1] = col.g;
+        spectrumRibbonColors[(base + v) * 3 + 2] = col.b;
+        spectrumRibbonIntensities[base + v] = 1.0;
+      }
+      spectrumRibbonUvs[base * 2 + 0] = 0; spectrumRibbonUvs[base * 2 + 1] = 1;
+      spectrumRibbonUvs[base * 2 + 2] = 0; spectrumRibbonUvs[base * 2 + 3] = -1;
+      spectrumRibbonUvs[base * 2 + 4] = 1; spectrumRibbonUvs[base * 2 + 5] = 1;
+      spectrumRibbonUvs[base * 2 + 6] = 1; spectrumRibbonUvs[base * 2 + 7] = -1;
+
+      spectrumRibbonIndices.push(base, base + 1, base + 2, base + 2, base + 1, base + 3);
+    }
+    spectrumRibbonGeo.setAttribute("position", new THREE.BufferAttribute(spectrumRibbonPos, 3));
+    spectrumRibbonGeo.setAttribute("color", new THREE.BufferAttribute(spectrumRibbonColors, 3));
+    spectrumRibbonGeo.setAttribute("aUv", new THREE.BufferAttribute(spectrumRibbonUvs, 2));
+    spectrumRibbonGeo.setAttribute("aIntensity", new THREE.BufferAttribute(spectrumRibbonIntensities, 1));
+    spectrumRibbonGeo.setIndex(spectrumRibbonIndices);
+
+    const spectrumRibbonMat = new THREE.ShaderMaterial({
+      ...SpectrumRibbonShader,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      depthTest: true,
+      side: THREE.DoubleSide,
+    });
+    const spectrumRibbonMesh = new THREE.Mesh(spectrumRibbonGeo, spectrumRibbonMat);
+    spectrumRibbonMesh.renderOrder = 5;
+    scene.add(spectrumRibbonMesh);
+
+    // Section C.2: Reflected Ray Quad off Entry Face
+    const reflectedBeamGeo = new THREE.BufferGeometry();
+    const reflectedBeamPos = new Float32Array(12);
+    const reflectedBeamUvs = new Float32Array([
+      0, 1,   0, -1,   1, 1,   1, -1,
+    ]);
+    reflectedBeamGeo.setAttribute("position", new THREE.BufferAttribute(reflectedBeamPos, 3));
+    reflectedBeamGeo.setAttribute("aUv", new THREE.BufferAttribute(reflectedBeamUvs, 2));
+    reflectedBeamGeo.setIndex([0, 1, 2, 2, 1, 3]);
+
+    const reflectedBeamMat = new THREE.ShaderMaterial({
+      ...ReflectedBeamShader,
+      transparent: true,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const reflectedBeamMesh = new THREE.Mesh(reflectedBeamGeo, reflectedBeamMat);
+    reflectedBeamMesh.renderOrder = 4;
+    scene.add(reflectedBeamMesh);
+
+    // Section B.4 & C.4: Soft Additive Glow Hot Spots at P1 and P2
     const flareCanvas = document.createElement("canvas");
     flareCanvas.width = 128;
     flareCanvas.height = 128;
@@ -881,15 +1025,13 @@ export default function PrismThreeScene({
 
     const entryFlare = new THREE.Sprite(flareMat);
     entryFlare.scale.set(0.32, 0.32, 1);
-    entryFlare.position.copy(localEntry);
     entryFlare.renderOrder = 4;
-    prismGroup.add(entryFlare);
+    scene.add(entryFlare);
 
     const exitFlare = new THREE.Sprite(flareMat.clone());
     exitFlare.scale.set(0.44, 0.44, 1);
-    exitFlare.position.copy(localExit);
     exitFlare.renderOrder = 4;
-    prismGroup.add(exitFlare);
+    scene.add(exitFlare);
 
     const apexFlare = new THREE.Sprite(flareMat.clone());
     apexFlare.scale.set(0.24, 0.24, 1);
@@ -897,44 +1039,7 @@ export default function PrismThreeScene({
     apexFlare.renderOrder = 4;
     prismGroup.add(apexFlare);
 
-    // 9. Spectrum Wedges starting exactly at exit point
-    const fanCount = SPECTRUM_COLORS.length;
-    const fanMeshes: THREE.Mesh[] = [];
-    const fanMaterials: THREE.ShaderMaterial[] = [];
-    const wedgeLength = 22.0;
-
-    for (let i = 0; i < fanCount; i++) {
-      const wedgeGeo = new THREE.BufferGeometry();
-      const pos = new Float32Array(18);
-      const uvs = new Float32Array([
-        0, 0,   1, -1,   1, 1,
-        0, 0,   1, 1,    0, 0
-      ]);
-      wedgeGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      wedgeGeo.setAttribute("aUv", new THREE.BufferAttribute(uvs, 2));
-
-      const wedgeMat = new THREE.ShaderMaterial({
-        ...SpectrumWedgeShader,
-        uniforms: {
-          uColor: { value: SPECTRUM_COLORS[i].clone() },
-          uOpacity: { value: 0.48 },
-          uReveal: { value: 0.0 },
-        },
-        transparent: true,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        depthTest: true,
-        side: THREE.DoubleSide,
-      });
-
-      const wedgeMesh = new THREE.Mesh(wedgeGeo, wedgeMat);
-      wedgeMesh.renderOrder = 5;
-      scene.add(wedgeMesh);
-      fanMeshes.push(wedgeMesh);
-      fanMaterials.push(wedgeMat);
-    }
-
-    // 10. Interaction & Physics State
+    // 10. Section D: Interaction & Physics State (Rotation with inertia + Translation)
     const physics = {
       rotY: 0.0,
       spinVelY: 0.0,
@@ -942,9 +1047,12 @@ export default function PrismThreeScene({
       tiltY: 0.0,
       targetTiltX: 0.0,
       targetTiltY: 0.0,
+      posX: 0.0,
+      posY: 0.0,
       pointerX: 0.0,
       pointerY: 0.0,
       isDragging: false,
+      isShiftDragging: false,
       lastPointerX: 0,
       lastPointerY: 0,
       pulse: 0.0,
@@ -965,12 +1073,47 @@ export default function PrismThreeScene({
     (window as unknown as { __PRISM_PERF__?: typeof perfStats }).__PRISM_PERF__ = perfStats;
     (window as unknown as { __PRISM_RENDERER__?: THREE.WebGLRenderer }).__PRISM_RENDERER__ = renderer;
 
+    // Section E: Debug Optics Overlay (?debugOptics=1)
+    const isDebugOptics =
+      typeof window !== "undefined" &&
+      new URLSearchParams(window.location.search).get("debugOptics") === "1";
+    let debugOverlayEl: HTMLDivElement | null = null;
+    if (isDebugOptics) {
+      debugOverlayEl = document.createElement("div");
+      debugOverlayEl.id = "prism-debug-optics";
+      debugOverlayEl.style.cssText = `
+        position: absolute;
+        top: 72px;
+        left: 20px;
+        z-index: 10000;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11px;
+        line-height: 1.5;
+        background: rgba(6, 3, 14, 0.90);
+        border: 1px solid rgba(168, 85, 255, 0.50);
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #cfc4ff;
+        pointer-events: none;
+        backdrop-filter: blur(8px);
+        max-width: 320px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      `;
+      container.appendChild(debugOverlayEl);
+    }
+
+    // Section D: Multi-touch and Shift-drag event handling
+    const activeTouches = new Map<number, { x: number; y: number }>();
+
     const handlePointerDown = (e: PointerEvent) => {
       physics.isDragging = true;
       physics.lastPointerX = e.clientX;
       physics.lastPointerY = e.clientY;
       physics.spinVelY = 0;
       physics.pulse = 1.0;
+      physics.isShiftDragging = e.shiftKey;
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
       if (!physics.hasInteracted) {
         physics.hasInteracted = true;
         onFirstInteractionRef.current?.();
@@ -978,6 +1121,7 @@ export default function PrismThreeScene({
     };
 
     const handlePointerMove = (e: PointerEvent) => {
+      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
@@ -990,8 +1134,20 @@ export default function PrismThreeScene({
 
       if (physics.isDragging) {
         const dx = e.clientX - physics.lastPointerX;
-        physics.rotY += dx * 0.009;
-        physics.spinVelY = dx * 0.007;
+        const dy = e.clientY - physics.lastPointerY;
+
+        // Two-finger touch OR desktop Shift-drag translates prism (Section D)
+        const isTranslating = e.shiftKey || physics.isShiftDragging || activeTouches.size >= 2;
+
+        if (isTranslating) {
+          physics.posX = Math.max(-1.4, Math.min(1.4, physics.posX + dx * 0.005));
+          physics.posY = Math.max(-1.2, Math.min(1.2, physics.posY - dy * 0.005));
+        } else {
+          physics.rotY += dx * 0.009;
+          physics.spinVelY = dx * 0.007;
+          physics.tiltX -= dy * 0.003;
+        }
+
         physics.lastPointerX = e.clientX;
         physics.lastPointerY = e.clientY;
 
@@ -1002,8 +1158,12 @@ export default function PrismThreeScene({
       }
     };
 
-    const handlePointerUp = () => {
-      physics.isDragging = false;
+    const handlePointerUp = (e: PointerEvent) => {
+      activeTouches.delete(e.pointerId);
+      if (activeTouches.size === 0) {
+        physics.isDragging = false;
+        physics.isShiftDragging = false;
+      }
     };
 
     canvas.addEventListener("pointerdown", handlePointerDown);
@@ -1160,14 +1320,17 @@ export default function PrismThreeScene({
       }
 
       const reduced = reducedMotionRef.current;
-      const idleRot = reduced ? 0 : time * 0.12;
-      const wobble = reduced ? 0 : Math.sin(time * 0.8) * 0.018;
+      const idleRot = reduced ? 0 : time * 0.10;
+      const wobble = reduced ? 0 : Math.sin(time * 0.6) * 0.012;
 
       physics.tiltX += (physics.targetTiltX - physics.tiltX) * 0.08;
       physics.tiltY += (physics.targetTiltY - physics.tiltY) * 0.08;
 
+      // Section D: Apply rotation and translation to prismGroup
+      prismGroup.position.set(mobileOffsetX + physics.posX, prismPivotY + physics.posY, 0);
       prismGroup.rotation.y = physics.rotY + idleRot + physics.tiltY;
       prismGroup.rotation.x = wobble + physics.tiltX;
+      prismGroup.rotation.z = 0;
 
       physics.pulse *= 0.92;
 
@@ -1180,79 +1343,204 @@ export default function PrismThreeScene({
       const revealBoost = physics.revealScale * 3.5;
       const finalIntensity = baseIntensity + revealBoost;
 
-      prismMesh.localToWorld(worldEntry.copy(localEntry));
-      prismMesh.localToWorld(worldExit.copy(localExit));
+      // Section C.4: Synchronous physical optics solve in the SAME frame
+      prismGroup.updateMatrixWorld(true);
 
-      // Section B.4: Update Thick Incoming Beam (~2x thicker, bold until 85%, soft needle taper)
+      const solverRes = solvePrismOptics(
+        prismMesh.matrixWorld.elements,
+        prismGeoDef,
+        beamDef,
+        DEFAULT_WAVELENGTHS,
+        DEFAULT_ARTISTIC_GAIN
+      );
+
+      const bp = incidentBeamGeo.attributes.position.array as Float32Array;
       const beamSourceW = 0.24;
       const beamEntryW = 0.010;
-      const bp = incidentBeamGeo.attributes.position.array as Float32Array;
-      bp[0] = beamSource.x; bp[1] = beamSource.y + beamSourceW; bp[2] = beamSource.z;
-      bp[3] = beamSource.x; bp[4] = beamSource.y - beamSourceW; bp[5] = beamSource.z;
-      bp[6] = worldEntry.x; bp[7] = worldEntry.y + beamEntryW; bp[8] = worldEntry.z;
-      bp[9] = worldEntry.x; bp[10] = worldEntry.y + beamEntryW; bp[11] = worldEntry.z;
-      bp[12] = beamSource.x; bp[13] = beamSource.y - beamSourceW; bp[14] = beamSource.z;
-      bp[15] = worldEntry.x; bp[16] = worldEntry.y - beamEntryW; bp[17] = worldEntry.z;
+      const p1 = solverRes.entryPoint;
+
+      if (!solverRes.missed) {
+        // Beam ends exactly at entry point P1 on the glass face
+        bp[0] = beamSource.x; bp[1] = beamSource.y + beamSourceW; bp[2] = beamSource.z;
+        bp[3] = beamSource.x; bp[4] = beamSource.y - beamSourceW; bp[5] = beamSource.z;
+        bp[6] = p1[0];        bp[7] = p1[1] + beamEntryW;        bp[8] = p1[2];
+        bp[9] = p1[0];        bp[10] = p1[1] + beamEntryW;       bp[11] = p1[2];
+        bp[12] = beamSource.x; bp[13] = beamSource.y - beamSourceW; bp[14] = beamSource.z;
+        bp[15] = p1[0];       bp[16] = p1[1] - beamEntryW;       bp[17] = p1[2];
+      } else {
+        // Beam misses prism and continues straight through air
+        const farX = beamSource.x + beamDirVec.x * 25.0;
+        const farY = beamSource.y + beamDirVec.y * 25.0;
+        const farZ = beamSource.z + beamDirVec.z * 25.0;
+        bp[0] = beamSource.x; bp[1] = beamSource.y + beamSourceW; bp[2] = beamSource.z;
+        bp[3] = beamSource.x; bp[4] = beamSource.y - beamSourceW; bp[5] = beamSource.z;
+        bp[6] = farX;         bp[7] = farY + beamSourceW;        bp[8] = farZ;
+        bp[9] = farX;         bp[10] = farY + beamSourceW;       bp[11] = farZ;
+        bp[12] = beamSource.x; bp[13] = beamSource.y - beamSourceW; bp[14] = beamSource.z;
+        bp[15] = farX;        bp[16] = farY - beamSourceW;       bp[17] = farZ;
+      }
       incidentBeamGeo.attributes.position.needsUpdate = true;
       incidentBeamMat.uniforms.uOpacity.value = Math.min(1.0, finalIntensity * 0.96);
 
-      // Section B.4: Update Internal Rainbow Ribbon
-      internalRainbowMat.uniforms.uOpacity.value = Math.min(1.0, (0.35 + 0.65 * pNorm) * (1.0 + physics.pulse * 0.4));
-      internalRainbowMat.uniforms.uProgress.value = pNorm;
-      flareMat.opacity = Math.min(1.0, finalIntensity * 0.95);
+      // Update Internal Path Geometry
+      const ipPos = internalPathGeo.attributes.position.array as Float32Array;
+      const ipInt = internalPathGeo.attributes.aIntensity.array as Float32Array;
+      const ribbonHalfW = 0.035;
 
-      // Spectrum Wedges
-      const pointerSpreadMod = 1.0 + Math.abs(physics.pointerX) * 0.45;
-      const baseCenterDeg = isMobile ? -24 - physics.pointerY * 4 : -11 - physics.pointerY * 5;
-      const baseSpreadDeg = isMobile ? 30 : 25;
-      const totalSpreadRad = THREE.MathUtils.degToRad(
-        (baseSpreadDeg * (0.6 + 0.4 * pNorm)) * pointerSpreadMod + physics.revealScale * 115
+      for (let i = 0; i < 7; i++) {
+        const w = solverRes.wavelengths[i];
+        const baseIdx = i * 12;
+        const intIdx = i * 4;
+
+        if (solverRes.missed || !w) {
+          ipInt[intIdx] = 0; ipInt[intIdx + 1] = 0; ipInt[intIdx + 2] = 0; ipInt[intIdx + 3] = 0;
+        } else {
+          const p2 = w.p2;
+          ipPos[baseIdx + 0] = p1[0]; ipPos[baseIdx + 1] = p1[1] + ribbonHalfW; ipPos[baseIdx + 2] = p1[2];
+          ipPos[baseIdx + 3] = p1[0]; ipPos[baseIdx + 4] = p1[1] - ribbonHalfW; ipPos[baseIdx + 5] = p1[2];
+          ipPos[baseIdx + 6] = p2[0]; ipPos[baseIdx + 7] = p2[1] + ribbonHalfW; ipPos[baseIdx + 8] = p2[2];
+          ipPos[baseIdx + 9] = p2[0]; ipPos[baseIdx + 10] = p2[1] - ribbonHalfW; ipPos[baseIdx + 11] = p2[2];
+
+          const intensity = w.totalInternalReflection ? 0.35 : w.intensity;
+          ipInt[intIdx + 0] = intensity;
+          ipInt[intIdx + 1] = intensity;
+          ipInt[intIdx + 2] = intensity;
+          ipInt[intIdx + 3] = intensity;
+        }
+      }
+      internalPathGeo.attributes.position.needsUpdate = true;
+      internalPathGeo.attributes.aIntensity.needsUpdate = true;
+      internalPathMat.uniforms.uOpacity.value = Math.min(1.0, (0.35 + 0.65 * pNorm) * (1.0 + physics.pulse * 0.4));
+      internalPathMat.uniforms.uProgress.value = pNorm;
+
+      // Update Spectrum Ribbon Geometry
+      const spPos = spectrumRibbonGeo.attributes.position.array as Float32Array;
+      const spInt = spectrumRibbonGeo.attributes.aIntensity.array as Float32Array;
+      const bandLength = 22.0;
+
+      for (let i = 0; i < 7; i++) {
+        const w = solverRes.wavelengths[i];
+        const baseIdx = i * 12;
+        const intIdx = i * 4;
+
+        if (solverRes.missed || !w || w.totalInternalReflection || w.intensity <= 0.001) {
+          spInt[intIdx] = 0; spInt[intIdx + 1] = 0; spInt[intIdx + 2] = 0; spInt[intIdx + 3] = 0;
+        } else {
+          const p2 = w.p2;
+          const ed = w.exitDir;
+          const perpX = -ed[1];
+          const perpY = ed[0];
+          const perpLen = Math.sqrt(perpX * perpX + perpY * perpY) || 1.0;
+          const nx = perpX / perpLen;
+          const ny = perpY / perpLen;
+
+          const w0 = Math.max(0.04, w.width * 0.45);
+          const w1 = w0 * 3.5;
+
+          const farX = p2[0] + ed[0] * bandLength;
+          const farY = p2[1] + ed[1] * bandLength;
+          const farZ = p2[2] + ed[2] * bandLength;
+
+          spPos[baseIdx + 0] = p2[0] + nx * w0; spPos[baseIdx + 1] = p2[1] + ny * w0; spPos[baseIdx + 2] = p2[2];
+          spPos[baseIdx + 3] = p2[0] - nx * w0; spPos[baseIdx + 4] = p2[1] - ny * w0; spPos[baseIdx + 5] = p2[2];
+          spPos[baseIdx + 6] = farX + nx * w1;  spPos[baseIdx + 7] = farY + ny * w1;  spPos[baseIdx + 8] = farZ;
+          spPos[baseIdx + 9] = farX - nx * w1;  spPos[baseIdx + 10] = farY - ny * w1;  spPos[baseIdx + 11] = farZ;
+
+          spInt[intIdx + 0] = w.intensity;
+          spInt[intIdx + 1] = w.intensity;
+          spInt[intIdx + 2] = w.intensity;
+          spInt[intIdx + 3] = w.intensity;
+        }
+      }
+      spectrumRibbonGeo.attributes.position.needsUpdate = true;
+      spectrumRibbonGeo.attributes.aIntensity.needsUpdate = true;
+      spectrumRibbonMat.uniforms.uOpacity.value = Math.min(
+        0.85,
+        (0.32 + 0.38 * pNorm) * (1.0 + physics.pulse * 0.35) + physics.revealScale * 0.5
       );
-      const centerAngle = THREE.MathUtils.degToRad(baseCenterDeg);
-      const halfSpread = totalSpreadRad / 2;
-      const startAngle = centerAngle - halfSpread;
-      const stepAngle = totalSpreadRad / fanCount;
-      const bandOverlap = stepAngle * 0.06;
+      spectrumRibbonMat.uniforms.uReveal.value = physics.revealScale;
 
-      for (let i = 0; i < fanCount; i++) {
-        const mesh = fanMeshes[i];
-        const mat = fanMaterials[i];
+      // Update Reflected Ray off Entry Face
+      const rp = reflectedBeamGeo.attributes.position.array as Float32Array;
+      if (!solverRes.missed && solverRes.reflectedRay.intensity > 0.001) {
+        const refDir = solverRes.reflectedRay.direction;
+        const refL = 3.5;
+        const refW0 = 0.02;
+        const refW1 = 0.12;
+        const perpX = -refDir[1];
+        const perpY = refDir[0];
+        const pLen = Math.sqrt(perpX * perpX + perpY * perpY) || 1.0;
+        const nx = perpX / pLen;
+        const ny = perpY / pLen;
 
-        const a1 = startAngle + i * stepAngle - bandOverlap;
-        const a2 = startAngle + (i + 1) * stepAngle + bandOverlap;
+        const farX = p1[0] + refDir[0] * refL;
+        const farY = p1[1] + refDir[1] * refL;
+        const farZ = p1[2] + refDir[2] * refL;
 
-        const x1 = worldExit.x + Math.cos(a1) * wedgeLength;
-        const y1 = worldExit.y + Math.sin(a1) * wedgeLength;
-        const z1 = worldExit.z;
+        rp[0] = p1[0] + nx * refW0; rp[1] = p1[1] + ny * refW0; rp[2] = p1[2];
+        rp[3] = p1[0] - nx * refW0; rp[4] = p1[1] - ny * refW0; rp[5] = p1[2];
+        rp[6] = farX + nx * refW1;  rp[7] = farY + ny * refW1;  rp[8] = farZ;
+        rp[9] = farX - nx * refW1;  rp[10] = farY - ny * refW1;  rp[11] = farZ;
+        reflectedBeamGeo.attributes.position.needsUpdate = true;
+        reflectedBeamMat.uniforms.uOpacity.value = Math.min(0.25, solverRes.reflectedRay.intensity * (0.35 + 0.65 * pNorm));
+      } else {
+        reflectedBeamMat.uniforms.uOpacity.value = 0.0;
+      }
 
-        const x2 = worldExit.x + Math.cos(a2) * wedgeLength;
-        const y2 = worldExit.y + Math.sin(a2) * wedgeLength;
-        const z2 = worldExit.z;
+      // Update Hot Spots
+      if (!solverRes.missed) {
+        entryFlare.position.set(p1[0], p1[1], p1[2]);
+        const midP2 = solverRes.wavelengths[3]?.p2 || p1;
+        exitFlare.position.set(midP2[0], midP2[1], midP2[2]);
+        entryFlare.material.opacity = Math.min(1.0, finalIntensity * 0.95);
+        exitFlare.material.opacity = solverRes.wavelengths[3]?.totalInternalReflection
+          ? 0.0
+          : Math.min(1.0, (solverRes.wavelengths[3]?.intensity || 0.8) * finalIntensity * 0.95);
+      } else {
+        entryFlare.material.opacity = 0.0;
+        exitFlare.material.opacity = 0.0;
+      }
 
-        const pArr = mesh.geometry.attributes.position.array as Float32Array;
-        pArr[0] = worldExit.x; pArr[1] = worldExit.y; pArr[2] = worldExit.z;
-        pArr[3] = x1;          pArr[4] = y1;          pArr[5] = z1;
-        pArr[6] = x2;          pArr[7] = y2;          pArr[8] = z2;
-        pArr[9] = worldExit.x;  pArr[10] = worldExit.y; pArr[11] = worldExit.z;
-        pArr[12] = x2;         pArr[13] = y2;         pArr[14] = z2;
-        pArr[15] = worldExit.x; pArr[16] = worldExit.y; pArr[17] = worldExit.z;
-        mesh.geometry.attributes.position.needsUpdate = true;
+      // Update Floor Spill
+      const midW = solverRes.wavelengths[3];
+      if (!solverRes.missed && midW && midW.floorHit && !midW.totalInternalReflection) {
+        spillMesh.position.set(midW.floorPoint[0], 0.004, midW.floorPoint[2]);
+        spillMat.opacity = Math.min(0.30, midW.intensity * (0.10 + 0.18 * pNorm));
+      } else {
+        spillMat.opacity = 0.0;
+      }
 
-        mat.uniforms.uOpacity.value = Math.min(
-          0.85,
-          (0.32 + 0.38 * pNorm) * (1.0 + physics.pulse * 0.35) + physics.revealScale * 0.5
-        );
-        mat.uniforms.uReveal.value = physics.revealScale;
+      // Section E: Update Debug Optics HUD if active
+      if (debugOverlayEl) {
+        const redW = solverRes.wavelengths[0];
+        const vioW = solverRes.wavelengths[6];
+        const isTirActive = solverRes.wavelengths.some((w) => w.totalInternalReflection);
+        debugOverlayEl.innerHTML = `
+          <div style="font-weight: 700; color: #fff; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center;">
+            <span>PRISM OPTICS HUD</span>
+            ${
+              isTirActive
+                ? '<span style="background: #ff3b4e; color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800;">TIR ACTIVE</span>'
+                : '<span style="background: #4be38a; color: #05030a; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800;">TRANSMITTING</span>'
+            }
+          </div>
+          <div>Tier / Glass: <b>${currentTier.toUpperCase()} / ${currentGlass.toUpperCase()}</b></div>
+          <div>DPR: <b>${currentDpr.toFixed(2)}</b> | Work: <b>${perfStats.mainThreadWorkMs} ms</b></div>
+          <div>Entry Face: <b>${solverRes.missed ? "MISSED" : `Face ${solverRes.entryFaceIndex}`}</b></div>
+          <div>P1: <b>[${solverRes.entryPoint.map((v) => v.toFixed(2)).join(", ")}]</b></div>
+          <div>P2: <b>[${solverRes.wavelengths[3]?.p2.map((v) => v.toFixed(2)).join(", ")}]</b></div>
+          <div>Red (650nm) Dev: <b>${redW ? redW.deviationDeg.toFixed(1) + "°" : "N/A"}</b></div>
+          <div>Violet (420nm) Dev: <b>${vioW ? vioW.deviationDeg.toFixed(1) + "°" : "N/A"}</b></div>
+          <div>Spread: <b>${redW && vioW ? Math.abs(vioW.deviationDeg - redW.deviationDeg).toFixed(2) + "°" : "N/A"}</b></div>
+        `;
       }
 
       // Floor reflections
       shadowMesh.position.x = prismGroup.position.x;
+      shadowMesh.position.z = prismGroup.position.z;
       shadowMesh.rotation.z = -prismGroup.rotation.y * 0.25;
       reflMesh.position.x = prismGroup.position.x + 0.08;
       floorPoolMesh.position.x = prismGroup.position.x;
-      spillMesh.position.x = prismGroup.position.x + (isMobile ? 1.6 : 2.5);
-      spillMesh.position.y = 0.004;
-      spillMat.opacity = Math.min(0.30, 0.10 + 0.18 * pNorm);
 
       renderer.render(scene, camera);
 
@@ -1274,6 +1562,8 @@ export default function PrismThreeScene({
       window.removeEventListener("pointermove", handlePointerMove);
       window.removeEventListener("pointerup", handlePointerUp);
       window.removeEventListener("pointercancel", handlePointerUp);
+
+      debugOverlayEl?.remove();
 
       prismGeo.dispose();
       realGlassMat?.dispose();
@@ -1304,17 +1594,15 @@ export default function PrismThreeScene({
       horizonTexture.dispose();
       incidentBeamGeo.dispose();
       incidentBeamMat.dispose();
-      internalRainbowGeo.dispose();
-      internalRainbowMat.dispose();
+      internalPathGeo.dispose();
+      internalPathMat.dispose();
+      spectrumRibbonGeo.dispose();
+      spectrumRibbonMat.dispose();
+      reflectedBeamGeo.dispose();
+      reflectedBeamMat.dispose();
       flareTexture.dispose();
       flareMat.dispose();
       envTexture.dispose();
-
-      fanMeshes.forEach((m) => {
-        m.geometry.dispose();
-        scene.remove(m);
-      });
-      fanMaterials.forEach((m) => m.dispose());
 
       renderer.dispose();
     };

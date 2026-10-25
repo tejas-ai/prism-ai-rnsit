@@ -1,0 +1,269 @@
+{
+  "at": "2026-10-25T07:38:17.943Z",
+  "buildSHA256": "24db115f73ef179037b90b8a4d394d369508868456858a79962ecf9dcdbc0a11",
+  "before": [
+    {
+      "preset": "mobile",
+      "scores": {
+        "performance": 84,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 2968.39005,
+          "display": "3.0 s"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.001335714913434892,
+          "display": "0.001"
+        },
+        "total-blocking-time": {
+          "value": 400,
+          "display": "400 ms"
+        },
+        "first-contentful-paint": {
+          "value": 1587.9267,
+          "display": "1.6 s"
+        }
+      }
+    },
+    {
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 646.5073,
+          "display": "0.6 s"
+        },
+        "cumulative-layout-shift": {
+          "value": 0.001182266414531441,
+          "display": "0.001"
+        },
+        "total-blocking-time": {
+          "value": 1,
+          "display": "0 ms"
+        },
+        "first-contentful-paint": {
+          "value": 387.3382,
+          "display": "0.4 s"
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "at": "2026-10-25T07:35:51.265Z",
+      "summaries": [
+        {
+          "preset": "mobile",
+          "scores": {
+            "performance": 97,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 66
+          },
+          "metrics": {
+            "largest-contentful-paint": {
+              "value": 2605.8252500000003,
+              "display": "2.6 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "total-blocking-time": {
+              "value": 49,
+              "display": "50 ms"
+            },
+            "first-contentful-paint": {
+              "value": 1096.3301000000001,
+              "display": "1.1 s"
+            }
+          }
+        },
+        {
+          "preset": "desktop",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 66
+          },
+          "metrics": {
+            "largest-contentful-paint": {
+              "value": 591.731,
+              "display": "0.6 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "display": "0 ms"
+            },
+            "first-contentful-paint": {
+              "value": 283.8655,
+              "display": "0.3 s"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-25T07:36:30.243Z",
+      "summaries": [
+        {
+          "preset": "mobile",
+          "scores": {
+            "performance": 93,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 66
+          },
+          "metrics": {
+            "largest-contentful-paint": {
+              "value": 2728.045,
+              "display": "2.7 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "total-blocking-time": {
+              "value": 202,
+              "display": "200 ms"
+            },
+            "first-contentful-paint": {
+              "value": 1088.0225,
+              "display": "1.1 s"
+            }
+          }
+        },
+        {
+          "preset": "desktop",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 66
+          },
+          "metrics": {
+            "largest-contentful-paint": {
+              "value": 590.8491999999999,
+              "display": "0.6 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "display": "0 ms"
+            },
+            "first-contentful-paint": {
+              "value": 300.4246,
+              "display": "0.3 s"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "at": "2026-10-25T07:37:07.944Z",
+      "summaries": [
+        {
+          "preset": "mobile",
+          "scores": {
+            "performance": 96,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 66
+          },
+          "metrics": {
+            "largest-contentful-paint": {
+              "value": 2629.127625,
+              "display": "2.6 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "total-blocking-time": {
+              "value": 84,
+              "display": "80 ms"
+            },
+            "first-contentful-paint": {
+              "value": 1082.4510500000001,
+              "display": "1.1 s"
+            }
+          }
+        },
+        {
+          "preset": "desktop",
+          "scores": {
+            "performance": 100,
+            "accessibility": 100,
+            "best-practices": 100,
+            "seo": 66
+          },
+          "metrics": {
+            "largest-contentful-paint": {
+              "value": 591.2647999999999,
+              "display": "0.6 s"
+            },
+            "cumulative-layout-shift": {
+              "value": 0,
+              "display": "0"
+            },
+            "total-blocking-time": {
+              "value": 0,
+              "display": "0 ms"
+            },
+            "first-contentful-paint": {
+              "value": 288.63239999999996,
+              "display": "0.3 s"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "medians": {
+    "mobile": {
+      "metrics": {
+        "largest-contentful-paint": 2629.127625,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 84,
+        "first-contentful-paint": 1088.0225
+      },
+      "scores": {
+        "performance": 96,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      }
+    },
+    "desktop": {
+      "metrics": {
+        "largest-contentful-paint": 591.2647999999999,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "first-contentful-paint": 288.63239999999996
+      },
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      }
+    }
+  }
+}

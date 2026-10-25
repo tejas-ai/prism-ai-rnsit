@@ -14,6 +14,7 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
     baseURL: "http://127.0.0.1:4180",
+    storageState: { cookies: [], origins: [{ origin: "http://127.0.0.1:4180", localStorage: [{ name: "prism:intro:automated-test-bypass:v2", value: "1" }] }] },
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
     actionTimeout: 10_000,

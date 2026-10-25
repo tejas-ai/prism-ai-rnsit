@@ -529,7 +529,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
           aria-hidden="true"
         >
           <span className="prism-intro__hint-dot" />
-          <span>DRAG TO ROTATE / MOVE TO BEND THE LIGHT</span>
+          <span>DRAG TO ROTATE / SHIFT-DRAG TO MOVE</span>
         </div>
       )}
 

@@ -10,3 +10,6 @@ test-results/
 *.log
 .DS_Store
 .local-preview/
+
+.vercel
+.env*

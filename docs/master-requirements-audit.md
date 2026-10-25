@@ -1,6 +1,6 @@
 # Master requirements audit
 
-## Current stabilization status — 24 October 2026
+## Current stabilization status — 25 October 2026
 
 This is the current acceptance matrix and supersedes the historical tables below. **Completed** means the requested software workflow is implemented and regression-tested, not that official club content or permanent hosting has been supplied. **Partial** means useful working functionality exists but the full requested scope is unfinished. **Future** preserves the three modules explicitly deferred in the original brief. **Blocked** identifies an external dependency preventing the requested outcome.
 

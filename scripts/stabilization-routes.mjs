@@ -41,6 +41,20 @@ try {
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
+    async function visibleLink(target) {
+      const selector = `a[href="${target}"]`;
+      const link = page.locator(`${selector}:visible`).first();
+      if (!(await link.count())) {
+        const group = page
+          .locator(".mobile-footer-links details")
+          .filter({
+            has: page.locator(selector),
+          })
+          .first();
+        if (await group.count()) await group.locator("summary").click();
+      }
+      return link;
+    }
     const errors = [],
       failedRequests = [],
       badResponses = [];
@@ -77,24 +91,32 @@ try {
             timeout: 20000,
           });
         if (mode === "internal") {
+          if (path === "/admin") {
+            row.modes.push({
+              mode,
+              notApplicable:
+                "Admin intentionally has no public navigation link.",
+            });
+            continue;
+          }
           await page.goto(base + "/", { waitUntil: "networkidle" });
           // Exercise React Router navigation through a real link; routes without homepage links use their parent.
-          let link = page.locator(`a[href="${path}"]:visible`).first();
+          let link = await visibleLink(path);
           if (!(await link.count()) && path.startsWith("/events/")) {
-            await page.locator('a[href="/events"]:visible').first().click();
-            await page.locator('.pp-event-card').first().waitFor();
+            await (await visibleLink("/events")).click();
+            await page.locator(".pp-event-card").first().waitFor();
             link = page.locator(`a[href="${path}"]:visible`).first();
           }
           if (!(await link.count()) && path.startsWith("/projects/")) {
-            await page.locator('a[href="/projects"]:visible').first().click();
+            await (await visibleLink("/projects")).click();
             await page
               .getByRole("link", { name: "Share your project" })
               .waitFor();
             link = page.locator(`a[href="${path}"]:visible`).first();
           }
           if (!(await link.count()) && path === "/profile") {
-            await page.locator('a[href="/events"]:visible').first().click();
-            await page.locator('.pp-event-card').first().waitFor();
+            await (await visibleLink("/events")).click();
+            await page.locator(".pp-event-card").first().waitFor();
             await page
               .locator('a[href="/events/agentic-ai-lab"]:visible')
               .first()

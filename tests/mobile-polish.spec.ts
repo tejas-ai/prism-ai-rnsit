@@ -17,31 +17,48 @@ test.describe("mobile navigation and footer", () => {
     await expect(dialog).toHaveCount(0);
   });
 
-  test("footer keeps the important routes inside compact accordions", async ({ page }) => {
+  test("footer keeps the important routes inside compact accordions", async ({
+    page,
+  }) => {
     await page.goto("/");
     const footer = page.locator("footer.site-footer");
     await footer.scrollIntoViewIfNeeded();
     await expect(footer.locator(".mobile-footer-links")).toBeVisible();
     await expect(footer.locator(".footer-wordmark")).toBeHidden();
     await footer.locator(".mobile-footer-links summary").first().click();
-    await expect(footer.getByRole("link", { name: "Events & workshops" })).toBeVisible();
-    await expect(footer.getByRole("link", { name: "Admin" })).toBeVisible();
+    await expect(
+      footer.getByRole("link", { name: "Events & workshops" }),
+    ).toBeVisible();
+    await expect(page.locator('a[href="/admin"]')).toHaveCount(0);
   });
 });
 
-test("featured projects snap with reachable buttons and no page overflow", async ({ page }) => {
+test("featured projects snap with reachable buttons and no page overflow", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const carousel = page.getByRole("region", { name: "Featured projects carousel" });
+  const carousel = page.getByRole("region", {
+    name: "Featured projects carousel",
+  });
   await carousel.scrollIntoViewIfNeeded();
   const cards = carousel.locator(".project-card");
   const cardCount = await cards.count();
   if (cardCount < 2) return; // real installations may not have featured projects
-  await expect(page.getByRole("button", { name: "Next project" })).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Next project" }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Next project" }).click();
-  await expect(page.locator(".project-carousel-count")).toHaveText(`2 / ${cardCount}`);
-  const widths = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  await expect(page.locator(".project-carousel-count")).toHaveText(
+    `2 / ${cardCount}`,
+  );
+  const widths = await page.evaluate(() => [
+    document.documentElement.scrollWidth,
+    window.innerWidth,
+  ]);
   expect(widths[0]).toBeLessThanOrEqual(widths[1] + 1);
   await page.getByRole("button", { name: "Previous project" }).click();
-  await expect(page.locator(".project-carousel-count")).toHaveText(`1 / ${cardCount}`);
+  await expect(page.locator(".project-carousel-count")).toHaveText(
+    `1 / ${cardCount}`,
+  );
 });

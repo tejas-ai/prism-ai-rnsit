@@ -1,0 +1,14 @@
+{
+  "at": "2026-10-25T07:36:50.963Z",
+  "publicUrl": "https://strings-efficiency-vegetables-large.trycloudflare.com",
+  "serverErrorLog": "",
+  "serverStartup": "PRISM AI API listening on http://127.0.0.1:4312\nNo administrator credentials configured. Set ADMIN_EMAIL and ADMIN_PASSWORD before using the admin dashboard.",
+  "tunnelTail": [
+    "2026-10-25T07:25:46Z INF precheck component=\"UDP Connectivity\" details=\"QUIC connection successful\" run_id=e30f533d-cb29-45fb-8aa2-dc98dc438e8e status=pass target=region2.v2.argotunnel.com",
+    "2026-10-25T07:25:46Z INF precheck component=\"TCP Connectivity\" details=\"HTTP/2 connection successful\" run_id=e30f533d-cb29-45fb-8aa2-dc98dc438e8e status=pass target=region1.v2.argotunnel.com",
+    "2026-10-25T07:25:46Z INF precheck component=\"TCP Connectivity\" details=\"HTTP/2 connection successful\" run_id=e30f533d-cb29-45fb-8aa2-dc98dc438e8e status=pass target=region2.v2.argotunnel.com",
+    "2026-10-25T07:25:46Z INF precheck component=\"Cloudflare API\" details=\"API is reachable\" run_id=e30f533d-cb29-45fb-8aa2-dc98dc438e8e status=pass target=api.cloudflare.com:443",
+    "2026-10-25T07:25:46Z INF precheck complete hard_fail=false run_id=e30f533d-cb29-45fb-8aa2-dc98dc438e8e suggested_protocol=quic",
+    "2026-10-25T07:25:46Z INF Registered tunnel connection connIndex=0 connection=871115f8-1242-4182-9660-85a1936da025 event=0 ip=2606:4700:a0::1 location=maa05 protocol=quic"
+  ]
+}

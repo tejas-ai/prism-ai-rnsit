@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-24T14:49:48.582Z",
+  "condition": "Fault injection: the first page-module request is aborted with connectionclosed, subsequent requests allowed.",
+  "heading": "A small detour.",
+  "intercepted": 1,
+  "errors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED",
+    "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:57800/assets/PlatformPages-Df4gTJc5.js",
+    "[PRISM render error] {path: /events, message: Failed to fetch dynamically imported module: http://127.0.0.1:57800/assets/PlatformPages-Df4gTJc5.js, componentStack: \n    at Lazy (<anonymous>)\n    at E2 (http://127.0…7.0.0.1:57800/assets/vendor-Dz6htanu.js:11:17699)}"
+  ]
+}

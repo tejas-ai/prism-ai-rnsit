@@ -1,0 +1,61 @@
+{
+  "at": "2026-10-25T07:27:59.113Z",
+  "base": "http://127.0.0.1:50169/",
+  "environment": "Lighthouse lab; compiled production assets with isolated in-memory demo content. Default mobile throttling and desktop preset. Not field INP or tunnel network performance.",
+  "summaries": [
+    {
+      "preset": "mobile",
+      "scores": {
+        "performance": 91,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 2626.0885,
+          "display": "2.6 s"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "total-blocking-time": {
+          "value": 278.5,
+          "display": "280 ms"
+        },
+        "first-contentful-paint": {
+          "value": 1249.2354,
+          "display": "1.2 s"
+        }
+      }
+    },
+    {
+      "preset": "desktop",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 66
+      },
+      "metrics": {
+        "largest-contentful-paint": {
+          "value": 593.4735000000001,
+          "display": "0.6 s"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0 ms"
+        },
+        "first-contentful-paint": {
+          "value": 310.73675000000003,
+          "display": "0.3 s"
+        }
+      }
+    }
+  ]
+}

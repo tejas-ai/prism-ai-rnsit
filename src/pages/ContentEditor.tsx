@@ -227,18 +227,26 @@ export default function ContentEditor({
           ? edit[key]
           : parsed.toISOString();
     }
-    if (body.startsAt && body.endsAt && body.endsAt <= body.startsAt)
+    if (
+      body.startsAt &&
+      body.endsAt &&
+      Date.parse(body.endsAt) <= Date.parse(body.startsAt)
+    )
       return fail("endsAt", "The event must end after it starts.");
     if (
       body.registrationDeadline &&
       body.startsAt &&
-      body.registrationDeadline > body.startsAt
+      Date.parse(body.registrationDeadline) > Date.parse(body.startsAt)
     )
       return fail(
         "registrationDeadline",
         "Registration must close at or before the event starts.",
       );
-    if (body.publishAt && body.expiresAt && body.expiresAt <= body.publishAt)
+    if (
+      body.publishAt &&
+      body.expiresAt &&
+      Date.parse(body.expiresAt) <= Date.parse(body.publishAt)
+    )
       return fail(
         "expiresAt",
         "Choose an expiration after the publication time.",

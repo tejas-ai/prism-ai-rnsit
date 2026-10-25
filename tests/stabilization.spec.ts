@@ -54,7 +54,9 @@ test("blocked stylesheets do not break lazy page loading", async ({ page }) => {
   await page.route("**/*.css", (route) => route.abort("blockedbyclient"));
   await page.goto("/events");
   await expect(page.locator(".pp-intro h1")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "A small detour." })).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "A small detour." }),
+  ).toHaveCount(0);
 });
 
 test("content editor saves structured event fields, dates and speakers without JSON", async ({
@@ -128,6 +130,31 @@ test("content editor saves structured event fields, dates and speakers without J
   );
   await expect(page.getByLabel("Role 1", { exact: true })).toHaveValue(
     "Research facilitator",
+  );
+  // Existing records can retain explicit offsets. Editing one picker must
+  // compare actual instants, not sort mixed UTC and offset strings.
+  await page.getByRole("button", { name: "Close content editor" }).click();
+  const update = await page.request.patch(
+    `/api/admin/content/events/${item.id}`,
+    {
+      headers: { Origin: base },
+      data: {
+        startsAt: "2030-02-03T14:00:00+05:30",
+        endsAt: "2030-02-03T16:00:00+05:30",
+        registrationDeadline: "2030-02-03T13:00:00+05:30",
+      },
+    },
+  );
+  expect(update.ok()).toBe(true);
+  await page.reload();
+  await page.getByRole("button", { name: "Content", exact: true }).click();
+  await page.getByLabel("Content collection").selectOption("events");
+  await record.getByRole("button", { name: "Edit", exact: true }).click();
+  await page.getByLabel("Starts at", { exact: true }).fill("2030-02-03T17:00");
+  await page.getByRole("button", { name: "Save content", exact: true }).click();
+  await expect(page.getByLabel("Ends at", { exact: true })).toBeFocused();
+  await expect(page.locator(".cms-editor").getByRole("alert")).toContainText(
+    "end after it starts",
   );
 });
 

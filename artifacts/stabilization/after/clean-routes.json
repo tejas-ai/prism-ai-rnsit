@@ -1,0 +1,502 @@
+{
+  "at": "2026-10-24T15:12:13.146Z",
+  "base": "https://overview-allen-capable-tcp.trycloudflare.com",
+  "cleanContextPerRoute": true,
+  "results": [
+    {
+      "path": "/",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Stay curious.\nBuild what’s\nnext.✳",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Stay curious.\nBuild what’s\nnext.✳",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Stay curious.\nBuild what’s\nnext.✳",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/about",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Many minds. One brighter future.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Many minds. One brighter future.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Many minds. One brighter future.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/events",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Where curiosity meets action.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Where curiosity meets action.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Where curiosity meets action.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/events/agentic-ai-lab",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Build your first AI agent.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Build your first AI agent.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "skipped": "No internal link exposed to signed-out users"
+        }
+      ]
+    },
+    {
+      "path": "/projects",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Less hypothetical. More built.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Less hypothetical. More built.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Less hypothetical. More built.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/projects/campus-copilot",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Campus Copilot.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Campus Copilot.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Campus Copilot.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/projects/submit",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Give your idea a place to grow.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Give your idea a place to grow.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Give your idea a place to grow.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/learn",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Your curiosity. A clear direction.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Your curiosity. A clear direction.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Your curiosity. A clear direction.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/promptverse",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "One mission. Infinite approaches.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "One mission. Infinite approaches.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "One mission. Infinite approaches.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/roadmaps",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Find your next version.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Find your next version.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Find your next version.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/community",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Find your kind of curious.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Find your kind of curious.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Find your kind of curious.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/tools",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "A new tool. A new possibility.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "A new tool. A new possibility.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "A new tool. A new possibility.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/announcements",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Good things on the horizon.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Good things on the horizon.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Good things on the horizon.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/recruitment",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Bring your kind of brilliant.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Bring your kind of brilliant.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Bring your kind of brilliant.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/news",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Keep your perspective ahead.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Keep your perspective ahead.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Keep your perspective ahead.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/gallery",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Moments that make a movement.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Moments that make a movement.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Moments that make a movement.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/playground",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "A little room to experiment.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "A little room to experiment.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "A little room to experiment.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/leaderboard",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Curiosity has its rewards.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Curiosity has its rewards.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Curiosity has its rewards.",
+          "fallback": false
+        }
+      ]
+    },
+    {
+      "path": "/profile",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "A place for your progress.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "A place for your progress.",
+          "fallback": false
+        }
+      ],
+      "failure": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('a[href=\"/events/agentic-ai-lab\"]:visible').first()\u001b[22m\n"
+    },
+    {
+      "path": "/admin",
+      "errors": [],
+      "failedRequests": [],
+      "badResponses": [],
+      "modes": [
+        {
+          "mode": "direct",
+          "status": 200,
+          "heading": "Make the next chapter happen.",
+          "fallback": false
+        },
+        {
+          "mode": "refresh",
+          "status": 200,
+          "heading": "Make the next chapter happen.",
+          "fallback": false
+        },
+        {
+          "mode": "internal",
+          "heading": "Make the next chapter happen.",
+          "fallback": false
+        }
+      ]
+    }
+  ]
+}

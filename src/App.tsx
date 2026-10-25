@@ -94,20 +94,35 @@ const navigationGroups = [
 ];
 
 const footerGroups = [
-  { title: "Explore", links: [
-    ["About PRISM AI", "/about"], ["Events & workshops", "/events"],
-    ["The project lab", "/projects"], ["PromptVerse", "/promptverse"],
-    ["Digital gallery", "/gallery"],
-  ] },
-  { title: "Keep growing", links: [
-    ["Knowledge hub", "/learn"], ["Career roadmaps", "/roadmaps"],
-    ["AI tools", "/tools"], ["News & research", "/news"],
-    ["AI playground", "/playground"],
-  ] },
-  { title: "Find your people", links: [
-    ["Community", "/community"], ["Leaderboard", "/leaderboard"],
-    ["Join the team", "/recruitment"], ["Announcements", "/announcements"],
-  ] },
+  {
+    title: "Explore",
+    links: [
+      ["About PRISM AI", "/about"],
+      ["Events & workshops", "/events"],
+      ["The project lab", "/projects"],
+      ["PromptVerse", "/promptverse"],
+      ["Digital gallery", "/gallery"],
+    ],
+  },
+  {
+    title: "Keep growing",
+    links: [
+      ["Knowledge hub", "/learn"],
+      ["Career roadmaps", "/roadmaps"],
+      ["AI tools", "/tools"],
+      ["News & research", "/news"],
+      ["AI playground", "/playground"],
+    ],
+  },
+  {
+    title: "Find your people",
+    links: [
+      ["Community", "/community"],
+      ["Leaderboard", "/leaderboard"],
+      ["Join the team", "/recruitment"],
+      ["Announcements", "/announcements"],
+    ],
+  },
 ];
 
 function Brand({ footer = false }: { footer?: boolean }) {
@@ -819,14 +834,13 @@ function Platform() {
             onClose={() => setMenu(false)}
           >
             <div className="navigation-welcome">
-              <h2>
-                A whole world.
-                <br />
-                <span>One curious you.</span>
-              </h2>
+              <h2>Explore PRISM AI</h2>
               <button
                 className="navigation-search"
-                onClick={() => { setMenu(false); openDialog("search"); }}
+                onClick={() => {
+                  setMenu(false);
+                  openDialog("search");
+                }}
               >
                 <Search size={18} />
                 <span>Find something good</span>
@@ -846,14 +860,20 @@ function Platform() {
                 </div>
               ))}
             </nav>
-            <nav className="mobile-explore-navigation" aria-label="Explore navigation">
+            <nav
+              className="mobile-explore-navigation"
+              aria-label="Explore navigation"
+            >
               {navigationGroups.map((group) => (
                 <details key={group.title}>
-                  <summary>{group.title} <ChevronDown size={18} aria-hidden="true" /></summary>
+                  <summary>
+                    {group.title} <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
                   <div className="mobile-menu-links">
                     {group.links.map(([title, to]) => (
                       <NavLink key={to} to={to} onClick={() => setMenu(false)}>
-                        {title}<ArrowUpRight size={15} aria-hidden="true" />
+                        {title}
+                        <ArrowUpRight size={15} aria-hidden="true" />
                       </NavLink>
                     ))}
                   </div>
@@ -869,18 +889,6 @@ function Platform() {
             >
               <Sparkles size={18} /> Ask PRISM — club guide
             </button>
-            <Link
-              className="navigation-feature"
-              to="/promptverse"
-              onClick={() => setMenu(false)}
-            >
-              <Sparkles size={24} />
-              <span>
-                Your next big idea starts with a small prompt.
-                <small>Step into PromptVerse</small>
-              </span>
-              <ArrowUpRight size={23} />
-            </Link>
           </Modal>
         )}
       </header>
@@ -970,7 +978,9 @@ function Platform() {
                 <div key={group.title}>
                   <h3>{group.title.toUpperCase()}</h3>
                   {group.links.map(([title, to]) => (
-                    <Link key={to} to={to}>{title}</Link>
+                    <Link key={to} to={to}>
+                      {title}
+                    </Link>
                   ))}
                   {group.title === "Find your people" && (
                     <button onClick={() => openDialog("subscribe")}>
@@ -983,22 +993,25 @@ function Platform() {
             <div className="mobile-footer-links" aria-label="Footer navigation">
               {footerGroups.map((group) => (
                 <details key={group.title}>
-                  <summary>{group.title}<ChevronDown size={18} aria-hidden="true" /></summary>
+                  <summary>
+                    {group.title}
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
                   <div>
                     {group.links.map(([title, to]) => (
-                      <Link key={to} to={to}>{title}</Link>
+                      <Link key={to} to={to}>
+                        {title}
+                      </Link>
                     ))}
                     {group.title === "Find your people" && (
-                      <button onClick={() => openDialog("subscribe")}>Stay in the loop <ArrowUpRight size={14}/></button>
+                      <button onClick={() => openDialog("subscribe")}>
+                        Stay in the loop <ArrowUpRight size={14} />
+                      </button>
                     )}
                   </div>
                 </details>
               ))}
             </div>
-          </div>
-          <div className="footer-wordmark" aria-hidden="true">
-            PRISM<span>AI</span>
-            <span className="footer-asterisk">✳</span>
           </div>
           <div className="footer-bottom">
             <p>
@@ -1013,24 +1026,23 @@ function Platform() {
               >
                 RNSIT <ExternalLink size={11} />
               </a>
-              <Link to="/admin">Admin</Link>
               <span>EXPLORE. INNOVATE. IMPACT.</span>
             </div>
           </div>
-          <div className="social-note">
-            {content.socials?.length
-              ? content.socials.map((social: any) => (
-                  <a
-                    key={social.id}
-                    href={social.url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {social.title} ↗{" "}
-                  </a>
-                ))
-              : "Official club social profiles will be linked once confirmed."}
-          </div>
+          {content.socials?.length > 0 && (
+            <div className="social-note">
+              {content.socials.map((social: any) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {social.title} ↗{" "}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </footer>
       {!chat && (

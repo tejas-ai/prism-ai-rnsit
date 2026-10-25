@@ -1,0 +1,38 @@
+{
+  "at": "2026-10-25T07:26:33.705Z",
+  "scope": "Read-only aggregate integrity comparison; no personal records or credentials exported",
+  "before": {
+    "users": 1,
+    "registrations": 0,
+    "submissions": 0,
+    "project_submissions": 0,
+    "applications": 0,
+    "posts": 0,
+    "replies": 0,
+    "certificates": 0,
+    "subscriptions": 0,
+    "xp_transactions": 0,
+    "administrators": 0,
+    "totalPoints": 0,
+    "integrity": {
+      "quick_check": "ok"
+    }
+  },
+  "after": {
+    "users": 2,
+    "registrations": 0,
+    "submissions": 0,
+    "project_submissions": 0,
+    "applications": 0,
+    "posts": 0,
+    "replies": 0,
+    "certificates": 0,
+    "subscriptions": 0,
+    "xp_transactions": 0,
+    "administrators": 0,
+    "totalPoints": 0,
+    "integrity": {
+      "quick_check": "ok"
+    }
+  }
+}

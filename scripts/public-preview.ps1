@@ -40,15 +40,19 @@ if ($Action -eq 'Update') {
   if ($state.url -notmatch '^https://[a-z0-9-]+\.trycloudflare\.com$') { throw 'The saved preview origin is invalid.' }
   Stop-PreviewProcess $state.serverPid $serverEntry
   Start-Sleep -Milliseconds 500
+  $env:NODE_ENV = 'production'
+  $env:HOST = '127.0.0.1'
+  $env:PORT = "$($state.port)"
+  $env:APP_ORIGIN = $state.url
+  $env:TRUST_PROXY = '1'
   $server = Start-Process -FilePath (Get-Command node).Source -ArgumentList @("`"$serverEntry`"") `
     -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru `
-    -Environment @{ NODE_ENV='production'; HOST='127.0.0.1'; PORT="$($state.port)"; APP_ORIGIN=$state.url; TRUST_PROXY='1' } `
     -RedirectStandardOutput (Join-Path $runtimeDirectory 'server-output.log') `
     -RedirectStandardError (Join-Path $runtimeDirectory 'server-error.log')
   $ready = $false
   for ($attempt = 0; $attempt -lt 20; $attempt++) {
     if ($server.HasExited) { throw 'The updated server exited. Check the private server log.' }
-    try { $response = Invoke-WebRequest "http://127.0.0.1:$($state.port)/api/health" -TimeoutSec 2; if ($response.StatusCode -eq 200) { $ready=$true; break } } catch {}
+    try { $response = Invoke-WebRequest "http://127.0.0.1:$($state.port)/api/health" -UseBasicParsing -TimeoutSec 2; if ($response.StatusCode -eq 200) { $ready=$true; break } } catch {}
     Start-Sleep -Milliseconds 500
   }
   if (!$ready) { throw 'The updated app did not become ready.' }
@@ -101,16 +105,14 @@ try {
   }
   if (!$publicUrl) { throw 'Cloudflare did not return a public hostname within 45 seconds.' }
   $serverEntry = Join-Path $projectRoot 'server\index.mjs'
+  $env:NODE_ENV = 'production'
+  $env:HOST = '127.0.0.1'
+  $env:PORT = "$Port"
+  $env:APP_ORIGIN = $publicUrl
+  $env:TRUST_PROXY = '1'
   $server = Start-Process -FilePath (Get-Command node).Source `
     -ArgumentList @("`"$serverEntry`"") `
     -WorkingDirectory $projectRoot -WindowStyle Hidden -PassThru `
-    -Environment @{
-      NODE_ENV = 'production'
-      HOST = '127.0.0.1'
-      PORT = "$Port"
-      APP_ORIGIN = $publicUrl
-      TRUST_PROXY = '1'
-    } `
     -RedirectStandardOutput (Join-Path $runtimeDirectory 'server-output.log') `
     -RedirectStandardError (Join-Path $runtimeDirectory 'server-error.log')
 
@@ -118,7 +120,7 @@ try {
   for ($attempt = 0; $attempt -lt 20; $attempt++) {
     if ($server.HasExited) { throw 'The app exited. Check .local-preview/server-error.log.' }
     try {
-      $response = Invoke-WebRequest "http://127.0.0.1:$Port/api/content" -TimeoutSec 2
+      $response = Invoke-WebRequest "http://127.0.0.1:$Port/api/content" -UseBasicParsing -TimeoutSec 2
       if ($response.StatusCode -eq 200) { $ready = $true; break }
     } catch {}
     Start-Sleep -Milliseconds 500

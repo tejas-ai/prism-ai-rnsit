@@ -4,6 +4,8 @@ A PRISM AI club platform built with React, TypeScript, Vite, Express, and Node's
 
 The application includes public discovery pages and a persistent local API for member workflows. Seed content is demonstration content and must be reviewed before public launch. A temporary public preview is available through Cloudflare Tunnel; permanent production hosting is still to be configured.
 
+The [stabilization report](docs/stabilization-report.md) records the latest route diagnostics, real before/after captures, performance measurements and outstanding launch dependencies. The current [21-requirement acceptance matrix](docs/master-requirements-audit.md) separates completed, partial, future and blocked work.
+
 ## Run locally
 
 Use Node.js **24.14 or later** and npm.
@@ -81,7 +83,11 @@ Playwright checks 20 routes at nine viewport widths, all 17 reported internal ro
 
 The build stages complete assets before switching the HTML entrypoint and retains earlier hashed modules for existing tabs. Deploy the full `dist` directory, including retained assets. Missing asset URLs correctly return 404 rather than application HTML. Review `docs/master-transformation-report.md` for migration, release scope and remaining service dependencies.
 
-With the compiled app available on port 3001, `node scripts/accessibility.mjs` audits public pages and overlays; `node scripts/performance.mjs` records separate Lighthouse mobile and desktop reports in `artifacts/`. The capture scripts also default to port 3001; set `PRISM_BASE_URL` to capture another running PRISM instance. These audit scripts default to Edge.
+The same atomic entrypoint also contains a build-time anonymous homepage shell and its matching CSS. Express serves this shell only for `/`; React hydrates it while catalog and private account data continue to come from the API. A failed lazy-module download permits one automatic document reload per minute in a tab, preserving the deep URL. Persistent failures retain the manual recovery screen. CSS stays in the main stylesheet so blocking a separate page stylesheet cannot reject the lazy JavaScript import.
+
+Content creation uses collection-specific fields, native date/time inputs, switches and repeatable speaker/schedule rows. Pickers use the displayed device timezone and save explicit UTC timestamps; unchanged existing timestamps and unexposed record fields are preserved. No raw JSON is required in the editor.
+
+With the compiled app available on port 3001, `node scripts/accessibility.mjs` audits public pages and overlays. `node scripts/performance.mjs` starts an isolated in-memory application and records separate Lighthouse mobile and desktop reports in `artifacts/`; set `PRISM_PERF_DIR` to retain separate runs. Set `PRISM_BASE_URL` only when measuring another running PRISM instance. `scripts/stabilization-routes.mjs` reads the managed public preview address (or `PRISM_AUDIT_BASE_URL`) and checks direct visits, refreshes and real internal links in a fresh browser context for each route. These audit scripts default to Edge.
 
 ## Project layout
 

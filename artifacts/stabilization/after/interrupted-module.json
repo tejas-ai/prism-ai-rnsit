@@ -1,0 +1,9 @@
+{
+  "at": "2026-10-24T15:10:33.985Z",
+  "condition": "Fault injection: the first page-module request is aborted with connectionclosed, subsequent requests allowed.",
+  "heading": "Where curiosity meets action.",
+  "intercepted": 2,
+  "errors": [
+    "Failed to load resource: net::ERR_CONNECTION_CLOSED"
+  ]
+}
