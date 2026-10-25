@@ -86,7 +86,15 @@ export function useCinematicMotion(root: RefObject<HTMLElement | null>) {
     }
     desktop.addEventListener("change", setup);
     motion.addEventListener("change", setup);
-    setup();
+    if (document.documentElement.dataset.prismIntroActive === "true") {
+      const onIntroDismissed = () => {
+        window.removeEventListener("prism-intro-dismissed", onIntroDismissed);
+        setup();
+      };
+      window.addEventListener("prism-intro-dismissed", onIntroDismissed);
+    } else {
+      setup();
+    }
     return () => {
       generation++;
       desktop.removeEventListener("change", setup);

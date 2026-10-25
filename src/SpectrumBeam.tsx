@@ -559,6 +559,17 @@ export default function SpectrumBeam({
       ([entry]) => {
         visible = entry.isIntersecting;
         if (visible) {
+          if (document.documentElement.dataset.prismIntroActive === "true") {
+            const onIntroDismissed = () => {
+              window.removeEventListener("prism-intro-dismissed", onIntroDismissed);
+              if (!disposed && visible) {
+                resize();
+                schedule();
+              }
+            };
+            window.addEventListener("prism-intro-dismissed", onIntroDismissed);
+            return;
+          }
           resize();
           schedule();
         } else stop();
