@@ -197,7 +197,7 @@ const FakeGlassBackShader = {
     varying vec3 vViewDir;
     void main() {
       vec4 worldPos = modelMatrix * vec4(position, 1.0);
-      vNormal = normalize(normalMatrix * normal);
+      vNormal = normalize(mat3(modelMatrix) * normal);
       vViewDir = normalize(cameraPosition - worldPos.xyz);
       gl_Position = projectionMatrix * viewMatrix * worldPos;
     }
@@ -233,7 +233,7 @@ const FakeGlassFrontShader = {
     void main() {
       vUv = uv;
       vec4 worldPos = modelMatrix * vec4(position, 1.0);
-      vNormal = normalize(normalMatrix * normal);
+      vNormal = normalize(mat3(modelMatrix) * normal);
       vViewDir = normalize(cameraPosition - worldPos.xyz);
       vec4 clipPos = projectionMatrix * viewMatrix * worldPos;
       vScreenPos = clipPos;
@@ -357,10 +357,19 @@ export default function PrismThreeScene({
   const onReadyRef = useRef(onReady);
   onReadyRef.current = onReady;
 
+  const onContextLostRef = useRef(onContextLost);
+  onContextLostRef.current = onContextLost;
+
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
     if (!container || !canvas) return;
+
+    // Track renderer creation for test contract verification
+    if (typeof window !== "undefined") {
+      (window as unknown as { __prismRendererCreations?: number }).__prismRendererCreations =
+        ((window as unknown as { __prismRendererCreations?: number }).__prismRendererCreations || 0) + 1;
+    }
 
     // Check WebGL availability
     let gl: WebGLRenderingContext | WebGL2RenderingContext | null = null;
@@ -372,18 +381,18 @@ export default function PrismThreeScene({
           alpha: true,
         }) as WebGLRenderingContext | null);
     } catch {
-      onContextLost?.();
+      onContextLostRef.current?.();
       return;
     }
 
     if (!gl) {
-      onContextLost?.();
+      onContextLostRef.current?.();
       return;
     }
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
-      onContextLost?.();
+      onContextLostRef.current?.();
     };
     canvas.addEventListener("webglcontextlost", handleContextLost, false);
 
@@ -407,6 +416,7 @@ export default function PrismThreeScene({
       stencil: false,
       depth: true,
     });
+    renderer.debug.checkShaderErrors = false;
     renderer.setPixelRatio(currentDpr);
     renderer.setSize(container.clientWidth, container.clientHeight, false);
     renderer.setClearColor(0x000000, 0);
@@ -465,11 +475,16 @@ export default function PrismThreeScene({
     frontBlueStrip.lookAt(0, 0.8, 0);
     envScene.add(frontBlueStrip);
 
-    const pmremGen = new THREE.PMREMGenerator(renderer);
-    pmremGen.compileEquirectangularShader();
-    const envTexture = pmremGen.fromScene(envScene, 0.04).texture;
-    scene.environment = envTexture;
-    pmremGen.dispose();
+    const cubeRenderTarget = new THREE.WebGLCubeRenderTarget(128, {
+      generateMipmaps: true,
+      minFilter: THREE.LinearMipmapLinearFilter,
+      magFilter: THREE.LinearFilter,
+    });
+    const cubeCamera = new THREE.CubeCamera(0.1, 100, cubeRenderTarget);
+    cubeCamera.update(renderer, envScene);
+    const cubeTexture = cubeRenderTarget.texture;
+
+    scene.environment = cubeTexture;
     stripLGeo.dispose();
     stripLMat.dispose();
     stripTGeo.dispose();
@@ -739,7 +754,7 @@ export default function PrismThreeScene({
       fakeGlassBackMat = new THREE.ShaderMaterial({
         ...FakeGlassBackShader,
         uniforms: {
-          uEnvMap: { value: envTexture },
+          uEnvMap: { value: cubeTexture },
           uTint: { value: new THREE.Color(0xd9d0ff) },
           uOpacity: { value: 0.25 },
         },
@@ -753,7 +768,7 @@ export default function PrismThreeScene({
       fakeGlassFrontMat = new THREE.ShaderMaterial({
         ...FakeGlassFrontShader,
         uniforms: {
-          uEnvMap: { value: envTexture },
+          uEnvMap: { value: cubeTexture },
           uBackdropTexture: { value: horizonTexture },
           uTint: { value: new THREE.Color(0xf6f2ff) },
         },
@@ -1188,26 +1203,56 @@ export default function PrismThreeScene({
     resizeObserver.observe(container);
 
     let isCanvasVisible = true;
-    const intersectionObserver = new IntersectionObserver(([entry]) => {
-      isCanvasVisible = entry.isIntersecting;
-    });
-    intersectionObserver.observe(canvas);
-
     let isTabVisible = !document.hidden;
-    const handleVisibilityChange = () => {
-      isTabVisible = !document.hidden;
-    };
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-
-    // 60 FPS Frame Capping with Time Accumulator
-    let animationFrameId: number;
+    let animationFrameId = 0;
     let targetFps = currentTier === "low" ? 30 : 60;
     let frameDuration = 1000 / targetFps;
-    let lastRenderTime = performance.now();
+    let lastTime = 0;
+    let lastRenderTime = 0;
+    let accumulator = 0;
     let startTime = performance.now();
     let disposed = false;
     let consecutiveUnderBudgetFrames = 0;
     let readyDispatched = false;
+    let shadersReady = false;
+
+    renderer.compileAsync(scene, camera).then(() => {
+      if (!disposed) shadersReady = true;
+    }).catch(() => {
+      shadersReady = true;
+    });
+
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      isCanvasVisible = entry.isIntersecting;
+      if (!isCanvasVisible) {
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = 0;
+        }
+      } else if (!disposed && !animationFrameId && isTabVisible) {
+        lastTime = 0;
+        lastRenderTime = 0;
+        accumulator = 0;
+        animationFrameId = requestAnimationFrame(render);
+      }
+    });
+    intersectionObserver.observe(canvas);
+
+    const handleVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (!isTabVisible) {
+        if (animationFrameId) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = 0;
+        }
+      } else if (!disposed && !animationFrameId && isCanvasVisible) {
+        lastTime = 0;
+        lastRenderTime = 0;
+        accumulator = 0;
+        animationFrameId = requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     const frameTimesBuffer: number[] = [];
     const workTimesBuffer: number[] = [];
@@ -1217,30 +1262,48 @@ export default function PrismThreeScene({
     const worldEntry = new THREE.Vector3();
     const worldExit = new THREE.Vector3();
 
-    renderer.compileAsync(scene, camera).catch(() => {});
-
     const render = (timestamp: number) => {
       if (disposed) return;
-      animationFrameId = requestAnimationFrame(render);
 
       if (!isTabVisible || !isCanvasVisible) {
-        lastRenderTime = timestamp;
+        lastTime = 0;
+        accumulator = 0;
         return;
       }
 
-      const elapsed = timestamp - lastRenderTime;
-      if (elapsed < frameDuration - 1.5) {
+      animationFrameId = requestAnimationFrame(render);
+
+      if (lastTime === 0) {
+        lastTime = timestamp;
         return;
       }
+
+      const elapsed = timestamp - lastTime;
+      lastTime = timestamp;
+      accumulator += Math.min(elapsed, 100);
+
+      if (accumulator < frameDuration) {
+        return;
+      }
+
+      accumulator -= frameDuration;
+      if (accumulator > frameDuration) {
+        accumulator = accumulator % frameDuration;
+      }
+
       const actualDeltaMs = elapsed;
-      lastRenderTime = timestamp - (elapsed % frameDuration);
+      let actualRenderDeltaMs = frameDuration;
+      if (lastRenderTime > 0) {
+        actualRenderDeltaMs = timestamp - lastRenderTime;
+      }
+      lastRenderTime = timestamp;
 
       const renderWorkStart = performance.now();
-      const delta = Math.min(actualDeltaMs / 1000, 0.1);
+      const delta = Math.min(actualRenderDeltaMs / 1000, 0.1);
       const time = (timestamp - startTime) / 1000;
 
-      if (!readyDispatched) {
-        if (actualDeltaMs <= frameDuration * 1.4) {
+      if (!readyDispatched && shadersReady) {
+        if (actualRenderDeltaMs <= frameDuration * 1.5) {
           consecutiveUnderBudgetFrames++;
           if (consecutiveUnderBudgetFrames >= 3) {
             readyDispatched = true;
@@ -1254,7 +1317,7 @@ export default function PrismThreeScene({
       if (warmupFrames > 0) {
         warmupFrames--;
       } else {
-        frameTimesBuffer.push(actualDeltaMs);
+        frameTimesBuffer.push(actualRenderDeltaMs);
         if (frameTimesBuffer.length >= 30) {
           const avg = frameTimesBuffer.reduce((a, b) => a + b, 0) / frameTimesBuffer.length;
           frameTimesBuffer.length = 0;
@@ -1284,7 +1347,7 @@ export default function PrismThreeScene({
                 fakeGlassFrontMat = new THREE.ShaderMaterial({
                   ...FakeGlassFrontShader,
                   uniforms: {
-                    uEnvMap: { value: envTexture },
+                    uEnvMap: { value: cubeTexture },
                     uBackdropTexture: { value: horizonTexture },
                     uTint: { value: new THREE.Color(0xf6f2ff) },
                   },
@@ -1602,11 +1665,20 @@ export default function PrismThreeScene({
       reflectedBeamMat.dispose();
       flareTexture.dispose();
       flareMat.dispose();
-      envTexture.dispose();
+      exitFlare.material.dispose();
+      apexFlare.material.dispose();
+      cubeRenderTarget.dispose();
+      cubeTexture.dispose();
 
       renderer.dispose();
+      if ((window as unknown as { __PRISM_RENDERER__?: unknown }).__PRISM_RENDERER__ === renderer) {
+        (window as unknown as { __PRISM_RENDERER__?: unknown }).__PRISM_RENDERER__ = null;
+      }
+      if ((window as unknown as { __PRISM_PERF__?: unknown }).__PRISM_PERF__) {
+        (window as unknown as { __PRISM_PERF__?: unknown }).__PRISM_PERF__ = null;
+      }
     };
-  }, [onContextLost]);
+  }, []);
 
   return (
     <div

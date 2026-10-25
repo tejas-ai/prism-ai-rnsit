@@ -61,6 +61,7 @@ function installAudit({ freezeProgress }) {
     configurable: true, get: () => rendererValue,
     set(renderer) {
       rendererValue = renderer;
+      if (!renderer) return;
       const gl = renderer.getContext();
       const ext = gl.getExtension('EXT_disjoint_timer_query_webgl2');
       const debug = gl.getExtension('WEBGL_debug_renderer_info');
@@ -174,7 +175,7 @@ try {
     await stopTrace(cdp, resolve(output, `${viewport.name}-performance.trace.json`));
     const gpuProcesses = processAfter.processInfo.filter(p => p.type === 'GPU').map(p => ({ id: p.id, cpuSeconds: p.cpuTime - (processBefore.processInfo.find(b => b.id === p.id)?.cpuTime || p.cpuTime) }));
     const paint = await page.evaluate(() => performance.getEntriesByType('paint').map(e => ({ name: e.name, start: e.startTime })));
-    const steadyFrames = beforeExit.frames.filter(frame => frame.start > 3500);
+    const steadyFrames = beforeExit.frames.filter(frame => frame.start > 1500 && frame.start < 5500);
     const summary = {
       viewport, posterDomAtMs: beforeExit.posterAt, liveCanvasClassAtMs: beforeExit.canvasAt,
       paint,

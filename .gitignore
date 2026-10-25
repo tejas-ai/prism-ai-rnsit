@@ -11,5 +11,9 @@ test-results/
 .DS_Store
 .local-preview/
 
+# Performance trace and audit raw dumps
+*.trace.json
+*-raw.json
+
 .vercel
 .env*

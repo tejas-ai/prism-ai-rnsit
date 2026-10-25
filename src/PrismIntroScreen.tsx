@@ -167,7 +167,15 @@ function PrismFallbackSVG({ progress }: { progress: number }) {
 }
 
 export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("prismIntro");
+    if (mode === "0" || (mode !== "1" && isAutomatedTestBypass())) {
+      return false;
+    }
+    return true;
+  });
   const [closing, setClosing] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -175,6 +183,18 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   const [hasWebGL, setHasWebGL] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
   const [mountScene, setMountScene] = useState(false);
+
+  const handleContextLost = useCallback(() => {
+    setHasWebGL(false);
+  }, []);
+
+  const handleFirstInteraction = useCallback(() => {
+    setIsInteracting(true);
+  }, []);
+
+  const handleReady = useCallback(() => {
+    setSceneReady(true);
+  }, []);
 
   const dialogRef = useRef<HTMLElement>(null);
   const enterButtonRef = useRef<HTMLButtonElement>(null);
@@ -475,9 +495,9 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
               progress={progress}
               isRevealing={isRevealing}
               reducedMotion={reducedMotion}
-              onFirstInteraction={() => setIsInteracting(true)}
-              onContextLost={() => setHasWebGL(false)}
-              onReady={() => setSceneReady(true)}
+              onFirstInteraction={handleFirstInteraction}
+              onContextLost={handleContextLost}
+              onReady={handleReady}
             />
           </Suspense>
         </div>

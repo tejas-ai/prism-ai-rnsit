@@ -64,10 +64,15 @@ async function main() {
         "/src/entry-prerender.tsx",
       );
       const indexPath = join(staging, "index.html");
-      const html = (await readFile(indexPath, "utf8")).replaceAll(
+      let html = (await readFile(indexPath, "utf8")).replaceAll(
         'rel="modulepreload"',
         'rel="modulepreload" fetchpriority="low"',
       );
+      const assetFiles = await readdir(join(staging, "assets"));
+      const prismChunk = assetFiles.find(name => name.startsWith("PrismThreeScene-") && name.endsWith(".js"));
+      if (prismChunk) {
+        html = html.replace('</head>', `  <link rel="modulepreload" href="/assets/${prismChunk}" />\n  </head>`);
+      }
       const stylesheet =
         /<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/.exec(html);
       const criticalCss = stylesheet

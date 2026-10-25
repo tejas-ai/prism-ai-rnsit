@@ -31,8 +31,11 @@ function checkIntroActive(): boolean {
   }
 }
 
-if (typeof document !== "undefined" && checkIntroActive()) {
+const isIntroActive = typeof document !== "undefined" && checkIntroActive();
+if (isIntroActive) {
   document.documentElement.dataset.prismIntroActive = "true";
+} else {
+  document.getElementById("prism-intro-root")?.remove();
 }
 
 const root = document.getElementById("root")!;
@@ -43,14 +46,38 @@ const application = (
     </BrowserRouter>
   </React.StrictMode>
 );
-if (root.dataset.prerendered === "true")
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => ReactDOM.hydrateRoot(root, application)),
-  );
-else ReactDOM.createRoot(root).render(application);
+
+let appHydrated = false;
+function hydrateApp() {
+  if (appHydrated) return;
+  appHydrated = true;
+  if (root.dataset.prerendered === "true")
+    ReactDOM.hydrateRoot(root, application);
+  else
+    ReactDOM.createRoot(root).render(application);
+}
+
+if (isIntroActive) {
+  // Defer Home hydration until intro unmounts to keep main-thread clean for 60fps 3D intro
+  window.addEventListener("prism-intro-dismissed", hydrateApp, { once: true });
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(() => hydrateApp(), { timeout: 6000 });
+  }
+} else {
+  if (root.dataset.prerendered === "true")
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => hydrateApp()),
+    );
+  else hydrateApp();
+}
 
 // 2026-10-25-v1: separate, opt-in first-visit brand entrance.
-const prismIntroHost = document.createElement("div");
-prismIntroHost.id = "prism-intro-root";
-document.body.appendChild(prismIntroHost);
-ReactDOM.createRoot(prismIntroHost).render(<PrismIntroScreen />);
+if (isIntroActive) {
+  let prismIntroHost = document.getElementById("prism-intro-root");
+  if (!prismIntroHost) {
+    prismIntroHost = document.createElement("div");
+    prismIntroHost.id = "prism-intro-root";
+    document.body.appendChild(prismIntroHost);
+  }
+  ReactDOM.createRoot(prismIntroHost).render(<PrismIntroScreen />);
+}

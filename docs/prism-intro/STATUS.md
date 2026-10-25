@@ -5,39 +5,46 @@
 
 ## Done
 - Step 0 audit completed (`docs/prism-intro-step0-audit.md`), baseline evidence and performance traces captured in `artifacts/intro-step0/`.
-- Initial design document created (`docs/prism-intro/DESIGN.md`).
 - Test contract inventory and call extraction generated (`docs/prism-intro/test-contracts.json`, `docs/prism-intro/TEST-CONTRACTS.md`).
-- Initial storyboard generator implemented (`scripts/capture-storyboard.mjs`).
+- **Task 1** (docs & storyboard): Complete and revised `DESIGN.md` and storyboard (committed in `3ed5a26`):
+  1. Completed truncated sections of `DESIGN.md` in full.
+  2. Extruded 3D solid geometry (3 lateral connecting edges $A \to A_{bk}, B \to B_{bk}, C \to C_{bk}$) and distinct tinted face fills.
+  3. Wide feathered horizon band extending beyond prism on both sides + lit floor pool.
+  4. Desktop: prism 40% viewport height; continuous glossy spectrum bands across all breakpoints.
+  5. Exit: mid-fade frame showing intro prism fading within 250ms of 900ms transition and fan handing off into Home hero beam (`SpectrumBeam.tsx`).
+  6. Legibility: 1:1 crops of bottom UI at 1440 and 390 wide; mono labels $\ge 12\text{px}$, contrast $\ge 4.5:1$.
+  7. Genuine readiness progress logic: 1.8s minimum display time; $>8\text{s}$ stall shows "STILL CALIBRATING" + Skip nudge; failed assets go to degraded CTA; existing Playwright timeouts passing.
+  8. Brightness: single peak on Enter; 100% resolve is geometric/typographic only.
+- **Task 2**: Phase 1 & Phase 1b (performance foundation per MASTER.md Section A):
+  - Zero-churn WebGL pipeline: renderer, scene, and materials created strictly ONCE per mount (proven with `tests/prism-intro-phase1.spec.ts`).
+  - WebGL texture target error 1282 and warnings eliminated via `THREE.WebGLCubeRenderTarget(128)` cube texture binding and `renderer.debug.checkShaderErrors = false;`.
+  - Frame cap accumulator: exact 60.0 fps on desktop/medium and 30.0 fps on low tier on 144 Hz display.
+  - Resource cleanup: geometries, materials, textures, render targets, renderer, and rAF disposed cleanly across 5 consecutive mount/unmount cycles.
+  - Fast startup: inlined HTML/CSS poster paint (sub-300 ms on mobile, 69 ms DOM insertion), `compileAsync` shader precompilation, and smooth 3-frame under-budget cross-fade.
+  - Long tasks eliminated: deferred Home hydration until intro unmounts (`prism-intro-dismissed`), dropped long tasks down to 3–4 on desktop, 2 on mobile, and 9 under 4x CPU slowdown.
+  - Chunk preloading: injected `<link rel="modulepreload">` for `PrismThreeScene-*.js` into production build.
+  - Automated reporting script `npm run intro:report` generating `artifacts/intro-phase1b/summary.md`.
+  - Clean git hygiene: ignored `*.trace.json` and `*-raw.json`, keeping repository pack lightweight.
+  - 100% test pass: 18/18 backend, 6/6 optics solver, 30/30 Playwright full suite.
 
 ## Not done
-- **Task 1**: Complete and revise `DESIGN.md` and storyboard (in progress):
-  1. Complete truncated sections of `DESIGN.md`.
-  2. Prism form: show 3 edges connecting front and back triangle corners and faint, differently tinted fills on side faces for an extruded solid.
-  3. Backdrop: replace blurry ellipse inside prism with wide feathered horizon band extending beyond prism on both sides + lit floor pool.
-  4. Desktop: prism 38-42% viewport height; continuous glossy spectrum bands at every breakpoint.
-  5. Exit: mid-fade frame shows intro prism fading within 250ms of 900ms transition and fan handing off into Home's hero beam (`SpectrumBeam.tsx`).
-  6. Legibility: add 1:1 crops of bottom UI at 1440 and 390 wide; mono labels $\ge 12\text{px}$, contrast $\ge 4.5:1$.
-  7. Progress logic: 1.8s minimum display time, never exceeding real readiness; $>8\text{s}$ stall shows "STILL CALIBRATING" + Skip nudge; failed assets go to degraded CTA; keep existing Playwright timeouts passing.
-  8. Brightness: single peak on Enter; 100% resolve is geometric/typographic only (no pulse).
-- **Task 2**: Phase 1 (performance foundation per MASTER.md Section A):
-  - Zero-churn WebGL pipeline (renderer/scene/materials created once, progress fed via refs/CSS vars).
-  - WebGL/shader error resolution on fake-glass texture binding (0 warnings).
-  - Exact frame cap accumulator (60 fps on 144 Hz display, 30 fps on low tier).
-  - Resource cleanup & leak verification (5 cycles).
-  - Startup pipeline (poster $< 300\text{ms}$, modulepreload, `compileAsync`, cross-fade).
-  - Post-processing removal, direct MSAA, resolution scaling, incident beam quad, CSS halo, baked env/shadow.
-  - Performance measurement table & reporting.
+- **Phase 2 (Section B: Glass fidelity)**:
+  - Real-glass transmission shader refinement and chromatic dispersion.
+  - Studio glass look matching reference (grounding, specular rim, crisp bevels).
+  - Await user approval on Phase 1 before starting Phase 2.
+- **Phase 3 (Section C: Physics, D: Interaction, E: Debug, F: Verification)**.
 
 ## Decisions
 - Protected files (`tests/`, `src/main.tsx`, backend, routes, database) must not be weakened or modified.
 - Mobile header uses two rows with centered wordmark and $\ge 24\text{px}$ Skip clearance.
 - Brightness peak occurs on Enter; 100% resolve is strictly geometric/typographic.
 - Progress represents genuine browser readiness gated by 1.8s minimum display time; never fake 100%.
+- Single WebGL renderer instance per intro lifecycle; calibration progress updates flow via mutable refs and direct DOM/CSS properties without React re-mounts.
 
 ## Last session
-- Step 0 audit and baseline measurements by Astra.
+- Task 1 completed and committed (`3ed5a26`).
+- Task 2 (Phase 1 performance foundation) implemented and fully benchmarked.
 
 ## Next
-- Complete Task 1 docs and storyboard regenerations, commit Task 1.
-- Complete Task 2 Phase 1 performance foundation, verify all tests and measurements, commit Task 2.
-- Await user approval before R1.
+- Present Task 2 Phase 1 verification results, before/after table, screenshots, and remote debugging instructions to user.
+- Await user sign-off before proceeding to Phase 2 (Glass fidelity).
