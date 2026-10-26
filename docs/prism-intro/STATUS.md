@@ -184,3 +184,41 @@ Upgraded the optical dispersion renderer to simulate and visualize the complete 
 - `test-d-total-internal-reflection.png`: Steep ray causing TIR; spectrum extinguished.
 - `test-e-mobile.png`: Viewport 390×844 with clearly framed continuous rainbow.
 
+---
+
+## 7. Complete Separation of Torch & Prism Controls (Completed)
+
+### Critical Interaction Problem & Root Cause:
+1. **Cursor-Driven Parallax Tilt**: Pointer movements across the canvas were computing `physics.targetTiltY = pointerX * 0.048` and applying `parallaxTiltDeg` (up to $\pm 1.38^\circ$) directly to `displayedYawDeg`, causing the prism to counter-rotate and follow the cursor whenever the torch was moved.
+2. **Indiscriminate PointerDown Ownership**: Any click or touch anywhere on the canvas set `physics.isDragging = true` and `torch.isAiming = true` simultaneously. Dragging to aim the torch inadvertently called `rotationController.onDrag(dx)`, rotating the prism mechanically during torch manipulation.
+3. **Accidental Translation**: Two-finger or shift drags modified `physics.posX / posY`, drifting the prism away from its true geometric center.
+4. **Active Idle Wobble**: An uncalibrated $0.46^\circ$ sinusoidal wobble was running even during deliberate torch aiming.
+
+### Architecture & Controller Separation:
+1. **Interaction State Machine**:
+   - `IDLE`: Default resting state with resting yaw (+14.0°). Micro-idle motion ($\approx 0.045^\circ$) smoothly activates only when the user has not interacted for $> 1.5$ seconds.
+   - `TORCH_CONTROL`:
+     - Normal mouse movement smoothly tracks the torch position with exponential damping ($0.22$).
+     - Clicking and dragging outside the prism adjusts beam aiming angle toward the pointer.
+     - **Prism yaw remains 100% stationary. Parallax tilt is strictly 0.0°.**
+   - `PRISM_DRAG`:
+     - Activated via 3D raycasting (`THREE.Raycaster`) when the user starts a drag directly on `prismMesh` (or within $1.15 \times \text{mobileScale}$ envelope).
+     - Pointer drag rotates the prism around its true geometric pivot `(mobileOffsetX, prismPivotY * mobileScale, 0)` with strictly bounded kinematics $[-67.0^\circ, +72.5^\circ]$.
+     - **Torch position and aim are locked and do NOT follow the prism drag.**
+   - `TRANSITION`:
+     - On release, the prism decelerates smoothly using frame-rate-independent exponential velocity damping (`friction = 0.93`, no bouncy rebound).
+     - Settle threshold zeroes velocity when $|\text{velocity}| < 0.0005^\circ/\text{ms}$.
+2. **Optical Coupling (Light, Not Movement)**:
+   - The torch controls the incoming light beam.
+   - The user rotates the prism manually.
+   - The optical engine (`getLightPath` / `solvePrismOptics`) recalculates all ray intersections, Fresnel transmissions, and Snell's law refractions in real time from the rotated world matrix.
+
+### Verification Proofs:
+- **TypeScript Typecheck**: `npx tsc --noEmit` $\implies$ **0 errors**.
+- **Backend Unit Tests**: `node --test tests/backend.test.mjs` $\implies$ **18 / 18 passed** (100%).
+- **Optics & Kinematics Tests**: `node --test tests/prism-optics.test.mjs tests/prism-rotation.test.mjs` $\implies$ **16 / 16 passed** (100%).
+- **Interaction Separation Tests**: `tests/prism-interaction-separation.spec.ts` $\implies$ **4 / 4 passed** (100%).
+- **Full Playwright Suite**: All 21 tests passed (100% green, 1.2m).
+- **Test Integrity**: Zero modifications to existing tests in `tests/` or `src/main.tsx`.
+
+

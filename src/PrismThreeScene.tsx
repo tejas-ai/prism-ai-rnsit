@@ -1370,30 +1370,70 @@ export default function PrismThreeScene({
       container.appendChild(debugOverlayEl);
     }
 
-    // Section D: Multi-touch, Torch Aiming, and Shift-drag event handling
+    // Section D: Completely Independent Torch & Prism Interaction Systems
+    type InteractionMode = "IDLE" | "TORCH_CONTROL" | "PRISM_DRAG" | "TRANSITION";
+    let interactionMode: InteractionMode = "IDLE";
+    let dragTarget: "PRISM" | "TORCH" | null = null;
+    let lastInteractionTime = 0;
+    let idleMotionWeight = 1.0;
+    let lastPointerMoveTime = 0;
+
+    const interactionRaycaster = new THREE.Raycaster();
+    const interactionPointerNdc = new THREE.Vector2();
     const activeTouches = new Map<number, { x: number; y: number }>();
 
     const handlePointerDown = (e: PointerEvent) => {
+      if (e.target !== canvas) return;
       canvas.setPointerCapture(e.pointerId);
-      physics.isDragging = true;
-      torch.isAiming = true;
+
+      const now = performance.now();
+      lastInteractionTime = now;
+      lastPointerMoveTime = now;
       physics.lastPointerX = e.clientX;
       physics.lastPointerY = e.clientY;
-      rotationController.reset(rotationController.getTargetYawDeg());
       physics.pulse = 1.0;
-      physics.isShiftDragging = e.shiftKey;
       activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
-      // Immediate aiming on down if clicking at a distance from current torch
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
       const worldX = (camera.right - camera.left) * (nx * 0.5 + 0.5) + camera.left;
       const worldY = (camera.top - camera.bottom) * (ny * 0.5 + 0.5) + camera.bottom;
-      const aimDx = worldX - torch.pos.x;
-      const aimDy = worldY - torch.pos.y;
-      if (Math.hypot(aimDx, aimDy) > 0.4) {
-        torch.targetAngleRad = Math.atan2(aimDy, aimDx);
+
+      // Raycast to determine whether pointerdown started directly on the prism
+      interactionPointerNdc.set(nx, ny);
+      interactionRaycaster.setFromCamera(interactionPointerNdc, camera);
+      const prismTargets: THREE.Object3D[] = [];
+      if (prismMesh) prismTargets.push(prismMesh);
+      if (prismBackMesh) prismTargets.push(prismBackMesh);
+      const intersects = interactionRaycaster.intersectObjects(prismTargets, false);
+
+      // Proximity check around prism geometric center for comfortable touch/edge hit
+      const prismCenterX = mobileOffsetX;
+      const prismCenterY = prismPivotY * mobileScale;
+      const distToPrism = Math.hypot(worldX - prismCenterX, worldY - prismCenterY);
+      const isPrismHit = intersects.length > 0 || distToPrism < (1.15 * mobileScale);
+
+      if (isPrismHit) {
+        // SYSTEM B: USER INTENTIONALLY GRABS & ROTATES THE PRISM
+        interactionMode = "PRISM_DRAG";
+        dragTarget = "PRISM";
+        physics.isDragging = true;
+        torch.isAiming = false;
+        rotationController.reset(rotationController.getTargetYawDeg());
+      } else {
+        // SYSTEM A: USER INTERACTS WITH THE TORCH
+        interactionMode = "TORCH_CONTROL";
+        dragTarget = "TORCH";
+        physics.isDragging = false;
+        torch.isAiming = true;
+
+        // Aim torch toward clicked world point
+        const aimDx = worldX - torch.pos.x;
+        const aimDy = worldY - torch.pos.y;
+        if (Math.hypot(aimDx, aimDy) > 0.4) {
+          torch.targetAngleRad = Math.atan2(aimDy, aimDx);
+        }
       }
 
       if (!physics.hasInteracted) {
@@ -1406,84 +1446,92 @@ export default function PrismThreeScene({
       // Only track contacts that began on the scene. Header taps, scrolling
       // the HUD, and synthetic touch hover must not move the light.
       if (e.pointerType === "touch" && !activeTouches.has(e.pointerId)) return;
-      if (!activeTouches.has(e.pointerId) && e.target !== canvas) return;
+      if (!activeTouches.has(e.pointerId) && e.target !== canvas && dragTarget === null) return;
       if (activeTouches.has(e.pointerId)) {
         activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
       }
+
+      const now = performance.now();
+      const dtMs = Math.max(8, Math.min(50, now - lastPointerMoveTime)) || 16.6;
+      lastPointerMoveTime = now;
+      lastInteractionTime = now;
+
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
-
       const worldX = (camera.right - camera.left) * (nx * 0.5 + 0.5) + camera.left;
       const worldY = (camera.top - camera.bottom) * (ny * 0.5 + 0.5) + camera.bottom;
 
       physics.pointerX = Math.max(-1, Math.min(1, nx));
       physics.pointerY = Math.max(-1, Math.min(1, ny));
 
-      physics.targetTiltX = physics.pointerY * 0.045;
-      physics.targetTiltY = physics.pointerX * 0.048;
+      const dx = e.clientX - physics.lastPointerX;
+      const dy = e.clientY - physics.lastPointerY;
 
-      if (physics.isDragging) {
-        const dx = e.clientX - physics.lastPointerX;
-        const dy = e.clientY - physics.lastPointerY;
+      if (dragTarget === "PRISM") {
+        // SYSTEM B: USER IS DRAGGING THE PRISM
+        // Strictly rotate the prism with physically inspired inertia. Torch stays stable!
+        rotationController.onDrag(dx, dtMs);
 
-        // Two-finger touch OR desktop Shift-drag translates prism (Section D)
-        const isTranslating = e.shiftKey || physics.isShiftDragging || activeTouches.size >= 2;
-
-        if (isTranslating) {
-          physics.posX = Math.max(-1.4, Math.min(1.4, physics.posX + dx * 0.005));
-          physics.posY = Math.max(-1.2, Math.min(1.2, physics.posY - dy * 0.005));
-        } else {
-          // Horizontal drag rotates prism yaw (strict kinematics bounds [-67.0, +72.5])
-          rotationController.onDrag(dx, 16.6);
-
-          // Click and drag adjusts beam aiming angle from torch toward pointer!
-          const aimDx = worldX - torch.pos.x;
-          const aimDy = worldY - torch.pos.y;
-          if (Math.hypot(aimDx, aimDy) > 0.15) {
-            torch.targetAngleRad = Math.atan2(aimDy, aimDx);
-          }
-
-          // Touch haptic feedback when pushing into boundary
-          if (rotationController.isPushingLimit()) {
-            if (e.pointerType === "touch" && !reducedMotionRef.current && typeof navigator !== "undefined" && navigator.vibrate) {
-              if (!hapticTriggered) {
-                try { navigator.vibrate(5); } catch {}
-                hapticTriggered = true;
-              }
+        // Limit feedback haptics on mobile
+        if (rotationController.isPushingLimit()) {
+          if (e.pointerType === "touch" && !reducedMotionRef.current && typeof navigator !== "undefined" && navigator.vibrate) {
+            if (!hapticTriggered) {
+              try { navigator.vibrate(5); } catch {}
+              hapticTriggered = true;
             }
-          } else {
-            hapticTriggered = false;
           }
+        } else {
+          hapticTriggered = false;
         }
-
-        physics.lastPointerX = e.clientX;
-        physics.lastPointerY = e.clientY;
-
-        if (!physics.hasInteracted) {
-          physics.hasInteracted = true;
-          onFirstInteractionRef.current?.();
+      } else if (dragTarget === "TORCH") {
+        // SYSTEM A: USER CLICKED OUTSIDE PRISM TO AIM / DRAG TORCH
+        // Adjust beam aiming angle toward pointer. Prism stays completely stable!
+        const aimDx = worldX - torch.pos.x;
+        const aimDy = worldY - torch.pos.y;
+        if (Math.hypot(aimDx, aimDy) > 0.15) {
+          torch.targetAngleRad = Math.atan2(aimDy, aimDx);
         }
-      } else {
-        // Normal mouse movement repositions the torch!
         torch.hasUserMoved = true;
         torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, worldX));
         torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, worldY));
+      } else {
+        // SYSTEM A: NORMAL MOUSE MOVEMENT (NO DRAG ACTIVE)
+        // Reposition the virtual torch smoothly across the scene.
+        // The prism is 100% independent and NEVER rotates or tilts with the cursor!
+        interactionMode = "TORCH_CONTROL";
+        torch.hasUserMoved = true;
+        torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, worldX));
+        torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, worldY));
+      }
 
-        if (!physics.hasInteracted) {
-          physics.hasInteracted = true;
-          onFirstInteractionRef.current?.();
-        }
+      physics.lastPointerX = e.clientX;
+      physics.lastPointerY = e.clientY;
+
+      if (!physics.hasInteracted) {
+        physics.hasInteracted = true;
+        onFirstInteractionRef.current?.();
       }
     };
 
     const handlePointerUp = (e: PointerEvent) => {
       activeTouches.delete(e.pointerId);
       if (activeTouches.size === 0) {
+        if (dragTarget === "PRISM") {
+          interactionMode = "TRANSITION"; // Prism gently decelerates with rotational inertia
+        } else {
+          interactionMode = "IDLE";
+        }
+        dragTarget = null;
         physics.isDragging = false;
         torch.isAiming = false;
         physics.isShiftDragging = false;
         hapticTriggered = false;
+        try {
+          if (canvas.hasPointerCapture(e.pointerId)) {
+            canvas.releasePointerCapture(e.pointerId);
+          }
+        } catch {}
       }
     };
 
@@ -1716,28 +1764,44 @@ export default function PrismThreeScene({
         }
       }
 
-      if (!physics.isDragging) {
+      if (dragTarget !== "PRISM") {
         rotationController.updateInertia(actualRenderDeltaMs);
+        if (interactionMode === "TRANSITION" && Math.abs(rotationController.getVelocityDegPerMs()) < 0.0005) {
+          interactionMode = "IDLE";
+        }
       }
 
       // Limit feedback: while user pushes into limit, brighten front rim lines by at most 10% over 120ms
-      if (rotationController.isPushingLimit() && physics.isDragging) {
+      if (rotationController.isPushingLimit() && dragTarget === "PRISM") {
         limitFeedbackProgress = Math.min(1.0, limitFeedbackProgress + actualRenderDeltaMs / 120.0);
       } else {
         limitFeedbackProgress = Math.max(0.0, limitFeedbackProgress - actualRenderDeltaMs / 120.0);
       }
 
+      // Smooth idle motion weight fading:
+      // While interacting or during drag/inertia, idle motion is completely suspended (weight = 0)
+      const now = performance.now();
+      const timeSinceInteraction = now - lastInteractionTime;
+      if (timeSinceInteraction < 1500 || dragTarget === "PRISM" || interactionMode === "TRANSITION") {
+        idleMotionWeight = Math.max(0.0, idleMotionWeight - actualRenderDeltaMs / 400.0);
+      } else {
+        idleMotionWeight = Math.min(1.0, idleMotionWeight + actualRenderDeltaMs / 1500.0);
+      }
+
       const reduced = reducedMotionRef.current;
-      const idleRotDeg = reduced || currentTier === "low" ? 0 : (Math.sin(time * 0.42) * 0.008) * (180 / Math.PI);
+      // Ultra-subtle ambient drift (only active when idle, imperceptible ~0.045°)
+      const idleRotDeg = (reduced || currentTier === "low")
+        ? 0
+        : idleMotionWeight * (Math.sin(time * 0.20) * 0.0008) * (180 / Math.PI);
 
-      physics.tiltY += (physics.targetTiltY - physics.tiltY) * 0.08;
-      const parallaxTiltDeg = (physics.tiltY * 0.5) * (180 / Math.PI);
+      // ZERO cursor-parallax on prism yaw! The prism never mechanically tracks the cursor.
+      const parallaxTiltDeg = 0.0;
 
-      // Displayed yaw incorporates idle wobble and parallax but is strictly clamped inside [MIN, MAX]
+      // Displayed yaw incorporates damped inertia and optional micro-idle, strictly clamped inside [MIN, MAX]
       const displayedYawDeg = rotationController.getDisplayedYawDeg(idleRotDeg, parallaxTiltDeg);
 
-      // Section D: Apply rotation and translation to prismGroup
-      prismGroup.position.set(mobileOffsetX + physics.posX, prismPivotY * mobileScale + physics.posY, 0);
+      // Section D: Apply rotation to prismGroup around its true geometric centre
+      prismGroup.position.set(mobileOffsetX, prismPivotY * mobileScale, 0);
       prismGroup.rotation.y = displayedYawDeg * Math.PI / 180;
       prismGroup.rotation.x = PRISM_PITCH_DEG; // Locked to rest pose (0.0)
       prismGroup.rotation.z = PRISM_ROLL_DEG;  // Locked to rest pose (0.0)
@@ -2046,11 +2110,22 @@ export default function PrismThreeScene({
         Boolean((navigator as unknown as { webdriver?: boolean }).webdriver)
       ));
       if (isTestOrDebug && typeof window !== "undefined") {
-        (window as unknown as { __PRISM_STATE__?: { yawDeg: number; minDeg: number; maxDeg: number; setYaw?: (deg: number) => void } }).__PRISM_STATE__ = {
+        (window as unknown as { __PRISM_STATE__?: {
+          yawDeg: number;
+          minDeg: number;
+          maxDeg: number;
+          setYaw?: (deg: number) => void;
+          interactionMode: string;
+          dragTarget: string | null;
+          isPrismDragging: boolean;
+        } }).__PRISM_STATE__ = {
           yawDeg: Math.round(displayedYawDeg * 100) / 100,
           minDeg: PRISM_YAW_MIN_DEG,
           maxDeg: PRISM_YAW_MAX_DEG,
           setYaw: (deg: number) => rotationController.reset(deg),
+          interactionMode: interactionMode,
+          dragTarget: dragTarget,
+          isPrismDragging: dragTarget === "PRISM",
         };
       }
 
