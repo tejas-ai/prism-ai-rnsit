@@ -14,6 +14,7 @@ import {
   PRISM_ROLL_DEG,
   PrismRotationController,
 } from "./prismRotation";
+import { getSafeTorchPosition } from "./torchBounds";
 
 export interface PrismThreeSceneProps {
   progress: number; // 0 to 100
@@ -1467,6 +1468,7 @@ export default function PrismThreeScene({
     let lastInteractionTime = 0;
     let idleMotionWeight = 1.0;
     let lastPointerMoveTime = 0;
+    let currentDisplayedYawDeg = PRISM_YAW_REST_DEG;
 
     const interactionRaycaster = new THREE.Raycaster();
     const interactionPointerNdc = new THREE.Vector2();
@@ -1510,6 +1512,7 @@ export default function PrismThreeScene({
         dragTarget = "PRISM";
         physics.isDragging = true;
         torch.isAiming = false;
+        torch.targetPos.copy(torch.pos);
         rotationController.reset(rotationController.getTargetYawDeg());
       } else {
         // SYSTEM A: USER INTERACTS WITH THE TORCH
@@ -1585,24 +1588,59 @@ export default function PrismThreeScene({
         }
         torch.isManualAim = true;
         torch.hasUserMoved = true;
-        torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, worldX));
-        torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, worldY));
+
+        const currentYawRad = (currentDisplayedYawDeg * Math.PI) / 180;
+        const safePos = getSafeTorchPosition({
+          desiredX: worldX,
+          desiredY: worldY,
+          aimAngleRad: torch.targetAngleRad,
+          mobileScale,
+          mobileOffsetX,
+          prismPivotY,
+          prismYawRad: currentYawRad,
+          currentX: torch.pos.x,
+          currentY: torch.pos.y,
+        });
+
+        torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, safePos.x));
+        torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, safePos.y));
       } else {
         // SYSTEM A: NORMAL MOUSE MOVEMENT (NO DRAG ACTIVE)
         // Reposition the virtual torch smoothly across the scene.
         // The prism is 100% independent and NEVER rotates or tilts with the cursor!
         interactionMode = "TORCH_CONTROL";
         torch.hasUserMoved = true;
-        torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, worldX));
-        torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, worldY));
+
+        const prismCenterX = mobileOffsetX;
+        const prismCenterY = prismPivotY * mobileScale;
+        const targetOpticY = prismCenterY + 0.05 * mobileScale;
+        const currentYawRad = (currentDisplayedYawDeg * Math.PI) / 180;
+
+        // Prospective aim angle towards the prism entry target
+        const prospectiveAimAngle = torch.isManualAim
+          ? torch.targetAngleRad
+          : Math.atan2(targetOpticY - worldY, prismCenterX - worldX);
+
+        const safePos = getSafeTorchPosition({
+          desiredX: worldX,
+          desiredY: worldY,
+          aimAngleRad: prospectiveAimAngle,
+          mobileScale,
+          mobileOffsetX,
+          prismPivotY,
+          prismYawRad: currentYawRad,
+          currentX: torch.pos.x,
+          currentY: torch.pos.y,
+        });
+
+        torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, safePos.x));
+        torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, safePos.y));
 
         // When moving mouse freely without dragging, naturally keep aimed toward prism entry focus
+        // Calculated from the constrained torch target position to ensure rock-solid beam aim
         if (!torch.isManualAim) {
-          const prismCenterX = mobileOffsetX;
-          const prismCenterY = prismPivotY * mobileScale;
-          const targetOpticY = prismCenterY + 0.05 * mobileScale;
-          const aimDx = prismCenterX - worldX;
-          const aimDy = targetOpticY - worldY;
+          const aimDx = prismCenterX - torch.targetPos.x;
+          const aimDy = targetOpticY - torch.targetPos.y;
           if (Math.hypot(aimDx, aimDy) > 0.3) {
             torch.targetAngleRad = Math.atan2(aimDy, aimDx);
           }
@@ -1904,6 +1942,7 @@ export default function PrismThreeScene({
 
       // Displayed yaw incorporates damped inertia and optional micro-idle, strictly clamped inside [MIN, MAX]
       const displayedYawDeg = rotationController.getDisplayedYawDeg(idleRotDeg, parallaxTiltDeg);
+      currentDisplayedYawDeg = displayedYawDeg;
 
       // Section D: Apply rotation to prismGroup around its true geometric centre
       prismGroup.position.set(mobileOffsetX, prismPivotY * mobileScale, 0);
@@ -1970,6 +2009,24 @@ export default function PrismThreeScene({
       while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
       while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
       torch.angleRad += angleDiff * 0.22;
+
+      // Hard safety guard: guarantee torch.pos NEVER enters or penetrates the prism volume under any circumstance
+      const currentYawRad = (displayedYawDeg * Math.PI) / 180;
+      const safeGuard = getSafeTorchPosition({
+        desiredX: torch.pos.x,
+        desiredY: torch.pos.y,
+        aimAngleRad: torch.angleRad,
+        mobileScale,
+        mobileOffsetX,
+        prismPivotY,
+        prismYawRad: currentYawRad,
+        currentX: torch.pos.x,
+        currentY: torch.pos.y,
+      });
+      if (safeGuard.clamped) {
+        torch.pos.x = safeGuard.x;
+        torch.pos.y = safeGuard.y;
+      }
 
       // Sync torch 3D mesh and extract world emitter anchor position & direction
       torchMesh.update(torch.angleRad, torch.pos);

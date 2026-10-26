@@ -307,3 +307,48 @@ Upgraded the optical dispersion renderer to simulate and visualize the complete 
 - **Tablet (768×1024)**: `artifacts/intro-starry-tablet.png` (Portrait starfield backdrop with responsive framing).
 - **Mobile (390×844)**: `artifacts/intro-starry-mobile.png` (Mobile viewport with deep-space backdrop and clear UI).
 - **Website Main Screen After Intro**: `artifacts/website-main-after-intro.png` (Confirms main site displays default theme when intro is completed).
+
+
+---
+
+## 10. Realistic Torch Spatial Separation & Anti-Clipping System (Completed)
+
+### Root Cause Analysis:
+1. **Unconstrained Spatial Mapping**:
+   - Previously, pointer movements mapped screen coordinates `(worldX, worldY)` directly to `torch.targetPos` with zero proximity or collision constraints.
+   - When users moved the cursor towards the center of the viewport (or hovered over the prism), the 3D flashlight model (length $1.08$ Three.js units, radius $0.24$ units) was positioned directly inside the prism volume ($X \in [-1.08, +1.08]$, $Y \in [0.012, 1.745]$).
+   - This caused the flashlight body and lens to unnaturally penetrate and embed inside the glass.
+
+### Physics & Geometry Architecture (`src/torchBounds.ts`):
+1. **Prism Invariant Bounding Projection**:
+   - The triangular prism has 6 bounding vertices (apex $Y = 0.866$, base $Y = -0.866$, $X = \pm 1.0$, extruded in $Z \in [-0.408, +0.408]$).
+   - Under dynamic yaw rotations $[-67.0^\circ, +72.5^\circ]$, the outer envelope is governed by the closed-form support function:
+     $$\text{proj}_{\text{max}}(\phi) = \max\left(0.408 |\cos\phi| + 0.866 \sin\phi, \quad 1.080 |\cos\phi| - 0.866 \sin\phi\right) \times \text{mobileScale}$$
+   - Because this envelope covers the full rotation range, rotating or dragging the prism never expands or shrinks the safe boundary, keeping torch movement and prism rotation **100% physically decoupled**.
+2. **Orientation-Aware Clearance Margin**:
+   - **Lens Air Gap**: Minimum $0.50 \times \text{mobileScale}$ clearance between the glass lens and the prism surface, creating a clearly visible segment of white light traveling through air before hitting the glass.
+   - **Tail Cap Clearance**: When the torch aims away from the prism ($\theta - \phi \approx 0$), the tail extends backwards towards the prism. An extra clearance $+1.08 \times \max(0, \cos(\theta - \phi)) \times \text{mobileScale}$ guarantees the tail cap never penetrates the glass.
+   - **Body Cross-Section**: Extra $+0.24 \times |\sin(\theta - \phi)| \times \text{mobileScale}$ clearance ensures the cylindrical body sides never clip when aimed sideways.
+3. **Smooth Soft Constraint**:
+   - When the user's cursor is outside the safe perimeter ($r \ge R_{\text{safe}}$), movement is 100% free and unconstrained.
+   - When the cursor enters the safe perimeter ($r < R_{\text{safe}}$), `getSafeTorchPosition` smoothly projects the torch target to the safe perimeter along the radial angle $\phi$.
+   - Exponential damping ($0.22$) cushions the approach naturally, creating a smooth magnetic barrier with zero hard snapping.
+   - If the cursor moves dead-center ($r \to 0$), the angle $\phi$ is preserved from the current torch position, preventing jump discontinuities.
+4. **Hard Render Loop Guard**:
+   - In `PrismThreeScene.tsx`, the animation loop checks `torch.pos` against `getSafeTorchPosition` every frame, ensuring that neither high-speed flicks nor sudden window resizes can ever cause the torch to clip inside the prism.
+   - When entering `PRISM_DRAG`, `torch.targetPos.copy(torch.pos)` freezes the torch target so that dragging the prism never moves the torch.
+
+### Verification Proofs:
+- **TypeScript**: `npx tsc --noEmit` $\implies$ **0 errors**.
+- **Backend Tests**: `node --test tests/backend.test.mjs` $\implies$ **18 / 18 passed** (100%).
+- **Unit Optics, Rotation & Torch Bounds Tests**:
+  - `node --test tests/torch-bounds.test.mjs tests/prism-optics.test.mjs tests/prism-rotation.test.mjs` $\implies$ **24 / 24 passed** (100%).
+  - Includes property test verifying 10,000 random 3D configurations across 5 points along the flashlight axis with zero prism penetration.
+- **Full Playwright Test Suite**:
+  - `npx playwright test` $\implies$ **24 / 24 passed** (100% green, 1.4m across 7 spec files).
+- **Visual Evidence Artifacts**:
+  - `artifacts/torch-proximity-left-face.png`: Torch held near left entry face with crisp $0.50$ air gap; beam travels through air and disperses into full rainbow.
+  - `artifacts/torch-hover-prism-center.png`: Mouse hovered directly at prism center $(720, 450)$; torch smoothly stays on safe outer perimeter outside the glass.
+  - `artifacts/torch-above-prism-apex.png`: Torch safely positioned above top apex; beam shines down with zero clipping.
+  - `artifacts/torch-right-side-clearance.png`: Torch on right side; body remains outside exit face.
+  - `artifacts/torch-drag-aim-close.png`: User dragging near entry face; torch stays outside while beam aims accurately into the entry focus.
