@@ -1,0 +1,66 @@
+{
+  "url": "http://127.0.0.1:4312",
+  "intro": {
+    "url": "http://127.0.0.1:4312/",
+    "dialog": true,
+    "rootInert": true,
+    "bodyOverflow": "hidden",
+    "introFlag": "true",
+    "host": "<div id=\"prism-intro-root\"><section class=\"prism-intro\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Enter PRISM AI\" data-testid=\"prism-entrance\"><div class=\"prism-intro__halo-bg\" aria-hidden=\"true\"></div><div class=\"prism-intro__grain\" aria-hidden=\"t",
+    "centerStack": [
+      "CANVAS.prism-intro__canvas",
+      "DIV.prism-intro__three-container",
+      "DIV.prism-intro__canvas-wrap prism-intro__canvas-wrap--ready",
+      "SECTION.prism-intro",
+      "DIV."
+    ],
+    "perf": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.86,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 1,
+      "drawCalls": 20,
+      "triangles": 196,
+      "fanWidthRatio": 0.4471233826445304,
+      "prismLeft": 0.3171428571428571,
+      "prismRight": 0.6028571428571429
+    }
+  },
+  "afterSkip": {
+    "url": "http://127.0.0.1:4312/",
+    "dialog": false,
+    "rootInert": false,
+    "bodyOverflow": "",
+    "host": "<div id=\"prism-intro-root\"></div>",
+    "centerStack": [
+      "DIV.",
+      "DIV.container hero-inner",
+      "SECTION.hero",
+      "DIV.experience",
+      "MAIN."
+    ],
+    "perf": null
+  },
+  "navigation": {
+    "error": "locator.click: Timeout 4000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('header a[href=\"/events\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <a class=\"\" href=\"/events\" data-discover=\"true\">Events</a>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"prism-intro-root\"></div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"prism-intro-root\"></div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    8 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <div id=\"prism-intro-root\"></div> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 500ms\u001b[22m\n",
+    "state": {
+      "url": "http://127.0.0.1:4312/",
+      "dialog": false,
+      "rootInert": false,
+      "bodyOverflow": "",
+      "host": "<div id=\"prism-intro-root\"></div>",
+      "centerStack": [
+        "DIV.",
+        "DIV.container hero-inner",
+        "SECTION.hero",
+        "DIV.experience",
+        "MAIN."
+      ],
+      "perf": null
+    }
+  },
+  "errors": [],
+  "failed": []
+}

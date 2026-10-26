@@ -54,9 +54,11 @@
         position: fixed;
         inset: 0;
         z-index: 10000;
-        pointer-events: auto;
+        pointer-events: none;
       }
+      #prism-intro-root:empty { display: none; }
       .prism-intro {
+        pointer-events: auto;
         position: fixed;
         inset: 0;
         width: 100vw;

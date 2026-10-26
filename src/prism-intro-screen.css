@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .prism-intro {
+  pointer-events: auto;
   position: fixed;
   inset: 0;
   width: 100vw;

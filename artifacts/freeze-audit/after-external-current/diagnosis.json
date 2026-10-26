@@ -1,0 +1,63 @@
+{
+  "url": "https://dvds-snap-deliver-sisters.trycloudflare.com",
+  "intro": {
+    "url": "https://dvds-snap-deliver-sisters.trycloudflare.com/",
+    "dialog": true,
+    "rootInert": true,
+    "bodyOverflow": "hidden",
+    "introFlag": "true",
+    "host": "<div id=\"prism-intro-root\"><section class=\"prism-intro\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Enter PRISM AI\" data-testid=\"prism-entrance\"><div class=\"prism-intro__halo-bg\" aria-hidden=\"true\"></div><div class=\"prism-intro__grain\" aria-hidden=\"t",
+    "centerStack": [
+      "CANVAS.prism-intro__canvas",
+      "DIV.prism-intro__three-container",
+      "DIV.prism-intro__canvas-wrap prism-intro__canvas-wrap--ready",
+      "SECTION.prism-intro",
+      "BODY."
+    ],
+    "perf": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.78,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 1,
+      "drawCalls": 20,
+      "triangles": 196,
+      "fanWidthRatio": 0.4471120889959688,
+      "prismLeft": 0.3171428571428571,
+      "prismRight": 0.6028571428571429
+    }
+  },
+  "afterSkip": {
+    "url": "https://dvds-snap-deliver-sisters.trycloudflare.com/",
+    "dialog": false,
+    "rootInert": false,
+    "bodyOverflow": "",
+    "host": "<div id=\"prism-intro-root\"></div>",
+    "centerStack": [
+      "DIV.container hero-inner",
+      "SECTION.hero",
+      "DIV.experience",
+      "MAIN.",
+      "DIV."
+    ],
+    "perf": null
+  },
+  "navigation": {
+    "url": "https://dvds-snap-deliver-sisters.trycloudflare.com/events",
+    "dialog": false,
+    "rootInert": false,
+    "bodyOverflow": "",
+    "host": "<div id=\"prism-intro-root\"></div>",
+    "centerStack": [
+      "HEADER.pp-intro",
+      "DIV.container pp-page ",
+      "MAIN.",
+      "DIV.",
+      "BODY."
+    ],
+    "perf": null
+  },
+  "errors": [],
+  "failed": []
+}
