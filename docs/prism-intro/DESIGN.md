@@ -4,6 +4,19 @@
 
 Design proposal · 25 October 2026 · branch `prism-intro-v2` · approval required before R1a.
 
+### Approved R0 direction — implementation corrections, 26 October
+
+R0 is approved. R1a scene work only is authorized; stop for review before R1b. These corrections supersede conflicting numbers below:
+
+- The supplied reference is now saved as [reference-glass-prism.png](reference-glass-prism.png), preserving the original PNG format. Compare live real/fake screenshots against it and the original R0 100% frames at 1440×900 and 390×844.
+- Reflection: soft base-only gradient, contact alpha about 35%, zero by 40% of prism height; no inverted outlined shape.
+- Backdrop: low feathered horizon, core alpha ≤30%, spanning at least four prism widths overall; floor pool below/outside the silhouette, no purple base glow.
+- Mobile fan: at least 45% of viewport width; shift/scale the prism left and direct the fan down-right.
+- Hint and tagline ≥11 px everywhere; status and percentage ≥12 px. New tagline **ONE BEAM. EVERY WAVELENGTH.** No protected test asserts the old tagline.
+- Exit storyboard includes 0, 100, 250, 500 and 900 ms. Intro prism is absent from 250 ms onward, with only one visible beam composition. R1b must implement the continuous handoff; these remain static timing studies.
+- The one Enter brightness peak rises over **at least 300 ms**, never 250 ms. Actual exit choreography remains R1b work.
+- New performance captures must be measured against fresh baseline and saved Phase 1b; report unresolved budgets honestly. No production deployment.
+
 This document and the accompanying HTML/SVG storyboard are design artifacts. They do not change the live intro, loading code, Home, tests, routing, authentication or database. They do not demonstrate working refraction, GPU performance or production readiness.
 
 ## 1. The idea
@@ -38,7 +51,7 @@ Each of the six viewports has 0%, 15%, 37%, 62%, 85%, 100% and exit-mid frames. 
 3. **Progress represents genuine readiness with a 1.8 s pacing floor.** 1.8 s is only a MINIMUM display time for natural physical calibration; displayed progress never exceeds real readiness (DOM interactive/complete, fonts ready, 3D scene chunk loaded, critical Home data). If readiness stalls for >8 s, the UI transitions to "STILL CALIBRATING" with an adjacent quiet Skip nudge; it never fakes 100%. If optional visual assets fail, the CTA transitions to the degraded state "CONTINUE IN SIMPLE MODE".
 4. **Returning visits still show the intro.** Session storage suppresses only the staged choreography; it never bypasses the dialog. The 600 ms is its visual fade, not permission to fake readiness, auto-enter or shorten the protected minimum. This preserves tests requiring entrance after refresh and direct navigation. `?prismIntro=1` overrides the session flag; existing `?prismIntro=0` and automated-test bypass retain their exact precedence.
 5. **Failure is an explicit degraded state, not invented completion.** An unrecoverable optional visual-asset failure offers the same Enter action with “CONTINUE IN SIMPLE MODE”; it does not write 100% to a stalled progressbar. The normal-path CTA remains exclusive to actual 100% readiness. No WebGL by itself is not fatal: the poster is the valid visual tier.
-6. **Do not equate the approved Phase 1 gate with fresh measurements.** The working tree still matches the checkpoint used in [Step 0](../prism-intro-step0-audit.md), which recorded rendering and lifecycle defects. R0 changes no performance code. R1a must demonstrate the requested budgets against real rendering; the prior gate is not evidence that these defects disappeared.
+6. **Performance evidence is separate from the storyboard.** On resuming review on 26 October, the branch contains the newer performance commit `c32bb2b`, following storyboard commit `3ed5a26`. Preserve both. The saved [Phase 1b report](../../artifacts/intro-phase1b/summary.md) reports fewer renderer creations and faster startup, but still lists post-paint long tasks and desktop live readiness at 1568 ms. DOM insertion is not visible paint. These results were not rerun during this R0 verification; real iGPU/phone measurements and the remaining budget checks remain required before performance acceptance.
 
 ## 3. Visual tokens and typography
 
@@ -248,14 +261,29 @@ The existing webdriver fast path means the original intro tests see readiness im
 - [x] Progress logic documented: 1.8 s minimum display time; progress tracks real readiness; >8 s stall shows "STILL CALIBRATING" + Skip nudge; failed assets go to degraded CTA; never fake 100%.
 - [x] Brightness policy: single brightness peak (+20% bloom) exclusively on Enter; 100% resolve is purely geometric/typographic.
 
+The checked items above describe static studies and documented decisions, not live implementation acceptance. Still required after implementation:
+
+- [ ] Clearly transparent real/fake glass, visible back/base edges, clean rims and streaks; no square flare artifacts or hard band cuts.
+- [ ] Glossy floor reflection and spectral spill without grey haze or a hard horizon.
+- [ ] Live layout and screenshot comparison at all six viewports, including keyboard focus, safe areas and no overlap.
+- [ ] Genuine readiness, stall/failure paths, returning sessions, reduced motion, context loss, no-WebGL and forced-colors behavior.
+- [ ] Opaque focused CTA only at normal readiness; hint removed; Skip/Escape and onComplete preserved.
+- [ ] Real CPU/GPU before/after measurements on RTX 3050, Radeon 660M and a physical phone; 60 fps cap, one context, clean disposal, no post-paint long tasks over 50 ms, fake-tier iGPU GPU cost under approximately 8 ms, visible poster under 300 ms and live scene under 1.5 s on a fast connection.
+- [ ] Existing tests unchanged and passing, additive redesign tests passing, TypeScript check and production build passing.
+- [ ] Final report records files changed, trade-offs, measured results and unverified hardware/behavior.
+
+R0 package verification on 26 October: capture script syntax valid; manifest contains 42 frames across six viewports; all referenced frame images exist; recorded layout checks pass; SHA-256 hashes of all three protected test files still match. This is artifact verification, not a fresh browser or performance run.
+
 ## 12. Implementation gates
 
 **R0 gate now:** approve or revise the contact sheets, header arrangement, brightness policy, progress/failure decisions and typography. This commit contains documentation, standalone capture tooling and design assets only.
 
-**Task 2 / Phase 1 (performance foundation):** zero-churn WebGL pipeline (renderer created once per mount, progress fed via refs/CSS vars at 10-15 Hz), fake-glass texture binding fix (0 console errors/warnings), accumulator frame cap (60 fps desktop, 30 fps low tier), full resource disposal on dismiss, static poster paint < 300 ms, direct MSAA, incident quad, CSS halo, baked env/shadow, and performance measurement table.
+**Existing performance foundation:** preserve commit `c32bb2b`; distinguish its saved measurements from the unverified budgets above.
 
-**Phase 2 (glass):** tiered physical/fresnel transmission, 9 visible edges, internal light path, and studio reflection/refraction fidelity.
+**R1a — scene, after R0 approval:** glass tiers, floor, backdrop, environment map, edges, beams, circular flares and spectrum behind `LightPath` / `getLightPath(sceneState)`. One implementation commit, verification and an approval gate before R1b.
+
+**R1b — UI and choreography, after R1a approval:** approved layout, spectrum rail, copy, fonts, initial poster, readiness states and transitions; preserve existing tests and intro-bypass behavior. One implementation commit, verification and another approval gate.
 
 **Phase 3 (optics physics):** physical Snell/Sellmeier dispersion, TIR internal bounces, dynamic ribbons uploader.
 
-**Phase 4 (interaction):** interactive pointer rotation, shift-drag translation, touch controls, and final polish.
+**Phase 4 (pointer light source):** pointer/touch drives the emitter through the existing LightPath parameters, with accessible fallbacks and performance verification.

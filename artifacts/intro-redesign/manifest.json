@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-25T16:00:34.971Z",
+  "generatedAt": "2026-10-26T08:06:57.795Z",
   "kind": "R0 static HTML/SVG mock, not implementation or performance evidence",
-  "totalFrames": 42,
+  "totalFrames": 72,
   "protectedTests": [
     {
       "file": "tests/prism-intro-screen.spec.ts",
@@ -208,6 +208,106 @@
       }
     },
     {
+      "name": "desktop-exit-0ms",
+      "state": "exit-0ms",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-exit-100ms",
+      "state": "exit-100ms",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-exit-250ms",
+      "state": "exit-250ms",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-exit-500ms",
+      "state": "exit-500ms",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "desktop-exit-900ms",
+      "state": "exit-900ms",
+      "viewport": {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 462.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
       "name": "tablet-0",
       "state": 0,
       "viewport": {
@@ -370,6 +470,106 @@
     {
       "name": "tablet-exit-mid",
       "state": "exit-mid",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-exit-0ms",
+      "state": "exit-0ms",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-exit-100ms",
+      "state": "exit-100ms",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-exit-250ms",
+      "state": "exit-250ms",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-exit-500ms",
+      "state": "exit-500ms",
+      "viewport": {
+        "name": "tablet",
+        "width": 768,
+        "height": 1024
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 126.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "tablet-exit-900ms",
+      "state": "exit-900ms",
       "viewport": {
         "name": "tablet",
         "width": 768,
@@ -568,6 +768,106 @@
       }
     },
     {
+      "name": "mobile-exit-0ms",
+      "state": "exit-0ms",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-exit-100ms",
+      "state": "exit-100ms",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-exit-250ms",
+      "state": "exit-250ms",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-exit-500ms",
+      "state": "exit-500ms",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "mobile-exit-900ms",
+      "state": "exit-900ms",
+      "viewport": {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 24,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
       "name": "large-desktop-0",
       "state": 0,
       "viewport": {
@@ -730,6 +1030,106 @@
     {
       "name": "large-desktop-exit-mid",
       "state": "exit-mid",
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-exit-0ms",
+      "state": "exit-0ms",
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-exit-100ms",
+      "state": "exit-100ms",
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-exit-250ms",
+      "state": "exit-250ms",
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-exit-500ms",
+      "state": "exit-500ms",
+      "viewport": {
+        "name": "large-desktop",
+        "width": 1920,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 702.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "large-desktop-exit-900ms",
+      "state": "exit-900ms",
       "viewport": {
         "name": "large-desktop",
         "width": 1920,
@@ -928,6 +1328,106 @@
       }
     },
     {
+      "name": "ultrawide-exit-0ms",
+      "state": "exit-0ms",
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-exit-100ms",
+      "state": "exit-100ms",
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-exit-250ms",
+      "state": "exit-250ms",
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-exit-500ms",
+      "state": "exit-500ms",
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "ultrawide-exit-900ms",
+      "state": "exit-900ms",
+      "viewport": {
+        "name": "ultrawide",
+        "width": 2560,
+        "height": 1080
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 1022.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
       "name": "landscape-phone-0",
       "state": 0,
       "viewport": {
@@ -1090,6 +1590,106 @@
     {
       "name": "landscape-phone-exit-mid",
       "state": "exit-mid",
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-exit-0ms",
+      "state": "exit-0ms",
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-exit-100ms",
+      "state": "exit-100ms",
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-exit-250ms",
+      "state": "exit-250ms",
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-exit-500ms",
+      "state": "exit-500ms",
+      "viewport": {
+        "name": "landscape-phone",
+        "width": 844,
+        "height": 390
+      },
+      "checks": {
+        "noHorizontalOverflow": true,
+        "wordmarkSkipClearance": 164.203125,
+        "wordmarkCentered": true,
+        "fontsLoaded": true,
+        "status": "OPTICS CALIBRATED",
+        "segments": [],
+        "hintHidden": true,
+        "hasCTA": true,
+        "ctaFocused": false
+      }
+    },
+    {
+      "name": "landscape-phone-exit-900ms",
+      "state": "exit-900ms",
       "viewport": {
         "name": "landscape-phone",
         "width": 844,
