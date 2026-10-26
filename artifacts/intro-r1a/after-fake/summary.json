@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-10-26T11:57:46.284Z",
+  "createdAt": "2026-10-26T12:43:44.429Z",
   "quality": "medium",
   "glass": "fake",
   "cpuThrottle": 1,
@@ -58,7 +58,7 @@
       "glWsVendor": "Google Inc. (NVIDIA)",
       "glWsVersion": "1.5 (ANGLE 2.1.28973 git hash: 3b89d84e9d59)",
       "inProcessGpu": false,
-      "initializationTime": 0.286362,
+      "initializationTime": 0.302077,
       "isAsan": false,
       "isClangCoverage": false,
       "jpegDecodeAcceleratorSupported": false,
@@ -112,7 +112,7 @@
     "videoDecoding": [],
     "videoEncoding": []
   },
-  "buildSha256": "5e90ea83bc0a89db69538c11a9ad363286a39583ba494178279f58492257ed08",
+  "buildSha256": "167eaa93e2389ae7a41c5ab52dda18f3b4b680110ea7451f50c945331be1a247",
   "runs": [
     {
       "viewport": {
@@ -120,83 +120,75 @@
         "width": 1440,
         "height": 900
       },
-      "posterDomAtMs": 136.29999999701977,
-      "posterPaintAtMs": 632,
-      "liveCanvasClassAtMs": 1370.699999999255,
+      "posterDomAtMs": 151.30000000074506,
+      "posterPaintAtMs": 660,
+      "liveCanvasClassAtMs": 1455,
       "paint": [
         {
           "name": "first-paint",
-          "start": 632
+          "start": 660
         },
         {
           "name": "first-contentful-paint",
-          "start": 632
+          "start": 660
         }
       ],
       "rendererCreations": 1,
       "renderCpuMs": {
-        "samples": 322,
-        "mean": 0.7459627327086947,
-        "p50": 0.5999999977648258,
+        "samples": 311,
+        "mean": 0.6729903536162959,
+        "p50": 0.4000000022351742,
         "p95": 1,
-        "max": 25
+        "max": 31.299999997019768
       },
       "sceneRafWorkMs": {
-        "samples": 322,
-        "mean": 2.0760869565217392,
-        "p50": 1.5,
-        "p95": 3.699999999254942,
-        "max": 62.80000000074506
+        "samples": 311,
+        "mean": 1.7819935691174587,
+        "p50": 1.300000000745058,
+        "p95": 3,
+        "max": 41.30000000074506
       },
       "steadySceneRafWorkMs": {
-        "samples": 219,
-        "mean": 1.4958904109827187,
-        "p50": 1.5,
-        "p95": 2,
-        "max": 4.599999997764826
+        "samples": 217,
+        "mean": 1.2377880184228793,
+        "p50": 1.199999999254942,
+        "p95": 1.699999999254942,
+        "max": 2.5
       },
       "gpuMs": {
-        "samples": 321,
-        "mean": 0.5937472398753897,
-        "p50": 0.548864,
-        "p95": 1.133568,
-        "max": 17.242112
+        "samples": 310,
+        "mean": 0.7259431225806444,
+        "p50": 0.5632,
+        "p95": 1.483776,
+        "max": 14.90432
       },
       "displayCadenceMs": {
-        "samples": 775,
-        "mean": 8.393419354838722,
-        "p50": 7,
-        "p95": 7.100000000000136,
-        "max": 368.6
+        "samples": 506,
+        "mean": 12.79110671936758,
+        "p50": 10.099999999999909,
+        "p95": 16.899999999999636,
+        "max": 438.60000000000014
       },
       "longTasksFirst3s": [
         {
-          "start": 151,
-          "duration": 199
+          "start": 170.20000000298023,
+          "duration": 190
         },
         {
-          "start": 641.5,
-          "duration": 375
-        },
-        {
-          "start": 1235.2999999970198,
-          "duration": 66
+          "start": 670.8000000007451,
+          "duration": 429
         }
       ],
       "longTasksAfterFirstPaint": [
         {
-          "start": 641.5,
-          "duration": 375
-        },
-        {
-          "start": 1235.2999999970198,
-          "duration": 66
+          "start": 670.8000000007451,
+          "duration": 429
         }
       ],
-      "measuredSteadyRendersPerSecond": 59.99495840685657,
+      "measuredSteadyRendersPerSecond": 59.63360707517372,
       "rendererInfoLast": {
-        "start": 6648.199999999255,
-        "duration": 0.5,
+        "start": 6642.60000000149,
+        "duration": 0.6999999992549419,
         "rendererId": 0,
         "calls": 17,
         "triangles": 154,
@@ -208,8 +200,8 @@
       },
       "gpuProcessesCpuTime": [
         {
-          "id": 39900,
-          "cpuSeconds": 3.934211
+          "id": 26308,
+          "cpuSeconds": 3.634334
         }
       ],
       "consoleErrorCount": 0,
@@ -218,8 +210,8 @@
         "dialogPresent": false,
         "renderers": [
           {
-            "createdAt": 1009.1999999992549,
-            "disposedAt": 7823.5,
+            "createdAt": 1087.7000000029802,
+            "disposedAt": 7697.70000000298,
             "drawsAfterDispose": 0,
             "gpuTimerSupported": true,
             "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -245,7 +237,7 @@
             }
           }
         ],
-        "frameCount": 367
+        "frameCount": 352
       }
     },
     {
@@ -254,75 +246,75 @@
         "width": 768,
         "height": 1024
       },
-      "posterDomAtMs": 80.30000000074506,
-      "posterPaintAtMs": 348,
-      "liveCanvasClassAtMs": 714.5999999977648,
+      "posterDomAtMs": 82.10000000149012,
+      "posterPaintAtMs": 376,
+      "liveCanvasClassAtMs": 737.4000000022352,
       "paint": [
         {
           "name": "first-paint",
-          "start": 348
+          "start": 376
         },
         {
           "name": "first-contentful-paint",
-          "start": 348
+          "start": 376
         }
       ],
       "rendererCreations": 1,
       "renderCpuMs": {
-        "samples": 353,
-        "mean": 0.7988668555979519,
+        "samples": 352,
+        "mean": 0.6917613635622811,
         "p50": 0.5,
-        "p95": 1.1000000014901161,
-        "max": 35.5
+        "p95": 1,
+        "max": 24.699999999254942
       },
       "sceneRafWorkMs": {
-        "samples": 353,
-        "mean": 2.1053824363745983,
+        "samples": 352,
+        "mean": 1.887500000101599,
         "p50": 1.5,
-        "p95": 3.5,
-        "max": 47.600000001490116
+        "p95": 3.300000000745058,
+        "max": 35.100000001490116
       },
       "steadySceneRafWorkMs": {
-        "samples": 211,
-        "mean": 1.4317535545447426,
+        "samples": 212,
+        "mean": 1.4391509434911158,
         "p50": 1.3999999985098839,
-        "p95": 1.7000000029802322,
-        "max": 5.099999997764826
+        "p95": 1.9000000022351742,
+        "max": 8.800000000745058
       },
       "gpuMs": {
-        "samples": 352,
-        "mean": 0.6579799090909092,
-        "p50": 0.415744,
-        "p95": 1.736704,
-        "max": 21.148672
+        "samples": 351,
+        "mean": 1.0371369572649567,
+        "p50": 0.858112,
+        "p95": 2.7392,
+        "max": 10.883072
       },
       "displayCadenceMs": {
-        "samples": 839,
-        "mean": 7.652085816448165,
-        "p50": 7,
-        "p95": 8,
-        "max": 174.8
+        "samples": 650,
+        "mean": 9.876923076923084,
+        "p50": 8.700000000000045,
+        "p95": 14.5,
+        "max": 194.1
       },
       "longTasksFirst3s": [
         {
-          "start": 104.89999999850988,
-          "duration": 177
+          "start": 124,
+          "duration": 195
         },
         {
-          "start": 486.80000000074506,
-          "duration": 92
+          "start": 528.2000000029802,
+          "duration": 86
         }
       ],
       "longTasksAfterFirstPaint": [
         {
-          "start": 486.80000000074506,
-          "duration": 92
+          "start": 528.2000000029802,
+          "duration": 86
         }
       ],
-      "measuredSteadyRendersPerSecond": 59.9884541051013,
+      "measuredSteadyRendersPerSecond": 59.79148348197462,
       "rendererInfoLast": {
-        "start": 6508.199999999255,
-        "duration": 0.3999999985098839,
+        "start": 6529.20000000298,
+        "duration": 0.5999999977648258,
         "rendererId": 0,
         "calls": 17,
         "triangles": 154,
@@ -334,8 +326,8 @@
       },
       "gpuProcessesCpuTime": [
         {
-          "id": 39900,
-          "cpuSeconds": 3.0353700000000003
+          "id": 26308,
+          "cpuSeconds": 2.5073160000000003
         }
       ],
       "consoleErrorCount": 0,
@@ -344,8 +336,8 @@
         "dialogPresent": false,
         "renderers": [
           {
-            "createdAt": 567.6999999992549,
-            "disposedAt": 7622,
+            "createdAt": 605.1000000014901,
+            "disposedAt": 7625.70000000298,
             "drawsAfterDispose": 0,
             "gpuTimerSupported": true,
             "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -371,7 +363,7 @@
             }
           }
         ],
-        "frameCount": 417
+        "frameCount": 412
       }
     },
     {
@@ -380,9 +372,9 @@
         "width": 390,
         "height": 844
       },
-      "posterDomAtMs": 78,
+      "posterDomAtMs": 77,
       "posterPaintAtMs": 296,
-      "liveCanvasClassAtMs": 948.2000000029802,
+      "liveCanvasClassAtMs": 856.1000000014901,
       "paint": [
         {
           "name": "first-paint",
@@ -396,59 +388,67 @@
       "rendererCreations": 1,
       "renderCpuMs": {
         "samples": 336,
-        "mean": 0.738988095262487,
-        "p50": 0.5999999977648258,
+        "mean": 0.7452380953112706,
+        "p50": 0.5,
         "p95": 1,
-        "max": 30.299999997019768
+        "max": 31.699999999254942
       },
       "sceneRafWorkMs": {
         "samples": 336,
-        "mean": 2.0160714286113426,
+        "mean": 2.020535714259105,
         "p50": 1.5,
-        "p95": 3.100000001490116,
-        "max": 42.100000001490116
+        "p95": 2.800000000745058,
+        "max": 43.900000002235174
       },
       "steadySceneRafWorkMs": {
-        "samples": 205,
-        "mean": 1.505853658532951,
-        "p50": 1.4000000022351742,
-        "p95": 1.800000000745058,
-        "max": 8.199999999254942
+        "samples": 206,
+        "mean": 1.446116504666296,
+        "p50": 1.3999999985098839,
+        "p95": 1.8999999985098839,
+        "max": 4.800000000745058
       },
       "gpuMs": {
         "samples": 335,
-        "mean": 0.6830721910447767,
-        "p50": 0.425984,
-        "p95": 1.994752,
-        "max": 8.528896
+        "mean": 0.7077307223880606,
+        "p50": 0.427008,
+        "p95": 1.872896,
+        "max": 8.605696
       },
       "displayCadenceMs": {
-        "samples": 804,
-        "mean": 7.864925373134345,
+        "samples": 764,
+        "mean": 8.276439790575926,
         "p50": 7,
-        "p95": 7.100000000000364,
-        "max": 194.8
+        "p95": 11,
+        "max": 188.10000000000002
       },
       "longTasksFirst3s": [
         {
-          "start": 106.5,
+          "start": 100.20000000298023,
           "duration": 158
         },
         {
-          "start": 439.20000000298023,
-          "duration": 293
+          "start": 442.1000000014901,
+          "duration": 281
+        },
+        {
+          "start": 912.2000000029802,
+          "duration": 51
         }
       ],
       "longTasksAfterFirstPaint": [
         {
-          "start": 439.20000000298023,
-          "duration": 293
+          "start": 442.1000000014901,
+          "duration": 281
+        },
+        {
+          "start": 912.2000000029802,
+          "duration": 51
         }
       ],
-      "measuredSteadyRendersPerSecond": 60.083463220920876,
+      "measuredSteadyRendersPerSecond": 60.005021340697965,
       "rendererInfoLast": {
-        "start": 6410,
-        "duration": 0.4000000022351742,
+        "start": 6423.10000000149,
+        "duration": 0.3999999985098839,
         "rendererId": 0,
         "calls": 17,
         "triangles": 154,
@@ -460,8 +460,8 @@
       },
       "gpuProcessesCpuTime": [
         {
-          "id": 39900,
-          "cpuSeconds": 3.051055999999999
+          "id": 26308,
+          "cpuSeconds": 3.0462089999999993
         }
       ],
       "consoleErrorCount": 0,
@@ -470,8 +470,8 @@
         "dialogPresent": false,
         "renderers": [
           {
-            "createdAt": 722.6000000014901,
-            "disposedAt": 7480,
+            "createdAt": 712.8000000007451,
+            "disposedAt": 7534.900000002235,
             "drawsAfterDispose": 0,
             "gpuTimerSupported": true,
             "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 Laptop GPU (0x000025A2) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -497,7 +497,7 @@
             }
           }
         ],
-        "frameCount": 396
+        "frameCount": 400
       }
     }
   ]

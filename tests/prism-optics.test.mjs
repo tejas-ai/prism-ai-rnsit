@@ -171,6 +171,47 @@ describe("PRISM AI Physical Optics Solver (prismOptics.ts)", () => {
       diff <= 1e-4,
       `Expected n_d at 587.6 nm to be 1.5168 within 1e-4, got ${nd} (diff: ${diff})`
     );
+
+    // Verify all datasheet wavelengths against SCHOTT official N-BK7 values
+    const expectedIndices = [
+      { nm: 650, n: 1.514520 },
+      { nm: 600, n: 1.516295 },
+      { nm: 575, n: 1.517341 },
+      { nm: 530, n: 1.519584 },
+      { nm: 490, n: 1.522100 },
+      { nm: 460, n: 1.524433 },
+      { nm: 420, n: 1.528385 },
+    ];
+    for (const exp of expectedIndices) {
+      const computedN = calculateSellmeierIndex(exp.nm, 1.0);
+      assert.ok(
+        Math.abs(computedN - exp.n) <= 1e-5,
+        `Expected n(${exp.nm}nm) = ${exp.n}, got ${computedN}`
+      );
+    }
+  });
+
+  it("verifies angular separation for 60 deg N-BK7 prism at minimum deviation is ~1.23 deg", () => {
+    // Symmetrical passage for n_d = 1.5168:
+    // r1 = 30 deg => sin(i1) = (n_d / n_air) * sin(30 deg) => i1 ~ 49.30 deg
+    const nd = calculateSellmeierIndex(587.6, 1.0);
+    const i1Rad = Math.asin((nd / 1.000293) * Math.sin(30 * Math.PI / 180));
+    const incAngleDeg = -30 + (i1Rad * 180 / Math.PI);
+    const incRad = (incAngleDeg * Math.PI) / 180;
+    const I = [Math.cos(incRad), Math.sin(incRad), 0];
+    const origin = [-0.5 - 2 * I[0], -2 * I[1], 0];
+    const beam = { origin, direction: I, width: 0.1 };
+
+    const res = solvePrismOptics(identityMat, geo, beam, [650, 420], 1.0);
+    assert.equal(res.missed, false);
+    const devRed = res.wavelengths[0].deviationDeg;
+    const devVio = res.wavelengths[1].deviationDeg;
+    const deltaTheta = devVio - devRed;
+
+    assert.ok(
+      Math.abs(deltaTheta - 1.23) <= 0.05,
+      `Expected angular separation near 1.23 deg, got ${deltaTheta.toFixed(4)} deg`
+    );
   });
 
   it("verifies violet cuts out before red under Total Internal Reflection (TIR ordering)", () => {
@@ -188,7 +229,7 @@ describe("PRISM AI Physical Optics Solver (prismOptics.ts)", () => {
     let violetCutoutYaw = null;
     let redCutoutYaw = null;
 
-    for (let yaw = 10.0; yaw <= 35.0; yaw += 0.25) {
+    for (let yaw = 15.0; yaw <= 35.0; yaw += 0.1) {
       const yRad = (yaw * Math.PI) / 180;
       const m = [
         Math.cos(yRad), 0, -Math.sin(yRad), 0,
@@ -196,7 +237,7 @@ describe("PRISM AI Physical Optics Solver (prismOptics.ts)", () => {
         Math.sin(yRad), 0, Math.cos(yRad), 0,
         0, pivotY, 0, 1,
       ];
-      const res = solvePrismOptics(m, geom, beam, [650, 420], 5.0);
+      const res = solvePrismOptics(m, geom, beam, [650, 420], 1.0);
       if (!res.missed) {
         if (res.wavelengths[1].totalInternalReflection && violetCutoutYaw === null) {
           violetCutoutYaw = yaw;

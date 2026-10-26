@@ -242,6 +242,7 @@ const FakeGlassFrontShader = {
     uEnvMap: { value: null as THREE.Texture | null },
     uBackdropTexture: { value: null as THREE.Texture | null },
     uTint: { value: new THREE.Color(0xf6f2ff) },
+    uOpacity: { value: 1.0 },
   },
   vertexShader: `
     varying vec3 vNormal;
@@ -262,6 +263,7 @@ const FakeGlassFrontShader = {
     uniform samplerCube uEnvMap;
     uniform sampler2D uBackdropTexture;
     uniform vec3 uTint;
+    uniform float uOpacity;
     varying vec3 vNormal;
     varying vec3 vViewDir;
     varying vec2 vUv;
@@ -306,7 +308,7 @@ const FakeGlassFrontShader = {
       finalCol += uTint * streak + vec3(topSpec + bevelSpec);
 
       // Pristine transparency: back edges clearly visible through glass
-      float alpha = clamp(0.12 + fresnel * 0.52 + streak * 0.18 + bevelSpec * 0.30, 0.12, 0.82);
+      float alpha = clamp(0.12 + fresnel * 0.52 + streak * 0.18 + bevelSpec * 0.30, 0.12, 0.82) * uOpacity;
       gl_FragColor = vec4(finalCol, alpha);
     }
   `,
@@ -804,6 +806,7 @@ export default function PrismThreeScene({
           uEnvMap: { value: cubeTexture },
           uBackdropTexture: { value: horizonTexture },
           uTint: { value: new THREE.Color(0xf6f2ff) },
+          uOpacity: { value: 1.0 },
         },
         side: THREE.FrontSide,
         transparent: true,
@@ -1389,6 +1392,7 @@ export default function PrismThreeScene({
                     uEnvMap: { value: cubeTexture },
                     uBackdropTexture: { value: horizonTexture },
                     uTint: { value: new THREE.Color(0xf6f2ff) },
+                    uOpacity: { value: 1.0 },
                   },
                   side: THREE.FrontSide,
                   transparent: true,
@@ -1426,7 +1430,6 @@ export default function PrismThreeScene({
       } else {
         limitFeedbackProgress = Math.max(0.0, limitFeedbackProgress - actualRenderDeltaMs / 120.0);
       }
-      frontEdgeMat.opacity = 0.90 * (1.0 + 0.10 * limitFeedbackProgress);
 
       const reduced = reducedMotionRef.current;
       const idleRotDeg = reduced || currentTier === "low" ? 0 : (Math.sin(time * 0.42) * 0.008) * (180 / Math.PI);
@@ -1471,6 +1474,20 @@ export default function PrismThreeScene({
       if (revealingRef.current) {
         physics.revealScale = Math.min(1.0, physics.revealScale + delta * 1.8);
       }
+
+      // R1b: Smooth Exit Handoff: Intro prism body and edges fade out within the first 250 ms,
+      // handing off the glowing spectrum ribbon into the Home hero beam.
+      const prismExitFade = revealingRef.current
+        ? Math.max(0.0, 1.0 - physics.revealScale * 2.2) // fully faded out by ~250ms
+        : 1.0;
+
+      frontEdgeMat.opacity = 0.90 * (1.0 + 0.10 * limitFeedbackProgress) * prismExitFade;
+      backEdgeMat.opacity = 0.35 * prismExitFade;
+      if (fakeGlassFrontMat?.uniforms?.uOpacity) fakeGlassFrontMat.uniforms.uOpacity.value = 1.0 * prismExitFade;
+      if (fakeGlassBackMat?.uniforms?.uOpacity) fakeGlassBackMat.uniforms.uOpacity.value = 0.12 * prismExitFade;
+      if (realGlassMat) realGlassMat.opacity = prismExitFade;
+      if (horizonMesh?.material) horizonMesh.material.opacity = 0.40 * prismExitFade;
+      if (reflMesh?.material) reflMesh.material.opacity = 0.35 * prismExitFade;
 
       const pNorm = Math.min(1.0, Math.max(0.0, progressRef.current / 100));
       const baseIntensity = (.35 + .65 * pNorm) * (reduced ? 1 : 1 + Math.sin(time * Math.PI * 2 / 2.6) * .025);

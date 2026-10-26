@@ -60,7 +60,8 @@ export const SELLMEIER_C1 = 0.00600069867;
 export const SELLMEIER_C2 = 0.0200179144;
 export const SELLMEIER_C3 = 103.560653;
 export const HELIUM_D_WAVELENGTH_NM = 587.6; // Helium d-line 587.6 nm (n_d = 1.51680)
-export const DEFAULT_ARTISTIC_GAIN = 5.0; // g = 5.0 (visual default), g = 1.0 (exact physical), g = 0.0 (monochromatic)
+export const DEFAULT_ARTISTIC_GAIN = 1.0; // g = 1.0 (exact physical Sellmeier dispersion, default)
+export const N_AIR = 1.000293; // Standard air refractive index (~1.0003)
 
 // Crown glass Cauchy backward-compatibility constants
 export const CAUCHY_A = 1.5046;
@@ -72,7 +73,7 @@ export const CAUCHY_B = 0.0042;
  * At lambda = 587.6 nm (0.5876 um), n_d = 1.5168 within 1e-4.
  *
  * @param wavelengthNm Wavelength in nanometers (e.g. 587.6)
- * @param gain Artistic dispersion multiplier (default 5.0, 1.0 = exact physical, 0.0 = monochromatic)
+ * @param gain Artistic dispersion multiplier (default 1.0 = exact physical, 0.0 = monochromatic)
  * @param overrideN Optional fixed index override for testing
  */
 export function calculateSellmeierIndex(
@@ -90,6 +91,11 @@ export function calculateSellmeierIndex(
     (SELLMEIER_B2 * l2) / (l2 - SELLMEIER_C2) +
     (SELLMEIER_B3 * l2) / (l2 - SELLMEIER_C3);
   const nRaw = Math.sqrt(Math.max(1.0, n2));
+
+  // Pure physical Sellmeier fast-path:
+  if (gain === 1.0) {
+    return nRaw;
+  }
 
   // Reference index at Helium d-line (587.6 nm)
   const refUm = HELIUM_D_WAVELENGTH_NM / 1000.0;
@@ -481,17 +487,17 @@ export function solvePrismOptics(
     wr.p1[1] = out.entryPoint[1];
     wr.p1[2] = out.entryPoint[2];
 
-    // Entry Fresnel
-    const rEntry = schlickFresnel(1.0, nGlass, cosEntry);
+    // Entry Fresnel: Air (n1=N_AIR) -> Glass (n2=nGlass)
+    const rEntry = schlickFresnel(N_AIR, nGlass, cosEntry);
     const tEntry = 1.0 - rEntry;
     wr.reflectedIntensity = rEntry;
 
-    // First refraction: Air (n1=1) -> Glass (n2=nGlass)
+    // First refraction: Air (n1=N_AIR) -> Glass (n2=nGlass)
     const intRayLocal = BUFFERS.intRayLocal;
     snellRefractVector(
       locDir[0], locDir[1], locDir[2],
       entryFaceNormal[0], entryFaceNormal[1], entryFaceNormal[2],
-      1.0 / nGlass,
+      N_AIR / nGlass,
       intRayLocal
     );
 
@@ -562,11 +568,11 @@ export function solvePrismOptics(
       const cosInc = -(currLocDirX * inFaceNormalX + currLocDirY * inFaceNormalY + currLocDirZ * inFaceNormalZ);
       const exitRayLocal = BUFFERS.exitRayLocal;
 
-      // Glass (n1=nGlass) -> Air (n2=1.0)
+      // Glass (n1=nGlass) -> Air (n2=N_AIR)
       const isTir = snellRefractVector(
         currLocDirX, currLocDirY, currLocDirZ,
         inFaceNormalX, inFaceNormalY, inFaceNormalZ,
-        nGlass / 1.0,
+        nGlass / N_AIR,
         exitRayLocal
       );
 
@@ -594,8 +600,8 @@ export function solvePrismOptics(
         transformPoint(worldMatrix, hitX, hitY, hitZ, wr.p2);
         transformVector(worldMatrix, exitRayLocal[0], exitRayLocal[1], exitRayLocal[2], wr.exitDir);
 
-        // Fresnel at exit
-        const rExit = schlickFresnel(nGlass, 1.0, cosInc);
+        // Fresnel at exit: Glass (n1=nGlass) -> Air (n2=N_AIR)
+        const rExit = schlickFresnel(nGlass, N_AIR, cosInc);
         const tExit = 1.0 - rExit;
         currentIntensity *= tExit;
         wr.intensity = currentIntensity;
