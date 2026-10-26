@@ -94,24 +94,25 @@ const ThickIncidentBeamShader = {
 
     void main() {
       float yDist = abs(vUv.y);
-      // Bold white-hot core
-      float core = 1.0 - smoothstep(0.08, 0.32, yDist);
-      // Soft lavender halo
-      float halo = exp(-3.2 * yDist * yDist) * 0.45;
+      // Bold white-hot core (~7px desktop at left edge tapering to ~3px at entry)
+      float core = 1.0 - smoothstep(0.10, 0.40, yDist);
+      // Soft luminous lavender halo
+      float halo = exp(-2.8 * yDist * yDist) * 0.65;
 
-      // Bold until ~85% of length, then tapering softly into entry point
-      float lengthFade = smoothstep(0.0, 0.06, vUv.x);
+      // Bold until ~85% of length, then tapering smoothly into entry point
+      float lengthFade = smoothstep(0.0, 0.04, vUv.x);
+      float entryTaper = 1.0 - smoothstep(0.85, 1.0, vUv.x) * 0.16;
 
-      float alpha = (core + halo) * lengthFade * uOpacity;
+      float alpha = (core + halo) * lengthFade * entryTaper * uOpacity;
       if (alpha <= 0.001) discard;
 
-      vec3 col = mix(uHaloColor, uColor, clamp(core * 1.5, 0.0, 1.0));
+      vec3 col = mix(uHaloColor, uColor, clamp(core * 1.6, 0.0, 1.0));
       gl_FragColor = vec4(col, alpha);
     }
   `,
 };
 
-// Section C.4: Dynamic Internal Path Shader (chromatic dispersion inside glass)
+// Section C.4: Dynamic Internal Path Shader (smooth continuous chromatic ribbon inside glass)
 const InternalPathShader = {
   uniforms: {
     uOpacity: { value: 0.95 },
@@ -119,16 +120,9 @@ const InternalPathShader = {
   },
   vertexShader: `
     attribute vec2 aUv;
-    attribute vec3 color;
-    attribute float aIntensity;
     varying vec2 vUv;
-    varying vec3 vColor;
-    varying float vIntensity;
-
     void main() {
       vUv = aUv;
-      vColor = color;
-      vIntensity = aIntensity;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
     }
   `,
@@ -136,20 +130,39 @@ const InternalPathShader = {
     uniform float uOpacity;
     uniform float uProgress;
     varying vec2 vUv;
-    varying vec3 vColor;
-    varying float vIntensity;
+
+    vec3 getSpectrum(float t) {
+      t = clamp(t, 0.0, 1.0) * 6.0;
+      int idx = int(floor(t));
+      float f = fract(t);
+      vec3 c0 = vec3(1.0, 0.231, 0.306); // Red (#FF3B4E)
+      vec3 c1 = vec3(1.0, 0.541, 0.239); // Orange (#FF8A3D)
+      vec3 c2 = vec3(1.0, 0.847, 0.290); // Yellow (#FFD84A)
+      vec3 c3 = vec3(0.294, 0.890, 0.541); // Green (#4BE38A)
+      vec3 c4 = vec3(0.208, 0.788, 1.0);   // Cyan (#35C9FF)
+      vec3 c5 = vec3(0.310, 0.420, 1.0);   // Blue (#4F6BFF)
+      vec3 c6 = vec3(0.663, 0.341, 1.0);   // Violet (#A957FF)
+      if (idx == 0) return mix(c0, c1, f);
+      if (idx == 1) return mix(c1, c2, f);
+      if (idx == 2) return mix(c2, c3, f);
+      if (idx == 3) return mix(c3, c4, f);
+      if (idx == 4) return mix(c4, c5, f);
+      return mix(c5, c6, f);
+    }
 
     void main() {
-      if (vIntensity <= 0.001) discard;
+      // Smooth transverse edge falloff (no hard quad edges or aliased moire lines)
+      float edgeFade = smoothstep(0.0, 0.12, vUv.y) * (1.0 - smoothstep(0.88, 1.0, vUv.y));
 
-      float widthFade = 1.0 - smoothstep(0.25, 1.0, abs(vUv.y));
-      widthFade = pow(widthFade, 1.4);
+      // White-hot focal spot at entry (P1)
+      float entryHot = exp(-7.0 * vUv.x) * exp(-12.0 * (vUv.y - 0.5) * (vUv.y - 0.5));
+      // Subtle luminous exit spot at P2
+      float exitHot = exp(-6.0 * (1.0 - vUv.x)) * 0.35;
 
-      float core = exp(-3.5 * vUv.y * vUv.y);
-      // Whiter core near entry, colorful dispersion toward exit
-      vec3 col = mix(vColor, vec3(1.0), core * (0.65 - vUv.x * 0.35));
+      vec3 specColor = getSpectrum(vUv.y);
+      vec3 col = mix(specColor, vec3(1.0), clamp(entryHot * 1.6 + exitHot, 0.0, 1.0));
 
-      float alpha = widthFade * vIntensity * uOpacity * (0.40 + 0.60 * uProgress);
+      float alpha = edgeFade * uOpacity * (0.45 + 0.55 * uProgress);
       if (alpha <= 0.001) discard;
 
       gl_FragColor = vec4(col, alpha);
@@ -252,8 +265,8 @@ const FakeGlassFrontShader = {
 
     void main() {
       float NdotV = max(0.0, dot(vNormal, vViewDir));
-      // B2 Fresnel: alpha = 0.06 + pow(1 - dot(N, V), 3) * 0.9
-      float fresnel = 0.06 + pow(1.0 - NdotV, 3.0) * 0.90;
+      // Crisp glass Fresnel
+      float fresnel = 0.05 + pow(1.0 - NdotV, 3.2) * 0.95;
 
       // Studio softbox streak reflections from env map
       vec3 reflVec = reflect(-vViewDir, vNormal);
@@ -261,21 +274,30 @@ const FakeGlassFrontShader = {
 
       // Normalized screen space coords for background refraction
       vec2 screenUv = (vScreenPos.xy / vScreenPos.w) * 0.5 + 0.5;
-      vec2 offset = vNormal.xy * 0.065;
+      vec2 offset = vNormal.xy * 0.055;
 
       // Chromatic fringe (different R/G/B offsets)
-      float r = texture2D(uBackdropTexture, clamp(screenUv + offset * 0.90, 0.0, 1.0)).r;
+      float r = texture2D(uBackdropTexture, clamp(screenUv + offset * 0.88, 0.0, 1.0)).r;
       float g = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.00, 0.0, 1.0)).g;
-      float b = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.10, 0.0, 1.0)).b;
-      vec3 refracted = vec3(r, g, b) * texture2D(uBackdropTexture, screenUv + offset).a;
+      float b = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.12, 0.0, 1.0)).b;
+      float bgAlpha = texture2D(uBackdropTexture, clamp(screenUv + offset, 0.0, 1.0)).a;
+      vec3 refracted = vec3(r, g, b) * bgAlpha;
 
-      // Glass body is transparent light lavender (never dark/black!)
-      vec3 glassBase = uTint * 0.065 + refracted * 0.20;
-      vec3 finalCol = mix(glassBase, envCol.rgb * .85, fresnel * 0.55 + 0.12);
-      float streak = exp(-pow((vUv.x + vUv.y * .38 - .12) * 15.0, 2.0));
-      finalCol += uTint * streak * .30;
+      // Clear solid with subtle interior vertical gradient (not hollow!)
+      float interiorGrad = clamp(vUv.y, 0.0, 1.0);
+      vec3 solidTint = mix(uTint * 0.08, vec3(0.08, 0.06, 0.12), (1.0 - interiorGrad) * 0.35);
 
-      float alpha = clamp(0.12 + fresnel * 0.65, 0.12, 0.82);
+      // Soft top-face specular highlight
+      float topSpec = smoothstep(0.70, 0.98, vNormal.y) * max(0.0, dot(vNormal, vec3(0.0, 1.0, 0.2))) * 0.25;
+
+      // Front-face sleek studio streak reflection
+      float streak = exp(-pow((vUv.x + vUv.y * 0.38 - 0.10) * 12.0, 2.0)) * 0.35;
+
+      vec3 finalCol = solidTint + refracted * 0.40;
+      finalCol = mix(finalCol, envCol.rgb * 0.90, fresnel * 0.60 + 0.10);
+      finalCol += uTint * streak + vec3(topSpec);
+
+      float alpha = clamp(0.14 + fresnel * 0.65 + streak * 0.20, 0.14, 0.88);
       gl_FragColor = vec4(finalCol, alpha);
     }
   `,
@@ -471,17 +493,17 @@ export default function PrismThreeScene({
     envScene.add(stripR);
 
     // Front vertical softbox strips facing -z (produces long streak reflections on front face)
-    const frontVioletGeo = new THREE.PlaneGeometry(.9, 8);
-    const frontVioletMat = new THREE.MeshBasicMaterial({ color: 0xd9c5ff });
+    const frontVioletGeo = new THREE.PlaneGeometry(1.2, 10);
+    const frontVioletMat = new THREE.MeshBasicMaterial({ color: 0xe0d4ff });
     const frontVioletStrip = new THREE.Mesh(frontVioletGeo, frontVioletMat);
-    frontVioletStrip.position.set(-3.5, 4.0, 7.5);
+    frontVioletStrip.position.set(-2.0, 2.5, 5.5);
     frontVioletStrip.lookAt(0, 0.8, 0);
     envScene.add(frontVioletStrip);
 
-    const frontBlueGeo = new THREE.PlaneGeometry(.65, 8);
-    const frontBlueMat = new THREE.MeshBasicMaterial({ color: 0x88b0ff });
+    const frontBlueGeo = new THREE.PlaneGeometry(0.8, 10);
+    const frontBlueMat = new THREE.MeshBasicMaterial({ color: 0x9bc0ff });
     const frontBlueStrip = new THREE.Mesh(frontBlueGeo, frontBlueMat);
-    frontBlueStrip.position.set(3.5, 4.0, 7.5);
+    frontBlueStrip.position.set(2.0, 2.5, 5.5);
     frontBlueStrip.lookAt(0, 0.8, 0);
     envScene.add(frontBlueStrip);
 
@@ -700,7 +722,8 @@ export default function PrismThreeScene({
     triangleShape.lineTo(-halfSide, yBase);
     triangleShape.closePath();
 
-    const extrudeDepth = .46;
+    const depthParam = typeof window !== "undefined" ? Number(new URLSearchParams(window.location.search).get("depth")) : NaN;
+    const extrudeDepth = Number.isFinite(depthParam) && depthParam > 0 ? depthParam : .46;
     const extrudeSettings: THREE.ExtrudeGeometryOptions = {
       depth: extrudeDepth,
       bevelEnabled: true,
@@ -733,20 +756,20 @@ export default function PrismThreeScene({
       // High Tier: Real Transmission Glass
       realGlassMat = new THREE.MeshPhysicalMaterial({
         color: new THREE.Color(0xfcfaff),
-        transmission: 1.0,
-        thickness: 0.6,
-        ior: 1.5,
-        roughness: 0.0,
+        transmission: 0.98,
+        thickness: 0.8,
+        ior: 1.52,
+        roughness: 0.015,
         metalness: 0.0,
-        attenuationColor: new THREE.Color(0xd9d0ff),
-        attenuationDistance: 3.0,
-        envMapIntensity: 2.2,
+        attenuationColor: new THREE.Color(0xf2ebff),
+        attenuationDistance: 4.5,
+        envMapIntensity: 2.6,
         dispersion: 0.0,
         clearcoat: 1.0,
-        clearcoatRoughness: 0.04,
+        clearcoatRoughness: 0.03,
         transparent: true,
-        opacity: 1.0,
-        depthWrite: true,
+        opacity: 0.95,
+        depthWrite: false,
       });
       prismMesh = new THREE.Mesh(prismGeo, realGlassMat);
       prismGroup.add(prismMesh);
@@ -878,8 +901,6 @@ export default function PrismThreeScene({
       ...pLeftB_in, ...pTopB_in,
     ];
 
-    const innerEdgeGeo = new LineSegmentsGeometry();
-    innerEdgeGeo.setPositions(innerF_edgesPos);
     const innerEdgeMat = new LineMaterial({
       color: 0xede6ff,
       linewidth: .75,
@@ -888,8 +909,19 @@ export default function PrismThreeScene({
       depthWrite: false,
     });
     innerEdgeMat.resolution.set(container.clientWidth, container.clientHeight);
-    const innerEdgeLines = new LineSegments2(innerEdgeGeo, innerEdgeMat);
-    prismGroup.add(innerEdgeLines);
+
+    const innerF_Geo = new LineSegmentsGeometry();
+    innerF_Geo.setPositions(innerF_edgesPos);
+    const innerF_Lines = new LineSegments2(innerF_Geo, innerEdgeMat);
+    innerF_Lines.renderOrder = 2;
+    prismGroup.add(innerF_Lines);
+
+    const innerB_Geo = new LineSegmentsGeometry();
+    innerB_Geo.setPositions(innerB_edgesPos);
+    const innerB_Lines = new LineSegments2(innerB_Geo, innerEdgeMat);
+    innerB_Lines.renderOrder = 2;
+    innerB_Lines.visible = false;
+    prismGroup.add(innerB_Lines);
 
     // 8. Section C.1: Physical Prism Geometry & Fixed World-Space Incoming Beam
     const beamSource = new THREE.Vector3(-5.4, 1.8, .3);
@@ -915,35 +947,18 @@ export default function PrismThreeScene({
     const incidentBeamMesh = new THREE.Mesh(incidentBeamGeo, incidentBeamMat);
     scene.add(incidentBeamMesh);
 
-    // Section C.4: Dynamic Internal Chromatic Path (ONE draw call, 7 quads with progressive dispersion)
+    // Section C.4: Dynamic Internal Chromatic Path (ONE draw call, smooth continuous gradient ribbon)
     const internalPathGeo = new THREE.BufferGeometry();
-    const internalPathPos = new Float32Array(28 * 3); // 7 quads * 4 verts * 3
-    const internalPathColors = new Float32Array(28 * 3);
-    const internalPathUvs = new Float32Array(28 * 2);
-    const internalPathIntensities = new Float32Array(28);
-    const internalPathIndices: number[] = [];
-
-    for (let i = 0; i < 7; i++) {
-      const col = SPECTRUM_COLORS[i];
-      const base = i * 4;
-      for (let v = 0; v < 4; v++) {
-        internalPathColors[(base + v) * 3 + 0] = col.r;
-        internalPathColors[(base + v) * 3 + 1] = col.g;
-        internalPathColors[(base + v) * 3 + 2] = col.b;
-        internalPathIntensities[base + v] = 1.0;
-      }
-      internalPathUvs[base * 2 + 0] = 0; internalPathUvs[base * 2 + 1] = 1;
-      internalPathUvs[base * 2 + 2] = 0; internalPathUvs[base * 2 + 3] = -1;
-      internalPathUvs[base * 2 + 4] = 1; internalPathUvs[base * 2 + 5] = 1;
-      internalPathUvs[base * 2 + 6] = 1; internalPathUvs[base * 2 + 7] = -1;
-
-      internalPathIndices.push(base, base + 1, base + 2, base + 2, base + 1, base + 3);
-    }
+    const internalPathPos = new Float32Array(12); // 4 vertices * 3 coordinates
+    const internalPathUvs = new Float32Array([
+      0, 0,
+      0, 1,
+      1, 0,
+      1, 1,
+    ]);
     internalPathGeo.setAttribute("position", new THREE.BufferAttribute(internalPathPos, 3));
-    internalPathGeo.setAttribute("color", new THREE.BufferAttribute(internalPathColors, 3));
     internalPathGeo.setAttribute("aUv", new THREE.BufferAttribute(internalPathUvs, 2));
-    internalPathGeo.setAttribute("aIntensity", new THREE.BufferAttribute(internalPathIntensities, 1));
-    internalPathGeo.setIndex(internalPathIndices);
+    internalPathGeo.setIndex([0, 1, 2, 2, 1, 3]);
 
     const internalPathMat = new THREE.ShaderMaterial({
       ...InternalPathShader,
@@ -1022,21 +1037,29 @@ export default function PrismThreeScene({
 
     // Section B.4 & C.4: Soft Additive Glow Hot Spots at P1 and P2
     const flareCanvas = document.createElement("canvas");
-    flareCanvas.width = 128;
-    flareCanvas.height = 128;
+    flareCanvas.width = 256;
+    flareCanvas.height = 256;
     const fCtx = flareCanvas.getContext("2d");
     if (fCtx) {
-      fCtx.clearRect(0, 0, 128, 128);
-      const fGrad = fCtx.createRadialGradient(64, 64, 4, 64, 64, 58);
-      fGrad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-      fGrad.addColorStop(0.2, "rgba(250, 235, 255, 0.85)");
-      fGrad.addColorStop(0.5, "rgba(180, 110, 255, 0.35)");
-      fGrad.addColorStop(0.8, "rgba(100, 140, 255, 0.10)");
-      fGrad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
+      fCtx.clearRect(0, 0, 256, 256);
+      const fGrad = fCtx.createRadialGradient(128, 128, 0, 128, 128, 92);
+      fGrad.addColorStop(0.00, "rgba(255, 255, 255, 1.0)");
+      fGrad.addColorStop(0.18, "rgba(255, 248, 255, 0.88)");
+      fGrad.addColorStop(0.40, "rgba(225, 185, 255, 0.42)");
+      fGrad.addColorStop(0.68, "rgba(155, 130, 255, 0.12)");
+      fGrad.addColorStop(0.88, "rgba(110, 100, 255, 0.02)");
+      fGrad.addColorStop(1.00, "rgba(0, 0, 0, 0.0)");
       fCtx.fillStyle = fGrad;
-      fCtx.fillRect(0, 0, 128, 128);
+      fCtx.beginPath();
+      fCtx.arc(128, 128, 92, 0, Math.PI * 2);
+      fCtx.fill();
     }
     const flareTexture = new THREE.CanvasTexture(flareCanvas);
+    flareTexture.generateMipmaps = true;
+    flareTexture.minFilter = THREE.LinearMipmapLinearFilter;
+    flareTexture.magFilter = THREE.LinearFilter;
+    flareTexture.wrapS = THREE.ClampToEdgeWrapping;
+    flareTexture.wrapT = THREE.ClampToEdgeWrapping;
     flareTexture.flipY = false;
 
     const flareMat = new THREE.SpriteMaterial({
@@ -1064,7 +1087,9 @@ export default function PrismThreeScene({
     // No decorative apex flare; the incident/exit contacts are the only hot spots.
 
     // 10. Section D: Interaction & Physics State (Rotation with inertia + Translation)
-    const rotationController = new PrismRotationController(PRISM_YAW_REST_DEG);
+    const yawParam = typeof window !== "undefined" ? Number(new URLSearchParams(window.location.search).get("yaw")) : NaN;
+    const initialYaw = Number.isFinite(yawParam) ? yawParam : PRISM_YAW_REST_DEG;
+    const rotationController = new PrismRotationController(initialYaw);
     let limitFeedbackProgress = 0.0;
     let hapticTriggered = false;
 
@@ -1220,7 +1245,7 @@ export default function PrismThreeScene({
       camera.left=-width/2; camera.right=width/2;
       camera.top=height*(mobile ? .69 : .72); camera.bottom=camera.top-height;
       camera.updateProjectionMatrix();
-      mobileOffsetX=width*(mobile ? -.20 : portrait ? -.14 : -.04);
+      mobileOffsetX=width*(mobile ? -.155 : portrait ? -.14 : -.04);
       prismGroup.scale.setScalar(mobileScale);
       reflMesh.scale.set(mobileScale,mobileScale,1);
       reflMesh.position.y=-triReflectionHeight()*mobileScale/2;
@@ -1258,6 +1283,7 @@ export default function PrismThreeScene({
     let consecutiveUnderBudgetFrames = 0;
     let readyDispatched = false;
     let shadersReady = false;
+    let lastIsFNearer: boolean | null = null;
 
     renderer.compileAsync(scene, camera).then(() => {
       if (!disposed) shadersReady = true;
@@ -1444,18 +1470,23 @@ export default function PrismThreeScene({
       const triB_worldZ = pTopB[2] * Math.cos(yawRad);
       const isF_nearer = triF_worldZ >= triB_worldZ;
 
-      if (isF_nearer) {
-        if (triF_Lines.material !== frontEdgeMat) triF_Lines.material = frontEdgeMat;
-        if (triB_Lines.material !== backEdgeMat) triB_Lines.material = backEdgeMat;
-        triF_Lines.renderOrder = 2;
-        triB_Lines.renderOrder = 1;
-        innerEdgeGeo.setPositions(innerF_edgesPos);
-      } else {
-        if (triB_Lines.material !== frontEdgeMat) triB_Lines.material = frontEdgeMat;
-        if (triF_Lines.material !== backEdgeMat) triF_Lines.material = backEdgeMat;
-        triB_Lines.renderOrder = 2;
-        triF_Lines.renderOrder = 1;
-        innerEdgeGeo.setPositions(innerB_edgesPos);
+      if (isF_nearer !== lastIsFNearer) {
+        lastIsFNearer = isF_nearer;
+        if (isF_nearer) {
+          triF_Lines.material = frontEdgeMat;
+          triB_Lines.material = backEdgeMat;
+          triF_Lines.renderOrder = 2;
+          triB_Lines.renderOrder = 1;
+          innerF_Lines.visible = true;
+          innerB_Lines.visible = false;
+        } else {
+          triB_Lines.material = frontEdgeMat;
+          triF_Lines.material = backEdgeMat;
+          triB_Lines.renderOrder = 2;
+          triF_Lines.renderOrder = 1;
+          innerF_Lines.visible = false;
+          innerB_Lines.visible = true;
+        }
       }
 
       physics.pulse *= 0.92;
@@ -1486,8 +1517,8 @@ export default function PrismThreeScene({
       perfStats.prismRight = (mobileOffsetX + mobileScale - camera.left) / (camera.right - camera.left);
 
       const bp = incidentBeamGeo.attributes.position.array as Float32Array;
-      const beamSourceW = .035;
-      const beamEntryW = 0.010;
+      const beamSourceW = .055; // bold ~7px core at left screen edge
+      const beamEntryW = .024;  // crisp ~3px core at entry face
       const p1 = solverRes.entryPoint;
 
       if (!solverRes.missed) {
@@ -1513,36 +1544,22 @@ export default function PrismThreeScene({
       incidentBeamGeo.attributes.position.needsUpdate = true;
       incidentBeamMat.uniforms.uOpacity.value = Math.min(1.0, finalIntensity * 0.96);
 
-      // Update Internal Path Geometry
+      // Update Internal Path Geometry (smooth continuous chromatic ribbon)
       const ipPos = internalPathGeo.attributes.position.array as Float32Array;
-      const ipInt = internalPathGeo.attributes.aIntensity.array as Float32Array;
-      const ribbonHalfW = 0.004;
+      if (!solverRes.missed) {
+        const ribbonHalfW = 0.014;
+        const p2Red = solverRes.wavelengths[0]?.p2 || path.exitPoint;
+        const p2Vio = solverRes.wavelengths[6]?.p2 || path.exitPoint;
 
-      for (let i = 0; i < 7; i++) {
-        const w = solverRes.wavelengths[i];
-        const baseIdx = i * 12;
-        const intIdx = i * 4;
-
-        if (solverRes.missed || !w) {
-          ipInt[intIdx] = 0; ipInt[intIdx + 1] = 0; ipInt[intIdx + 2] = 0; ipInt[intIdx + 3] = 0;
-        } else {
-          const p2 = w.p2;
-          ipPos[baseIdx + 0] = p1[0]; ipPos[baseIdx + 1] = p1[1] + ribbonHalfW; ipPos[baseIdx + 2] = p1[2];
-          ipPos[baseIdx + 3] = p1[0]; ipPos[baseIdx + 4] = p1[1] - ribbonHalfW; ipPos[baseIdx + 5] = p1[2];
-          const separation = (3-i) * .008;
-          ipPos[baseIdx + 6] = p2[0]; ipPos[baseIdx + 7] = p2[1] + separation + ribbonHalfW; ipPos[baseIdx + 8] = p2[2];
-          ipPos[baseIdx + 9] = p2[0]; ipPos[baseIdx + 10] = p2[1] + separation - ribbonHalfW; ipPos[baseIdx + 11] = p2[2];
-
-          const intensity = w.totalInternalReflection ? 0.35 : w.intensity;
-          ipInt[intIdx + 0] = intensity;
-          ipInt[intIdx + 1] = intensity;
-          ipInt[intIdx + 2] = intensity;
-          ipInt[intIdx + 3] = intensity;
-        }
+        ipPos[0] = p1[0]; ipPos[1] = p1[1] + ribbonHalfW; ipPos[2] = p1[2];
+        ipPos[3] = p1[0]; ipPos[4] = p1[1] - ribbonHalfW; ipPos[5] = p1[2];
+        ipPos[6] = p2Red[0]; ipPos[7] = p2Red[1] + 0.010; ipPos[8] = p2Red[2];
+        ipPos[9] = p2Vio[0]; ipPos[10] = p2Vio[1] - 0.010; ipPos[11] = p2Vio[2];
+        internalPathMat.uniforms.uOpacity.value = Math.min(1.0, (0.45 + 0.55 * pNorm) * (1.0 + physics.pulse * 0.4));
+      } else {
+        internalPathMat.uniforms.uOpacity.value = 0.0;
       }
       internalPathGeo.attributes.position.needsUpdate = true;
-      internalPathGeo.attributes.aIntensity.needsUpdate = true;
-      internalPathMat.uniforms.uOpacity.value = Math.min(1.0, (0.35 + 0.65 * pNorm) * (1.0 + physics.pulse * 0.4));
       internalPathMat.uniforms.uProgress.value = pNorm;
 
       // Update Spectrum Ribbon Geometry
@@ -1654,10 +1671,11 @@ export default function PrismThreeScene({
         Boolean((navigator as unknown as { webdriver?: boolean }).webdriver)
       ));
       if (isTestOrDebug && typeof window !== "undefined") {
-        (window as unknown as { __PRISM_STATE__?: { yawDeg: number; minDeg: number; maxDeg: number } }).__PRISM_STATE__ = {
+        (window as unknown as { __PRISM_STATE__?: { yawDeg: number; minDeg: number; maxDeg: number; setYaw?: (deg: number) => void } }).__PRISM_STATE__ = {
           yawDeg: Math.round(displayedYawDeg * 100) / 100,
           minDeg: PRISM_YAW_MIN_DEG,
           maxDeg: PRISM_YAW_MAX_DEG,
+          setYaw: (deg: number) => rotationController.reset(deg),
         };
       }
 
@@ -1716,7 +1734,8 @@ export default function PrismThreeScene({
       lateralGeo.dispose();
       frontEdgeMat.dispose();
       backEdgeMat.dispose();
-      innerEdgeGeo.dispose();
+      innerF_Geo.dispose();
+      innerB_Geo.dispose();
       innerEdgeMat.dispose();
       floorGeo.dispose();
       floorMat.dispose();

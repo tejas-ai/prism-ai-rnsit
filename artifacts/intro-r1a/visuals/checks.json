@@ -8,15 +8,15 @@
     "glError": 0,
     "renderers": 1,
     "performance": {
-      "avgFrameTime": 16.5,
-      "mainThreadWorkMs": 0.53,
-      "fps": 61,
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.52,
+      "fps": 60,
       "tier": "medium",
       "glass": "fake",
       "pixelRatio": 1,
-      "drawCalls": 17,
-      "triangles": 184,
-      "fanWidthRatio": 0.44333838559934835,
+      "drawCalls": 18,
+      "triangles": 172,
+      "fanWidthRatio": 0.44857142857142857,
       "prismLeft": 0.3171428571428571,
       "prismRight": 0.6028571428571429
     },
@@ -32,14 +32,14 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.8,
+      "mainThreadWorkMs": 0.85,
       "fps": 60,
       "tier": "high",
       "glass": "real",
       "pixelRatio": 1,
-      "drawCalls": 17,
-      "triangles": 154,
-      "fanWidthRatio": 0.44333838559934835,
+      "drawCalls": 18,
+      "triangles": 142,
+      "fanWidthRatio": 0.44857142857142857,
       "prismLeft": 0.3171428571428571,
       "prismRight": 0.6028571428571429
     },
@@ -55,16 +55,16 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.54,
+      "mainThreadWorkMs": 0.56,
       "fps": 60,
       "tier": "medium",
       "glass": "fake",
       "pixelRatio": 0.85,
-      "drawCalls": 17,
-      "triangles": 184,
-      "fanWidthRatio": 0.5159166301342257,
-      "prismLeft": 0.027941391941391933,
-      "prismRight": 0.5720586080586081
+      "drawCalls": 18,
+      "triangles": 172,
+      "fanWidthRatio": 0.4808824908424908,
+      "prismLeft": 0.07294139194139196,
+      "prismRight": 0.6170586080586081
     },
     "overflow": false
   },
@@ -78,16 +78,16 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.76,
+      "mainThreadWorkMs": 0.77,
       "fps": 60,
       "tier": "high",
       "glass": "real",
       "pixelRatio": 0.85,
-      "drawCalls": 17,
-      "triangles": 154,
-      "fanWidthRatio": 0.5159166301342257,
-      "prismLeft": 0.027941391941391933,
-      "prismRight": 0.5720586080586081
+      "drawCalls": 18,
+      "triangles": 142,
+      "fanWidthRatio": 0.4808824908424908,
+      "prismLeft": 0.07294139194139196,
+      "prismRight": 0.6170586080586081
     },
     "overflow": false
   }
