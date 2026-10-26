@@ -8,14 +8,17 @@
     "glError": 0,
     "renderers": 1,
     "performance": {
-      "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.57,
-      "fps": 60,
+      "avgFrameTime": 16.5,
+      "mainThreadWorkMs": 0.53,
+      "fps": 61,
       "tier": "medium",
       "glass": "fake",
       "pixelRatio": 1,
       "drawCalls": 17,
-      "triangles": 184
+      "triangles": 184,
+      "fanWidthRatio": 0.44333838559934835,
+      "prismLeft": 0.3171428571428571,
+      "prismRight": 0.6028571428571429
     },
     "overflow": false
   },
@@ -29,13 +32,16 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.81,
+      "mainThreadWorkMs": 0.8,
       "fps": 60,
       "tier": "high",
       "glass": "real",
       "pixelRatio": 1,
       "drawCalls": 17,
-      "triangles": 154
+      "triangles": 154,
+      "fanWidthRatio": 0.44333838559934835,
+      "prismLeft": 0.3171428571428571,
+      "prismRight": 0.6028571428571429
     },
     "overflow": false
   },
@@ -49,13 +55,16 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.59,
+      "mainThreadWorkMs": 0.54,
       "fps": 60,
       "tier": "medium",
       "glass": "fake",
-      "pixelRatio": 1,
+      "pixelRatio": 0.85,
       "drawCalls": 17,
-      "triangles": 184
+      "triangles": 184,
+      "fanWidthRatio": 0.5159166301342257,
+      "prismLeft": 0.027941391941391933,
+      "prismRight": 0.5720586080586081
     },
     "overflow": false
   },
@@ -69,13 +78,16 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.85,
+      "mainThreadWorkMs": 0.76,
       "fps": 60,
       "tier": "high",
       "glass": "real",
-      "pixelRatio": 1,
+      "pixelRatio": 0.85,
       "drawCalls": 17,
-      "triangles": 154
+      "triangles": 154,
+      "fanWidthRatio": 0.5159166301342257,
+      "prismLeft": 0.027941391941391933,
+      "prismRight": 0.5720586080586081
     },
     "overflow": false
   }

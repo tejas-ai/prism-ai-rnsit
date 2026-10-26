@@ -15,6 +15,23 @@
   6. Legibility: 1:1 crops of bottom UI at 1440 and 390 wide; mono labels $\ge 12\text{px}$, contrast $\ge 4.5:1$.
   7. Genuine readiness progress logic: 1.8s minimum display time; $>8\text{s}$ stall shows "STILL CALIBRATING" + Skip nudge; failed assets go to degraded CTA; existing Playwright timeouts passing.
   8. Brightness: single peak on Enter; 100% resolve is geometric/typographic only.
+- **Task: Dynamic Camera-Nearer Edge Brightness & Optics Sweep**:
+  - Implemented per-frame camera-nearer vs rear triangle assignment in `src/PrismThreeScene.tsx`:
+    - Evaluates world $Z$ depth of Triangle F vs Triangle B every frame.
+    - Camera-nearer triangle dynamically receives bright white-lavender highlight (`opacity = 0.90 * boost`, `linewidth = 1.15`, `depthTest = true`, plus inner double-line thickness offset at 0.25 opacity).
+    - Rear triangle dynamically receives soft lavender tint (`opacity = 0.35`, `linewidth = 0.75`, `depthTest = false` to eliminate z-fighting and ensure clean transmission through glass).
+    - 3 lateral connecting edges remain consistently at `opacity = 0.35` (`depthTest = false`).
+    - Verified at `yaw = -67.0°`, `0.0°`, `+14.0°`, and `+72.5°`.
+  - Completed comprehensive 3D ray-tracing sweep with the scene's actual beam across 56 steps in `docs/prism-intro/OPTICS-YAW-SWEEP.md`:
+    - Documented exact hit/miss boundaries ($-9.5^\circ$ to $+43.0^\circ$ hit; misses outside due to finite $D=0.46$ slab thickness).
+    - Corrected earlier 2D horizontal-ray claim and detailed base TIR caused by $-10^\circ$ downward beam slope.
+    - Outlined options and trade-offs for full-window spectrum coverage without altering limits.
+  - Re-ran `npm run intro:report` capturing fresh performance numbers across viewports:
+    - Desktop long tasks post-paint down to 2 (from 4 in Phase 1b).
+    - Desktop first paint: 544 ms (down from 800 ms in Phase 1b).
+    - Desktop live ready: 1194 ms (down from 1568 ms in Phase 1b).
+    - Scene CPU work p95: 1.5 ms; GPU work p95: 1.1 ms.
+  - Zero test regressions: 11/11 unit tests, 18/18 backend, 13/13 intro Playwright tests passing.
 - **Task: Yaw Rotation Window Restriction**:
   - Measured and fitted exact yaw angles from reference screenshots at 1917x797:
     - Photo 1: yaw = +72.50°, pitch = +1.50°, residual = 0.48 px RMSE (right base corner farther, Z = -0.90).
@@ -59,9 +76,10 @@
 - Single WebGL renderer instance per intro lifecycle; calibration progress updates flow via mutable refs and direct DOM/CSS properties without React re-mounts.
 
 ## Last session
-- Task: Yaw rotation window restricted to fitted [-67.0°, +72.5°] window.
-- Unit property tests (10,000 iterations) and Playwright kinematics tests passed 100%.
-- Wireframe overlays generated and verified against user screenshots.
+- Implemented dynamic camera-nearer edge brightness assignment in `src/PrismThreeScene.tsx`.
+- Ran full real-beam 3D optics sweep across 56 steps and authored `docs/prism-intro/OPTICS-YAW-SWEEP.md`.
+- Ran `npm run intro:report` capturing fresh R1a benchmark comparisons.
+- Verified 100% test pass on backend, unit, and Playwright suites.
 
 ## Next
-- Await user approval on yaw limits and overlays before proceeding to Phase 2 (Glass fidelity).
+- Await user approval on optics analysis recommendations and edge brightness fix before proceeding.

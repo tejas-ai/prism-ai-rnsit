@@ -781,7 +781,7 @@ export default function PrismThreeScene({
       prismGroup.add(prismMesh);
     }
 
-    // Section B.3: 9 Thin Lines (Front Edges, Back Edges visible through glass, Inner double line)
+    // Section B.3: 9 Thin Lines (Dynamic camera-nearer vs rear triangle + 3 connecting lateral edges)
     const yCenter = (yTop + yBase) / 2; // ~0.288675
     const yC_top = yTop - yCenter; // ~0.866025
     const yC_base = yBase - yCenter; // ~-0.866025
@@ -795,14 +795,35 @@ export default function PrismThreeScene({
     const pRightB = [halfSide, yC_base, zB];
     const pLeftB = [-halfSide, yC_base, zB];
 
-    // 1. Front Edges (3 segments) - bright white-lavender highlight (~0.9 opacity)
-    const frontEdgesPos: number[] = [
+    // Triangle F edges (3 segments)
+    const triF_edgesPos: number[] = [
       ...pTopF, ...pRightF,
       ...pRightF, ...pLeftF,
       ...pLeftF, ...pTopF,
     ];
-    const frontEdgeGeo = new LineSegmentsGeometry();
-    frontEdgeGeo.setPositions(frontEdgesPos);
+    const triF_Geo = new LineSegmentsGeometry();
+    triF_Geo.setPositions(triF_edgesPos);
+
+    // Triangle B edges (3 segments)
+    const triB_edgesPos: number[] = [
+      ...pTopB, ...pRightB,
+      ...pRightB, ...pLeftB,
+      ...pLeftB, ...pTopB,
+    ];
+    const triB_Geo = new LineSegmentsGeometry();
+    triB_Geo.setPositions(triB_edgesPos);
+
+    // 3 Lateral Connecting Edges (A_top->B_top, A_right->B_right, A_left->B_left)
+    const lateralEdgesPos: number[] = [
+      ...pTopF, ...pTopB,
+      ...pRightF, ...pRightB,
+      ...pLeftF, ...pLeftB,
+    ];
+    const lateralGeo = new LineSegmentsGeometry();
+    lateralGeo.setPositions(lateralEdgesPos);
+
+    // Materials:
+    // Front/near edges: bright white-lavender highlight (~0.9 opacity)
     const frontEdgeMat = new LineMaterial({
       color: 0xf5f0ff,
       linewidth: 1.15,
@@ -812,46 +833,53 @@ export default function PrismThreeScene({
       depthWrite: false,
     });
     frontEdgeMat.resolution.set(container.clientWidth, container.clientHeight);
-    const frontEdgeLines = new LineSegments2(frontEdgeGeo, frontEdgeMat);
-    prismGroup.add(frontEdgeLines);
 
-    // 2. Back Edges & Lateral Edges (6 segments) - visible through the glass (depthTest: false, ~0.35 opacity)
-    const backEdgesPos: number[] = [
-      ...pTopB, ...pRightB,
-      ...pRightB, ...pLeftB,
-      ...pLeftB, ...pTopB,
-      ...pTopF, ...pTopB,
-      ...pRightF, ...pRightB,
-      ...pLeftF, ...pLeftB,
-    ];
-    const backEdgeGeo = new LineSegmentsGeometry();
-    backEdgeGeo.setPositions(backEdgesPos);
+    // Back/far edges: visible through glass (depthTest: false, ~0.35 opacity)
     const backEdgeMat = new LineMaterial({
       color: 0xd8ceff,
       linewidth: .75,
       transparent: true,
       opacity: 0.35,
-      depthTest: false, // Visible through the front glass face (Section B.3)
+      depthTest: false,
       depthWrite: false,
     });
     backEdgeMat.resolution.set(container.clientWidth, container.clientHeight);
-    const backEdgeLines = new LineSegments2(backEdgeGeo, backEdgeMat);
-    backEdgeLines.renderOrder = 1;
-    prismGroup.add(backEdgeLines);
 
-    // 3. Inner Offset Copy of Front Edges (1.5% inward, ~0.25 alpha) for glass thickness double-line
+    // Initial assignment (TriF near, TriB rear)
+    const triF_Lines = new LineSegments2(triF_Geo, frontEdgeMat);
+    triF_Lines.renderOrder = 2;
+    prismGroup.add(triF_Lines);
+
+    const triB_Lines = new LineSegments2(triB_Geo, backEdgeMat);
+    triB_Lines.renderOrder = 1;
+    prismGroup.add(triB_Lines);
+
+    const lateralLines = new LineSegments2(lateralGeo, backEdgeMat);
+    lateralLines.renderOrder = 1;
+    prismGroup.add(lateralLines);
+
+    // Inner Offset Copy (1.5% inward, ~0.25 alpha) for glass thickness double-line
     const innerScale = 0.985;
     const pTopF_in = [0, yC_top * innerScale, zF];
     const pRightF_in = [halfSide * innerScale, yC_base * innerScale, zF];
     const pLeftF_in = [-halfSide * innerScale, yC_base * innerScale, zF];
-
-    const innerEdgesPos: number[] = [
+    const innerF_edgesPos = [
       ...pTopF_in, ...pRightF_in,
       ...pRightF_in, ...pLeftF_in,
       ...pLeftF_in, ...pTopF_in,
     ];
+
+    const pTopB_in = [0, yC_top * innerScale, zB];
+    const pRightB_in = [halfSide * innerScale, yC_base * innerScale, zB];
+    const pLeftB_in = [-halfSide * innerScale, yC_base * innerScale, zB];
+    const innerB_edgesPos = [
+      ...pTopB_in, ...pRightB_in,
+      ...pRightB_in, ...pLeftB_in,
+      ...pLeftB_in, ...pTopB_in,
+    ];
+
     const innerEdgeGeo = new LineSegmentsGeometry();
-    innerEdgeGeo.setPositions(innerEdgesPos);
+    innerEdgeGeo.setPositions(innerF_edgesPos);
     const innerEdgeMat = new LineMaterial({
       color: 0xede6ff,
       linewidth: .75,
@@ -1408,6 +1436,28 @@ export default function PrismThreeScene({
       prismGroup.rotation.x = PRISM_PITCH_DEG; // Locked to rest pose (0.0)
       prismGroup.rotation.z = PRISM_ROLL_DEG;  // Locked to rest pose (0.0)
 
+      // Section B.3: Dynamic Camera-Nearer Edge Brightness
+      // The camera-nearer triangle dynamically gets frontEdgeMat (~0.90 opacity, depthTest: true),
+      // while the rear triangle gets backEdgeMat (~0.35 opacity, depthTest: false).
+      const yawRad = displayedYawDeg * Math.PI / 180;
+      const triF_worldZ = pTopF[2] * Math.cos(yawRad);
+      const triB_worldZ = pTopB[2] * Math.cos(yawRad);
+      const isF_nearer = triF_worldZ >= triB_worldZ;
+
+      if (isF_nearer) {
+        if (triF_Lines.material !== frontEdgeMat) triF_Lines.material = frontEdgeMat;
+        if (triB_Lines.material !== backEdgeMat) triB_Lines.material = backEdgeMat;
+        triF_Lines.renderOrder = 2;
+        triB_Lines.renderOrder = 1;
+        innerEdgeGeo.setPositions(innerF_edgesPos);
+      } else {
+        if (triB_Lines.material !== frontEdgeMat) triB_Lines.material = frontEdgeMat;
+        if (triF_Lines.material !== backEdgeMat) triF_Lines.material = backEdgeMat;
+        triB_Lines.renderOrder = 2;
+        triF_Lines.renderOrder = 1;
+        innerEdgeGeo.setPositions(innerB_edgesPos);
+      }
+
       physics.pulse *= 0.92;
 
       if (revealingRef.current) {
@@ -1661,9 +1711,10 @@ export default function PrismThreeScene({
       realGlassMat?.dispose();
       fakeGlassBackMat?.dispose();
       fakeGlassFrontMat?.dispose();
-      frontEdgeGeo.dispose();
+      triF_Geo.dispose();
+      triB_Geo.dispose();
+      lateralGeo.dispose();
       frontEdgeMat.dispose();
-      backEdgeGeo.dispose();
       backEdgeMat.dispose();
       innerEdgeGeo.dispose();
       innerEdgeMat.dispose();
