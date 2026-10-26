@@ -4,6 +4,7 @@ import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
 import { getLightPath } from "./prismLightPath";
+import { FULL_SPECTRUM_WAVELENGTHS } from "./prismOptics";
 import {
   PRISM_YAW_MIN_DEG,
   PRISM_YAW_MAX_DEG,
@@ -82,6 +83,38 @@ const SPECTRUM_COLORS = [
   new THREE.Color(0x4f6bff), // Blue (460nm)
   new THREE.Color(0xa957ff), // Violet (420nm)
 ];
+
+// Physically accurate visible spectrum mapping for dense wavelengths 380nm - 700nm
+function wavelengthToRGBArray(wl: number): [number, number, number] {
+  let r = 0, g = 0, b = 0;
+  if (wl >= 380 && wl < 440) {
+    r = -(wl - 440) / (440 - 380);
+    g = 0.0;
+    b = 1.0;
+  } else if (wl >= 440 && wl < 490) {
+    r = 0.0;
+    g = (wl - 440) / (490 - 440);
+    b = 1.0;
+  } else if (wl >= 490 && wl < 510) {
+    r = 0.0;
+    g = 1.0;
+    b = -(wl - 510) / (510 - 490);
+  } else if (wl >= 510 && wl < 580) {
+    r = (wl - 510) / (580 - 510);
+    g = 1.0;
+    b = 0.0;
+  } else if (wl >= 580 && wl < 645) {
+    r = 1.0;
+    g = -(wl - 645) / (645 - 580);
+    b = 0.0;
+  } else if (wl >= 645 && wl <= 780) {
+    r = 1.0;
+    g = 0.0;
+    b = 0.0;
+  }
+  const max = Math.max(r, g, b, 1e-4);
+  return [r / max, g / max, b / max];
+}
 
 // Section B.4: Thick Incident White Beam (bold until 85%, then softly tapering into entry point)
 const ThickIncidentBeamShader = {
@@ -253,38 +286,44 @@ const InternalPathShader = {
     uniform float uProgress;
     varying vec2 vUv;
 
-    vec3 getSpectrum(float t) {
-      t = clamp(t, 0.0, 1.0) * 6.0;
-      int idx = int(floor(t));
-      float f = fract(t);
-      vec3 c0 = vec3(1.0, 0.231, 0.306); // Red (#FF3B4E)
-      vec3 c1 = vec3(1.0, 0.541, 0.239); // Orange (#FF8A3D)
-      vec3 c2 = vec3(1.0, 0.847, 0.290); // Yellow (#FFD84A)
-      vec3 c3 = vec3(0.294, 0.890, 0.541); // Green (#4BE38A)
-      vec3 c4 = vec3(0.208, 0.788, 1.0);   // Cyan (#35C9FF)
-      vec3 c5 = vec3(0.310, 0.420, 1.0);   // Blue (#4F6BFF)
-      vec3 c6 = vec3(0.663, 0.341, 1.0);   // Violet (#A957FF)
-      if (idx == 0) return mix(c0, c1, f);
-      if (idx == 1) return mix(c1, c2, f);
-      if (idx == 2) return mix(c2, c3, f);
-      if (idx == 3) return mix(c3, c4, f);
-      if (idx == 4) return mix(c4, c5, f);
-      return mix(c5, c6, f);
+    // Smooth continuous visible spectrum function across t in [0, 1]
+    vec3 getContinuousSpectrum(float t) {
+      t = clamp(t, 0.0, 1.0);
+      vec3 cRed    = vec3(1.0, 0.12, 0.12); // Red (~700-640nm)
+      vec3 cOrange = vec3(1.0, 0.46, 0.00); // Orange (~610nm)
+      vec3 cYellow = vec3(1.0, 0.88, 0.02); // Yellow (~580nm)
+      vec3 cGreen  = vec3(0.08, 0.94, 0.28); // Green (~530nm)
+      vec3 cCyan   = vec3(0.00, 0.84, 1.00); // Cyan (~490nm)
+      vec3 cBlue   = vec3(0.10, 0.32, 1.00); // Blue (~450nm)
+      vec3 cViolet = vec3(0.62, 0.16, 0.98); // Violet (~400-380nm)
+
+      float scaled = t * 6.0;
+      int idx = int(floor(scaled));
+      float f = fract(scaled);
+      f = smoothstep(0.0, 1.0, f);
+
+      if (idx == 0) return mix(cRed, cOrange, f);
+      if (idx == 1) return mix(cOrange, cYellow, f);
+      if (idx == 2) return mix(cYellow, cGreen, f);
+      if (idx == 3) return mix(cGreen, cCyan, f);
+      if (idx == 4) return mix(cCyan, cBlue, f);
+      return mix(cBlue, cViolet, f);
     }
 
     void main() {
       // Smooth transverse edge falloff (no hard quad edges or aliased moire lines)
       float edgeFade = smoothstep(0.0, 0.12, vUv.y) * (1.0 - smoothstep(0.88, 1.0, vUv.y));
-      // Longitudinal end fade to blend seamlessly under entry and exit flares (no vertical tick marks)
-      float endFade = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.92, 1.0, vUv.x));
+      // Longitudinal end fade to blend seamlessly under entry and exit flares
+      float endFade = smoothstep(0.0, 0.06, vUv.x) * (1.0 - smoothstep(0.94, 1.0, vUv.x));
 
-      // White-hot focal spot at entry (P1)
-      float entryHot = exp(-7.0 * vUv.x) * exp(-12.0 * (vUv.y - 0.5) * (vUv.y - 0.5));
-      // Subtle luminous exit spot at P2
-      float exitHot = exp(-6.0 * (1.0 - vUv.x)) * 0.35;
+      // White light entering at P1 (vUv.x = 0), subtle spectral separation opening as it approaches P2 (vUv.x = 1)
+      float whiteCore = clamp(1.0 - pow(vUv.x, 1.35) * 0.76, 0.0, 1.0);
+      vec3 specColor = getContinuousSpectrum(vUv.y);
+      vec3 col = mix(specColor, vec3(0.98, 0.98, 1.0), whiteCore);
 
-      vec3 specColor = getSpectrum(vUv.y);
-      vec3 col = mix(specColor, vec3(1.0), clamp(entryHot * 1.6 + exitHot, 0.0, 1.0));
+      // White-hot focal spot at entry P1
+      float entryHot = exp(-10.0 * vUv.x) * exp(-16.0 * (vUv.y - 0.5) * (vUv.y - 0.5)) * 0.75;
+      col = mix(col, vec3(1.0), entryHot);
 
       float alpha = edgeFade * endFade * uOpacity * (0.45 + 0.55 * uProgress);
       if (alpha <= 0.001) discard;
@@ -434,10 +473,10 @@ const FakeGlassFrontShader = {
   `,
 };
 
-// Section C.4: Dynamic Spectrum Ribbon Shader (7-band dynamic mesh with luminous core and smooth fade)
+// Section C.4: Dynamic Complete Visible-Spectrum Ribbon Shader (continuous ruled mesh with physical chromatic dispersion)
 const SpectrumRibbonShader = {
   uniforms: {
-    uOpacity: { value: 0.85 },
+    uOpacity: { value: 0.88 },
     uProgress: { value: 1.0 },
     uReveal: { value: 0.0 },
   },
@@ -464,22 +503,69 @@ const SpectrumRibbonShader = {
     varying vec3 vColor;
     varying float vIntensity;
 
+    // Smooth continuous visible spectrum function across t in [0, 1]
+    // Red -> Orange -> Yellow -> Green -> Cyan -> Blue -> Violet
+    vec3 getContinuousSpectrum(float t) {
+      t = clamp(t, 0.0, 1.0);
+      vec3 cRed    = vec3(1.0, 0.04, 0.04); // ~700-640nm Red
+      vec3 cOrange = vec3(1.0, 0.44, 0.00); // ~610nm Orange
+      vec3 cYellow = vec3(1.0, 0.92, 0.00); // ~580nm Yellow
+      vec3 cGreen  = vec3(0.00, 1.00, 0.08); // ~530nm Green
+      vec3 cCyan   = vec3(0.00, 0.88, 1.00); // ~490nm Cyan
+      vec3 cBlue   = vec3(0.06, 0.28, 1.00); // ~450nm Blue
+      vec3 cViolet = vec3(0.68, 0.10, 0.98); // ~400-380nm Violet
+
+      float scaled = t * 6.0;
+      int idx = int(floor(scaled));
+      float f = fract(scaled);
+      f = smoothstep(0.0, 1.0, f); // Hermite smooth transition
+
+      if (idx == 0) return mix(cRed, cOrange, f);
+      if (idx == 1) return mix(cOrange, cYellow, f);
+      if (idx == 2) return mix(cYellow, cGreen, f);
+      if (idx == 3) return mix(cGreen, cCyan, f);
+      if (idx == 4) return mix(cCyan, cBlue, f);
+      return mix(cBlue, cViolet, f);
+    }
+
     void main() {
       if (vIntensity <= 0.001) discard;
 
-      // Transverse soft Gaussian falloff across ribbon width
-      float widthFade = 1.0 - smoothstep(0.18, 1.0, abs(vUv.y));
-      widthFade = pow(widthFade, 1.35);
+      // Longitudinal fade (s = vUv.x in [0, 1])
+      // Starts smoothly at the prism exit interface P2, gently fades as it extends past screen
+      float startFade = smoothstep(0.0, 0.025, vUv.x);
+      float endFade = 1.0 - smoothstep(0.74, 1.0, vUv.x);
+      float lengthFade = startFade * endFade;
 
-      // Longitudinal fade: soft entrance at P2, extended fade-out past viewport
-      float lengthFade = smoothstep(0.0, 0.035, vUv.x) * (1.0 - smoothstep(0.72, 1.0, vUv.x));
+      // Transverse edge feathering only at outer boundaries of Red (top) and Violet (bottom)
+      // Interior of the spectrum is solid and richly filled (no dark gaps between bands)
+      float edgeFadeRed = smoothstep(0.0, 0.045, vUv.y);
+      float edgeFadeViolet = 1.0 - smoothstep(0.955, 1.0, vUv.y);
+      float edgeFade = edgeFadeRed * edgeFadeViolet;
 
-      // Luminous hot core near exit point
-      float hotCore = exp(-vUv.x * 6.5) * exp(-4.0 * vUv.y * vUv.y);
-      vec3 col = mix(vColor * 1.15, vec3(1.0), hotCore * 0.70);
-      col += vColor * (uReveal * 1.8);
+      // Pure saturated continuous spectral chromaticity
+      vec3 specColor = getContinuousSpectrum(vUv.y);
 
-      float alpha = widthFade * lengthFade * vIntensity * uOpacity * (0.35 + 0.65 * uProgress);
+      // Controlled subtle interface gleam right at exit face (x < 0.02) without washing out downstream colors
+      float exitGleam = exp(-vUv.x * 65.0) * 0.22;
+      vec3 col = mix(specColor, vec3(1.0), exitGleam);
+
+      // Dynamic interaction brilliance
+      col += specColor * (uReveal * 1.5);
+
+      // Controlled tone mapping: preserve rich saturation without oversaturating or harsh clipping
+      col = col / (1.0 + 0.08 * col);
+
+      float alpha = edgeFade * lengthFade * vIntensity * uOpacity * (0.42 + 0.58 * uProgress);
+      if (alpha <= 0.001) discard;
+
+      gl_FragColor = vec4(col, alpha);
+    }
+
+      // Controlled tone mapping: preserve rich saturation without oversaturating or harsh clipping
+      col = col / (1.0 + 0.10 * col);
+
+      float alpha = edgeFade * lengthFade * vIntensity * uOpacity * (0.40 + 0.60 * uProgress);
       if (alpha <= 0.001) discard;
 
       gl_FragColor = vec4(col, alpha);
@@ -1085,29 +1171,47 @@ export default function PrismThreeScene({
     internalPathMesh.renderOrder = 3;
     scene.add(internalPathMesh);
 
-    // Section C.4: Dynamic Spectrum Ribbon Mesh (ONE draw call, 7 dynamic bands from solver P2 and exit angles)
+    // Section C.4: Dynamic Complete Visible-Spectrum Ribbon Mesh (ONE draw call, continuous ruled ribbon connecting 33 wavelengths from Red 700nm to Violet 380nm)
+    const numSamples = FULL_SPECTRUM_WAVELENGTHS.length; // 33 samples, 10nm spacing
+    const numVertices = numSamples * 2; // 66 vertices
     const spectrumRibbonGeo = new THREE.BufferGeometry();
-    const spectrumRibbonPos = new Float32Array(28 * 3);
-    const spectrumRibbonColors = new Float32Array(28 * 3);
-    const spectrumRibbonUvs = new Float32Array(28 * 2);
-    const spectrumRibbonIntensities = new Float32Array(28);
+    const spectrumRibbonPos = new Float32Array(numVertices * 3);
+    const spectrumRibbonColors = new Float32Array(numVertices * 3);
+    const spectrumRibbonUvs = new Float32Array(numVertices * 2);
+    const spectrumRibbonIntensities = new Float32Array(numVertices);
     const spectrumRibbonIndices: number[] = [];
 
-    for (let i = 0; i < 7; i++) {
-      const col = SPECTRUM_COLORS[i];
-      const base = i * 4;
-      for (let v = 0; v < 4; v++) {
-        spectrumRibbonColors[(base + v) * 3 + 0] = col.r;
-        spectrumRibbonColors[(base + v) * 3 + 1] = col.g;
-        spectrumRibbonColors[(base + v) * 3 + 2] = col.b;
-        spectrumRibbonIntensities[base + v] = 1.0;
-      }
-      spectrumRibbonUvs[base * 2 + 0] = 0; spectrumRibbonUvs[base * 2 + 1] = 1;
-      spectrumRibbonUvs[base * 2 + 2] = 0; spectrumRibbonUvs[base * 2 + 3] = -1;
-      spectrumRibbonUvs[base * 2 + 4] = 1; spectrumRibbonUvs[base * 2 + 5] = 1;
-      spectrumRibbonUvs[base * 2 + 6] = 1; spectrumRibbonUvs[base * 2 + 7] = -1;
+    for (let i = 0; i < numSamples; i++) {
+      const wl = FULL_SPECTRUM_WAVELENGTHS[i];
+      const rgb = wavelengthToRGBArray(wl);
+      const u = i / (numSamples - 1); // 0 at Red (700nm), 1 at Violet (380nm)
 
-      spectrumRibbonIndices.push(base, base + 1, base + 2, base + 2, base + 1, base + 3);
+      // Near vertex (index 2 * i) at exit face P2
+      const vNear = 2 * i;
+      spectrumRibbonColors[vNear * 3 + 0] = rgb[0];
+      spectrumRibbonColors[vNear * 3 + 1] = rgb[1];
+      spectrumRibbonColors[vNear * 3 + 2] = rgb[2];
+      spectrumRibbonUvs[vNear * 2 + 0] = 0.0; // s = 0 (exit face)
+      spectrumRibbonUvs[vNear * 2 + 1] = u;   // t in [0, 1]
+      spectrumRibbonIntensities[vNear] = 1.0;
+
+      // Far vertex (index 2 * i + 1) at distance L
+      const vFar = 2 * i + 1;
+      spectrumRibbonColors[vFar * 3 + 0] = rgb[0];
+      spectrumRibbonColors[vFar * 3 + 1] = rgb[1];
+      spectrumRibbonColors[vFar * 3 + 2] = rgb[2];
+      spectrumRibbonUvs[vFar * 2 + 0] = 1.0; // s = 1.0 (far edge)
+      spectrumRibbonUvs[vFar * 2 + 1] = u;   // t in [0, 1]
+      spectrumRibbonIntensities[vFar] = 1.0;
+
+      if (i < numSamples - 1) {
+        const n0 = 2 * i;
+        const f0 = 2 * i + 1;
+        const n1 = 2 * (i + 1);
+        const f1 = 2 * (i + 1) + 1;
+        // Two triangles for quad i connecting adjacent wavelength strips without any gaps or self-overlap:
+        spectrumRibbonIndices.push(n0, n1, f0, f0, n1, f1);
+      }
     }
     spectrumRibbonGeo.setAttribute("position", new THREE.BufferAttribute(spectrumRibbonPos, 3));
     spectrumRibbonGeo.setAttribute("color", new THREE.BufferAttribute(spectrumRibbonColors, 3));
@@ -1273,6 +1377,7 @@ export default function PrismThreeScene({
     const activeTouches = new Map<number, { x: number; y: number }>();
 
     const handlePointerDown = (e: PointerEvent) => {
+      canvas.setPointerCapture(e.pointerId);
       physics.isDragging = true;
       torch.isAiming = true;
       physics.lastPointerX = e.clientX;
@@ -1301,7 +1406,13 @@ export default function PrismThreeScene({
     };
 
     const handlePointerMove = (e: PointerEvent) => {
-      activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      // Only track contacts that began on the scene. Header taps, scrolling
+      // the HUD, and synthetic touch hover must not move the light.
+      if (e.pointerType === "touch" && !activeTouches.has(e.pointerId)) return;
+      if (!activeTouches.has(e.pointerId) && e.target !== canvas) return;
+      if (activeTouches.has(e.pointerId)) {
+        activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
@@ -1386,11 +1497,16 @@ export default function PrismThreeScene({
 
     const layout = (w: number,h: number) => {
       const mobile=w<=650; const portrait=h>w;
+      const phoneLandscape=w<=950 && h<=500;
       mobileScale=mobile ? .70 : 1;
-      const height=1.75*mobileScale/(mobile ? .22 : portrait ? .34 : .40);
+      // Keep the complete prism in narrow/tall viewports and leave room for
+      // the fan. Framing is independent of browser chrome / dynamic height.
+      const height=mobile
+        ? Math.max(1.75*mobileScale/.24, 2*mobileScale*h/(w*.58))
+        : 1.75*mobileScale/(portrait ? .34 : .40);
       const width=height*w/h;
       camera.left=-width/2; camera.right=width/2;
-      camera.top=height*(mobile ? .69 : .72); camera.bottom=camera.top-height;
+      camera.top=height*(mobile ? .60 : phoneLandscape ? .64 : .72); camera.bottom=camera.top-height;
       camera.updateProjectionMatrix();
       mobileOffsetX=width*(mobile ? -.155 : portrait ? -.14 : -.04);
       prismGroup.scale.setScalar(mobileScale);
@@ -1746,14 +1862,14 @@ export default function PrismThreeScene({
       // Update Internal Path Geometry (smooth continuous chromatic ribbon)
       const ipPos = internalPathGeo.attributes.position.array as Float32Array;
       if (!path.missed) {
-        const ribbonHalfW = 0.014;
-        const p2Red = path.bands[0]?.origin || path.exitPoint;
-        const p2Vio = path.bands[6]?.origin || path.exitPoint;
+        const ribbonHalfW = 0.016;
+        const p2Red = path.spectralSamples?.[0]?.origin || path.bands[0]?.origin || path.exitPoint;
+        const p2Vio = path.spectralSamples?.[path.spectralSamples.length - 1]?.origin || path.bands[6]?.origin || path.exitPoint;
 
         ipPos[0] = p1[0]; ipPos[1] = p1[1] + ribbonHalfW; ipPos[2] = p1[2];
         ipPos[3] = p1[0]; ipPos[4] = p1[1] - ribbonHalfW; ipPos[5] = p1[2];
-        ipPos[6] = p2Red[0]; ipPos[7] = p2Red[1] + 0.010; ipPos[8] = p2Red[2];
-        ipPos[9] = p2Vio[0]; ipPos[10] = p2Vio[1] - 0.010; ipPos[11] = p2Vio[2];
+        ipPos[6] = p2Red[0]; ipPos[7] = p2Red[1] + 0.012; ipPos[8] = p2Red[2];
+        ipPos[9] = p2Vio[0]; ipPos[10] = p2Vio[1] - 0.012; ipPos[11] = p2Vio[2];
         internalPathMat.uniforms.uOpacity.value = Math.min(1.0, (0.45 + 0.55 * pNorm) * (1.0 + physics.pulse * 0.4));
       } else {
         internalPathMat.uniforms.uOpacity.value = 0.0;
@@ -1764,47 +1880,64 @@ export default function PrismThreeScene({
       // Update Spectrum Ribbon Geometry
       const spPos = spectrumRibbonGeo.attributes.position.array as Float32Array;
       const spInt = spectrumRibbonGeo.attributes.aIntensity.array as Float32Array;
-      const bandLength = Math.max(3, camera.right - path.exitPoint[0] + .2);
+      const samples = path.spectralSamples;
+      const bandLength = Math.max(3.5, camera.right - path.exitPoint[0] + 0.4);
 
-      for (let i = 0; i < 7; i++) {
-        const b = path.bands[i];
-        const baseIdx = i * 12;
-        const intIdx = i * 4;
+      if (path.missed || !samples || samples.length === 0) {
+        for (let v = 0; v < numVertices; v++) {
+          spInt[v] = 0.0;
+        }
+      } else {
+        const w0 = 0.050; // Entry beam thickness at exit face
+        const wDiv = 0.022 * bandLength; // Gentle natural beam spread over distance
 
-        if (path.missed || !b || b.totalInternalReflection || b.intensity <= 0.001) {
-          spInt[intIdx] = 0; spInt[intIdx + 1] = 0; spInt[intIdx + 2] = 0; spInt[intIdx + 3] = 0;
-        } else {
-          const p2 = b.origin;
-          const ed = b.direction;
-          const perpX = -ed[1];
-          const perpY = ed[0];
-          const perpLen = Math.sqrt(perpX * perpX + perpY * perpY) || 1.0;
-          const nx = perpX / perpLen;
-          const ny = perpY / perpLen;
+        for (let i = 0; i < numSamples; i++) {
+          const s = samples[i];
+          const vNear = 2 * i;
+          const vFar = 2 * i + 1;
 
-          const w0 = .008;
-          const w1 = bandLength * .034;
+          if (!s || s.totalInternalReflection || s.intensity <= 0.001) {
+            spInt[vNear] = 0.0;
+            spInt[vFar] = 0.0;
+          } else {
+            spInt[vNear] = s.intensity;
+            spInt[vFar] = s.intensity;
 
-          const farX = p2[0] + ed[0] * bandLength;
-          const farY = p2[1] + ed[1] * bandLength;
-          const farZ = p2[2] + ed[2] * bandLength;
+            const p2 = s.origin;
+            const ed = s.direction;
+            const perpX = -ed[1];
+            const perpY = ed[0];
+            const perpLen = Math.sqrt(perpX * perpX + perpY * perpY) || 1.0;
+            const nx = perpX / perpLen;
+            const ny = perpY / perpLen;
 
-          spPos[baseIdx + 0] = p2[0] + nx * w0; spPos[baseIdx + 1] = p2[1] + ny * w0; spPos[baseIdx + 2] = p2[2];
-          spPos[baseIdx + 3] = p2[0] - nx * w0; spPos[baseIdx + 4] = p2[1] - ny * w0; spPos[baseIdx + 5] = p2[2];
-          spPos[baseIdx + 6] = farX + nx * w1;  spPos[baseIdx + 7] = farY + ny * w1;  spPos[baseIdx + 8] = farZ;
-          spPos[baseIdx + 9] = farX - nx * w1;  spPos[baseIdx + 10] = farY - ny * w1;  spPos[baseIdx + 11] = farZ;
+            // Normalized transverse position: u = 0 for Red, u = 1 for Violet
+            const u = i / (numSamples - 1);
+            // Center the fan across the finite beam width
+            const delta0 = (w0 / 2.0) * (1.0 - 2.0 * u);
+            const delta1 = ((w0 + wDiv) / 2.0) * (1.0 - 2.0 * u);
 
-          spInt[intIdx + 0] = b.intensity;
-          spInt[intIdx + 1] = b.intensity;
-          spInt[intIdx + 2] = b.intensity;
-          spInt[intIdx + 3] = b.intensity;
+            const farX = p2[0] + ed[0] * bandLength;
+            const farY = p2[1] + ed[1] * bandLength;
+            const farZ = p2[2] + ed[2] * bandLength;
+
+            // Near vertex at exit face P2
+            spPos[vNear * 3 + 0] = p2[0] + nx * delta0;
+            spPos[vNear * 3 + 1] = p2[1] + ny * delta0;
+            spPos[vNear * 3 + 2] = p2[2];
+
+            // Far vertex at distance L
+            spPos[vFar * 3 + 0] = farX + nx * delta1;
+            spPos[vFar * 3 + 1] = farY + ny * delta1;
+            spPos[vFar * 3 + 2] = farZ;
+          }
         }
       }
       spectrumRibbonGeo.attributes.position.needsUpdate = true;
       spectrumRibbonGeo.attributes.aIntensity.needsUpdate = true;
       spectrumRibbonMat.uniforms.uOpacity.value = Math.min(
-        0.85,
-        (0.32 + 0.38 * pNorm) * (1.0 + physics.pulse * 0.35) + physics.revealScale * 0.5
+        0.88,
+        (0.38 + 0.38 * pNorm) * (1.0 + physics.pulse * 0.35) + physics.revealScale * 0.5
       );
       spectrumRibbonMat.uniforms.uReveal.value = physics.revealScale;
 
@@ -1838,12 +1971,14 @@ export default function PrismThreeScene({
       // Update Hot Spots
       if (!path.missed) {
         entryFlare.position.set(p1[0], p1[1], p1[2]);
-        const midP2 = path.bands[3]?.origin || p1;
+        const midIdx = Math.floor((path.spectralSamples?.length || 7) / 2);
+        const midP2 = path.spectralSamples?.[midIdx]?.origin || path.bands[3]?.origin || p1;
         exitFlare.position.set(midP2[0], midP2[1], midP2[2]);
         entryFlare.material.opacity = Math.min(1.0, finalIntensity * 0.95);
-        exitFlare.material.opacity = path.bands[3]?.totalInternalReflection
-          ? 0.0
-          : Math.min(1.0, (path.bands[3]?.intensity || 0.8) * finalIntensity * 0.95);
+        const anyExited = path.spectralSamples?.some((s) => !s.totalInternalReflection && s.intensity > 0.001) ?? !path.bands[3]?.totalInternalReflection;
+        exitFlare.material.opacity = anyExited
+          ? Math.min(1.0, (path.bands[3]?.intensity || 0.8) * finalIntensity * 0.95)
+          : 0.0;
       } else {
         entryFlare.material.opacity = 0.0;
         exitFlare.material.opacity = 0.0;

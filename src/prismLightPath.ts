@@ -7,12 +7,14 @@ import {
   solvePrismOptics,
   wavelengthToRGBHex,
   DEFAULT_WAVELENGTHS,
+  FULL_SPECTRUM_WAVELENGTHS,
   DEFAULT_ARTISTIC_GAIN,
 } from "./prismOptics";
 
 export type Point3 = [number, number, number];
 
 export interface LightBand {
+  wavelengthNm?: number;
   origin: Point3;
   direction: Point3;
   width: number;
@@ -30,18 +32,12 @@ export interface LightPath {
   entryPoint: Point3;
   exitPoint: Point3;
   bands: [LightBand, LightBand, LightBand, LightBand, LightBand, LightBand, LightBand];
+  spectralSamples: LightBand[];
   reflectedRay: {
     origin: Point3;
     direction: Point3;
     intensity: number;
   };
-}
-
-export interface LightSceneState {
-  matrix: ArrayLike<number>;
-  emitter: { position: Point3; direction: Point3 };
-  portrait: boolean;
-  artisticGain?: number;
 }
 
 export const SPECTRUM = [
@@ -54,6 +50,13 @@ export const SPECTRUM = [
   "#2d00ff", // 420nm Violet
 ] as const;
 
+export interface LightSceneState {
+  matrix: ArrayLike<number>;
+  emitter: { position: Point3; direction: Point3 };
+  portrait: boolean;
+  artisticGain?: number;
+}
+
 export function getLightPath(state: LightSceneState): LightPath {
   const solverRes = solvePrismOptics(
     state.matrix,
@@ -63,25 +66,43 @@ export function getLightPath(state: LightSceneState): LightPath {
       direction: state.emitter.direction,
       width: 0.055,
     },
-    DEFAULT_WAVELENGTHS,
+    FULL_SPECTRUM_WAVELENGTHS,
     state.artisticGain ?? DEFAULT_ARTISTIC_GAIN
   );
 
-  const bands = solverRes.wavelengths.map((w) => {
-    return {
-      origin: [w.p2[0], w.p2[1], w.p2[2]] as Point3,
-      direction: [w.exitDir[0], w.exitDir[1], w.exitDir[2]] as Point3,
-      width: w.width,
-      intensity: w.intensity,
-      color: wavelengthToRGBHex(w.wavelengthNm),
-      totalInternalReflection: w.totalInternalReflection,
-      floorHit: w.floorHit,
-      floorPoint: [w.floorPoint[0], w.floorPoint[1], w.floorPoint[2]] as Point3,
-      deviationDeg: w.deviationDeg,
-    };
+  const spectralSamples: LightBand[] = solverRes.wavelengths.map((w) => ({
+    wavelengthNm: w.wavelengthNm,
+    origin: [w.p2[0], w.p2[1], w.p2[2]] as Point3,
+    direction: [w.exitDir[0], w.exitDir[1], w.exitDir[2]] as Point3,
+    width: w.width,
+    intensity: w.intensity,
+    color: wavelengthToRGBHex(w.wavelengthNm),
+    totalInternalReflection: w.totalInternalReflection,
+    floorHit: w.floorHit,
+    floorPoint: [w.floorPoint[0], w.floorPoint[1], w.floorPoint[2]] as Point3,
+    deviationDeg: w.deviationDeg,
+  }));
+
+  // Canonical 7 bands for backward compatibility with HUD and metrics
+  const canonicalTargets = [650, 600, 580, 530, 490, 460, 420];
+  const bands = canonicalTargets.map((target) => {
+    let closest = spectralSamples[0];
+    let minDiff = Infinity;
+    for (let i = 0; i < spectralSamples.length; i++) {
+      const diff = Math.abs((spectralSamples[i].wavelengthNm ?? 0) - target);
+      if (diff < minDiff) {
+        minDiff = diff;
+        closest = spectralSamples[i];
+      }
+    }
+    return closest;
   }) as LightPath["bands"];
 
-  const midP2 = solverRes.wavelengths[3]?.p2 ?? solverRes.entryPoint;
+  const midP2 = spectralSamples[Math.floor(spectralSamples.length / 2)]?.origin ?? [
+    solverRes.entryPoint[0],
+    solverRes.entryPoint[1],
+    solverRes.entryPoint[2],
+  ];
   const exitPoint: Point3 = [midP2[0], midP2[1], midP2[2]];
 
   return {
@@ -89,6 +110,8 @@ export function getLightPath(state: LightSceneState): LightPath {
     entryFaceIndex: solverRes.entryFaceIndex,
     entryPoint: [solverRes.entryPoint[0], solverRes.entryPoint[1], solverRes.entryPoint[2]],
     exitPoint,
+    spectralSamples,
+    bands,
     reflectedRay: {
       origin: [
         solverRes.reflectedRay.origin[0],
@@ -102,6 +125,5 @@ export function getLightPath(state: LightSceneState): LightPath {
       ],
       intensity: solverRes.reflectedRay.intensity,
     },
-    bands,
   };
 }

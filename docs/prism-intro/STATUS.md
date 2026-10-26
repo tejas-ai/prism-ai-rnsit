@@ -124,3 +124,27 @@ Results from `npm run intro:report` against Phase 1b baseline:
   - `tests/prism-intro-screen.spec.ts` $\implies$ **2 / 2 passed** (100%).
   - **Total: 17 / 17 passed**.
 - **Zero Pre-existing Test Weakening**: Verified via `git diff --stat HEAD -- tests/ src/main.tsx` (0 lines modified in existing tests, 0 lines modified in `src/main.tsx`).
+
+---
+
+## 5. Complete Visible-Spectrum Dispersion (380 nm – 700 nm)
+
+Upgraded the optical dispersion renderer to simulate and visualize the complete continuous visible spectrum:
+
+1. **Physical Wavelength Sampling**:
+   - Sampled across the visible spectrum from $\lambda = 700\text{ nm}$ (Red) down to $\lambda = 380\text{ nm}$ (Violet) in dense $10\text{ nm}$ increments ($N = 33$ wavelengths: $700, 690, \dots, 380\text{ nm}$).
+   - Preallocated buffers expanded to support up to 64 wavelengths with zero runtime heap allocations per solve.
+2. **Physical N-BK7 Sellmeier Dispersion**:
+   - Every wavelength refractive index calculated using exact SCHOTT N-BK7 Sellmeier coefficients ($B_1, B_2, B_3, C_1, C_2, C_3$) at $g = 1.0$.
+   - Red light ($700\text{ nm}$, $n = 1.5131$) deviates less than violet light ($380\text{ nm}$, $n = 1.5337$).
+3. **Continuous Ruled Ribbon Mesh**:
+   - Replaced isolated disconnected bands with a single continuous ruled fan mesh connecting adjacent wavelength paths ($66$ vertices, $32$ quads, $64$ triangles, $1$ draw call).
+   - Zero gaps between bands; zero self-overlapping additive blowouts.
+   - Fan naturally widens with distance strictly proportional to the physical Sellmeier exit deviation angles.
+4. **Spectral Chromaticity & Tone Mapping**:
+   - Smooth continuous visible spectrum function displaying:
+     🔴 Red → 🟠 Orange → 🟡 Yellow → 🟢 Green → 🔵 Cyan → 🔵 Blue → 🟣 Violet.
+   - Transverse feathering applied only at outer Red and Violet borders, leaving the entire spectrum interior richly filled.
+   - Controlled localized interface gleam ($x < 0.02$) prevents white blowout across downstream colors.
+   - Internal glass path shows white light entering at $P_1$, smoothly opening into subtle chromatic dispersion approaching $P_2$.
+   - Interactive torch mechanics preserved: air miss extinguishes spectrum; TIR cuts off trapped wavelengths.

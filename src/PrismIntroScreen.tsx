@@ -455,6 +455,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
             className={`prism-intro__hud-btn ${showOpticsHud ? "prism-intro__hud-btn--active" : ""}`}
             onClick={() => setShowOpticsHud((prev) => !prev)}
             aria-label="Toggle optical physics data overlay"
+            aria-expanded={showOpticsHud}
           >
             <span className="prism-intro__hud-icon">ℹ</span>
             <span>Optics HUD</span>
@@ -499,6 +500,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
         <span className="prism-intro__hint-desc">
           Move your torch. Aim at the prism. Discover the spectrum.
         </span>
+        <span className="prism-intro__hint-touch">Drag to aim the light</span>
       </div>
 
       {/* Bottom Dashboard: Progress line + CTA */}

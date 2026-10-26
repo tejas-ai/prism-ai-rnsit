@@ -51,6 +51,14 @@ export interface OpticsSolverOutput {
 
 export const DEFAULT_WAVELENGTHS = [650, 600, 575, 530, 490, 460, 420];
 
+// Complete visible spectrum: 380 nm (violet) to 700 nm (red) sampled at 10 nm intervals
+export const FULL_SPECTRUM_WAVELENGTHS = [
+  700, 690, 680, 670, 660, 650, 640, 630, 620, 610,
+  600, 590, 580, 570, 560, 550, 540, 530, 520, 510,
+  500, 490, 480, 470, 460, 450, 440, 430, 420, 410,
+  400, 390, 380,
+];
+
 // SCHOTT N-BK7 Sellmeier dispersion coefficients (lambda in micrometers):
 // n^2(lambda) = 1 + B1*lambda^2/(lambda^2 - C1) + B2*lambda^2/(lambda^2 - C2) + B3*lambda^2/(lambda^2 - C3)
 export const SELLMEIER_B1 = 1.03961212;
@@ -203,7 +211,7 @@ export function schlickFresnel(
 }
 
 // Preallocated internal solver structures to achieve zero allocations per call
-const MAX_WAVELENGTHS = 16;
+const MAX_WAVELENGTHS = 64;
 const MAX_BOUNCES = 4;
 
 class OpticsPreallocatedBuffers {
