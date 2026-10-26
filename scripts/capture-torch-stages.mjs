@@ -44,7 +44,47 @@ async function captureScenario(name, width, height, setupFn) {
 
 console.log('Capturing Torch & Interactive Dispersion Screenshots...');
 
-// 1. Desktop Aim at Prism (Dispersion active)
+// Test A — Valid dispersion (Desktop 1440x900)
+await captureScenario('test-a-valid-dispersion', 1440, 900, async (page) => {
+  await page.evaluate(() => {
+    const t = window.__PRISM_TORCH__;
+    t?.setTorch(-4.5, 0.78, 8.5);
+  });
+});
+
+// Test B — Moving the torch (Different position and angle)
+await captureScenario('test-b-moving-torch', 1440, 900, async (page) => {
+  await page.evaluate(() => {
+    const t = window.__PRISM_TORCH__;
+    t?.setTorch(-4.0, 1.25, 12.0);
+  });
+});
+
+// Test C — Torch misses (White beam through air, zero rainbow)
+await captureScenario('test-c-torch-misses', 1440, 900, async (page) => {
+  await page.evaluate(() => {
+    const t = window.__PRISM_TORCH__;
+    t?.setTorch(-4.2, 3.2, 5.0);
+  });
+});
+
+// Test D — Total internal reflection (Steep angle produces TIR; no external rainbow)
+await captureScenario('test-d-total-internal-reflection', 1440, 900, async (page) => {
+  await page.evaluate(() => {
+    const t = window.__PRISM_TORCH__;
+    t?.setTorch(-4.5, 0.50, 0.0);
+  });
+});
+
+// Test E — Mobile (390x844, clearly framed continuous rainbow)
+await captureScenario('test-e-mobile', 390, 844, async (page) => {
+  await page.evaluate(() => {
+    const t = window.__PRISM_TORCH__;
+    t?.setTorch(-2.2, 1.2, 10.0);
+  });
+});
+
+// Canonical captures for backwards-compatibility
 await captureScenario('desktop-torch-aim-prism', 1440, 900, async (page) => {
   await page.evaluate(() => {
     const t = window.__PRISM_TORCH__;
@@ -52,7 +92,6 @@ await captureScenario('desktop-torch-aim-prism', 1440, 900, async (page) => {
   });
 });
 
-// 2. Desktop Aim Miss (Traverses air without rainbow)
 await captureScenario('desktop-torch-aim-miss', 1440, 900, async (page) => {
   await page.evaluate(() => {
     const t = window.__PRISM_TORCH__;
@@ -60,13 +99,11 @@ await captureScenario('desktop-torch-aim-miss', 1440, 900, async (page) => {
   });
 });
 
-// 3. Desktop Optics HUD Active
 await captureScenario('desktop-torch-optics-hud', 1440, 900, async (page) => {
   await page.locator('.prism-intro__hud-btn').click();
   await page.locator('.prism-intro__optics-hud').waitFor();
 });
 
-// 4. Mobile Aim at Prism
 await captureScenario('mobile-torch-aim-prism', 390, 844, async (page) => {
   await page.evaluate(() => {
     const t = window.__PRISM_TORCH__;
@@ -74,7 +111,6 @@ await captureScenario('mobile-torch-aim-prism', 390, 844, async (page) => {
   });
 });
 
-// 5. Mobile Aim Miss
 await captureScenario('mobile-torch-aim-miss', 390, 844, async (page) => {
   await page.evaluate(() => {
     const t = window.__PRISM_TORCH__;

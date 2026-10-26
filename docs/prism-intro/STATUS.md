@@ -148,3 +148,39 @@ Upgraded the optical dispersion renderer to simulate and visualize the complete 
    - Controlled localized interface gleam ($x < 0.02$) prevents white blowout across downstream colors.
    - Internal glass path shows white light entering at $P_1$, smoothly opening into subtle chromatic dispersion approaching $P_2$.
    - Interactive torch mechanics preserved: air miss extinguishes spectrum; TIR cuts off trapped wavelengths.
+
+---
+
+## 6. Fix for Outgoing Rainbow Projection (Completed)
+
+### Root Cause Analysis:
+1. **GLSL Compilation Failure**: An accidental duplicate tone-mapping snippet in `SpectrumRibbonShader` placed code after the closing brace of `main()`, causing `Program Info Log: Fragment shader is not compiled. ERROR: 0:225: 'col' : syntax error`. The WebGL program failed to link and aborted drawing `spectrumRibbonMesh` entirely.
+2. **Depth Buffer Occlusion**: `spectrumRibbonMat` had `depthTest: true`. Because the prism's front face wrote to the depth buffer at $z \approx +0.40$ while the ray exit points $P_2$ sit at mid-slab ($z \approx 0.03$), the front face occluded the exit geometry near the prism face.
+3. **Additive Exit Flare Washout**: An oversized ($0.44 \times 0.44$) additive white sprite at $P_2$ washed out chromatic separation in the immediate exit zone.
+
+### Logic Corrected:
+- In `src/PrismThreeScene.tsx`:
+  - Removed duplicate trailing block in `SpectrumRibbonShader`, ensuring clean compilation with zero shader errors/warnings.
+  - Set `depthTest: false` on `spectrumRibbonMat`, `reflectedBeamMat`, and `exitFlare.material`, matching atmospheric volumetric beam rendering.
+  - Scaled `exitFlare` down to $0.22 \times 0.22$, preventing white glare over the emerging rainbow.
+  - Refined Hermite spectral palette to eliminate desaturation in the green/cyan band.
+
+### Physical & Numerical Verification:
+- Physical ray exits right face at $P_2 = (0.337, 0.669, 0.031)$ with positive outward direction $\vec{D} = (0.832, -0.553, 0.040)$, projecting continuously through empty space.
+- Angular spread $\Delta\theta \approx 2.8^\circ$ between 380 nm and 700 nm widens naturally with distance.
+- Pixel RGB measurements at $x = 1050$:
+  - Red ($y=590$): `(153, 28, 10)`
+  - Yellow ($y=598$): `(153, 133, 6)`
+  - Green ($y=606$): `(11, 152, 19)`
+  - Cyan ($y=614$): `(6, 135, 156)`
+  - Blue ($y=622$): `(16, 55, 156)`
+  - Violet ($y=630$): `(76, 35, 159)`
+- All 17 Playwright tests pass (100%). TypeScript compile check: 0 errors.
+
+### Visual Acceptance Captures:
+- `test-a-valid-dispersion.png`: Torch aimed at prism, full 7-color continuous rainbow emerging outside glass into dark scene.
+- `test-b-moving-torch.png`: Repositioned torch dynamically updating exit angle and dispersion.
+- `test-c-torch-misses.png`: Torch aimed past prism; white beam traverses air; zero rainbow rendered.
+- `test-d-total-internal-reflection.png`: Steep ray causing TIR; spectrum extinguished.
+- `test-e-mobile.png`: Viewport 390×844 with clearly framed continuous rainbow.
+

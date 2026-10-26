@@ -561,15 +561,6 @@ const SpectrumRibbonShader = {
 
       gl_FragColor = vec4(col, alpha);
     }
-
-      // Controlled tone mapping: preserve rich saturation without oversaturating or harsh clipping
-      col = col / (1.0 + 0.10 * col);
-
-      float alpha = edgeFade * lengthFade * vIntensity * uOpacity * (0.40 + 0.60 * uProgress);
-      if (alpha <= 0.001) discard;
-
-      gl_FragColor = vec4(col, alpha);
-    }
   `,
 };
 
@@ -1224,12 +1215,16 @@ export default function PrismThreeScene({
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
-      depthTest: true,
+      depthTest: false,
       side: THREE.DoubleSide,
     });
     const spectrumRibbonMesh = new THREE.Mesh(spectrumRibbonGeo, spectrumRibbonMat);
     spectrumRibbonMesh.renderOrder = 5;
     scene.add(spectrumRibbonMesh);
+    if (typeof window !== "undefined") {
+      (window as unknown as { __PRISM_SPECTRUM_MESH__?: typeof spectrumRibbonMesh }).__PRISM_SPECTRUM_MESH__ = spectrumRibbonMesh;
+      (window as unknown as { __PRISM_SCENE__?: typeof scene }).__PRISM_SCENE__ = scene;
+    }
 
     // Section C.2: Reflected Ray Quad off Entry Face
     const reflectedBeamGeo = new THREE.BufferGeometry();
@@ -1246,6 +1241,7 @@ export default function PrismThreeScene({
       transparent: true,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
+      depthTest: false,
       side: THREE.DoubleSide,
     });
     const reflectedBeamMesh = new THREE.Mesh(reflectedBeamGeo, reflectedBeamMat);
@@ -1285,15 +1281,16 @@ export default function PrismThreeScene({
       transparent: true,
       opacity: 0.95,
       depthWrite: false,
+      depthTest: false,
     });
 
     const entryFlare = new THREE.Sprite(flareMat);
-    entryFlare.scale.set(0.32, 0.32, 1);
+    entryFlare.scale.set(0.24, 0.24, 1);
     entryFlare.renderOrder = 4;
     scene.add(entryFlare);
 
     const exitFlare = new THREE.Sprite(flareMat.clone());
-    exitFlare.scale.set(0.44, 0.44, 1);
+    exitFlare.scale.set(0.22, 0.22, 1);
     exitFlare.renderOrder = 4;
     scene.add(exitFlare);
 
@@ -1821,6 +1818,10 @@ export default function PrismThreeScene({
         },
         portrait: container.clientWidth < container.clientHeight,
       });
+
+      if (typeof window !== "undefined") {
+        (window as unknown as { __PRISM_PATH__?: typeof path }).__PRISM_PATH__ = path;
+      }
 
       perfStats.fanWidthRatio = (camera.right - path.exitPoint[0]) / (camera.right - camera.left);
       perfStats.prismLeft = (mobileOffsetX - mobileScale - camera.left) / (camera.right - camera.left);
