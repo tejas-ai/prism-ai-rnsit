@@ -140,10 +140,10 @@ function createTorchMesh() {
   const bodyGeo = new THREE.CylinderGeometry(0.065, 0.052, 0.32, 24);
   bodyGeo.rotateZ(-Math.PI / 2);
   bodyGeo.translate(-0.16, 0, 0);
-  const bodyMat = new THREE.MeshStandardMaterial({
+  const bodyMat = new THREE.MeshPhongMaterial({
     color: 0xd8d0f5,
-    roughness: 0.22,
-    metalness: 0.82,
+    specular: 0xd8d0f5,
+    shininess: 64,
   });
   const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
   group.add(bodyMesh);
@@ -152,10 +152,10 @@ function createTorchMesh() {
   const collarGeo = new THREE.CylinderGeometry(0.078, 0.066, 0.08, 24);
   collarGeo.rotateZ(-Math.PI / 2);
   collarGeo.translate(-0.04, 0, 0);
-  const collarMat = new THREE.MeshStandardMaterial({
+  const collarMat = new THREE.MeshPhongMaterial({
     color: 0xf4f0ff,
-    roughness: 0.15,
-    metalness: 0.92,
+    specular: 0xffffff,
+    shininess: 96,
   });
   const collarMesh = new THREE.Mesh(collarGeo, collarMat);
   group.add(collarMesh);
@@ -652,7 +652,9 @@ export default function PrismThreeScene({
     cubeCamera.update(renderer, envScene);
     const cubeTexture = cubeRenderTarget.texture;
 
-    scene.environment = cubeTexture;
+    // Fake glass samples the cube directly. A global PBR environment here would
+    // unnecessarily generate PMREM for a tiny cursor mesh on the default tier.
+    scene.environment = currentGlass === "real" ? cubeTexture : null;
     stripLGeo.dispose();
     stripLMat.dispose();
     stripTGeo.dispose();

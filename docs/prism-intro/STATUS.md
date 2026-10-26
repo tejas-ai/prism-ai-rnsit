@@ -1,5 +1,21 @@
 # PRISM Intro Status
 
+## Latest verification — 26 October 2026: freeze fixed, approval gate retained
+
+The user's latest scope is **finish R1a and fix the freeze; keep the approval gate**. Do not start further torch, optics or R1b work from this chat. On resuming the freeze investigation the shared branch already contained independently committed work through `67d46ec`, including later optics/torch phases. Those commits were preserved. Historical completion claims below are not fresh acceptance evidence.
+
+- **Freeze root cause:** the dismissed intro left an empty fixed `#prism-intro-root` with `pointer-events:auto`, above the whole website. The page was hydrated and no longer inert, but mouse/touch clicks hit this invisible container.
+- **Fix:** the host passes through input, its actual dialog explicitly accepts input, and an empty host is hidden. No routing, backend, database, authentication or `src/main.tsx` changes. Commit `4d12cc9`.
+- **Reproduction and proof:** `artifacts/freeze-audit/diagnosis.json` records the intercepted Events click before the fix. `after-local/diagnosis.json` and `after-external-current/diagnosis.json` record successful navigation with no page errors after the fix. The old tunnel in the previous log returned Cloudflare 1016; the current URL in `.local-preview/public.json` works.
+- **Regression coverage:** four additive tests exercise pointer navigation after Skip, Enter and Escape, plus the mobile menu. Targeted run: **7/7**. Final full Playwright suite: **44/44 passed (3.8 minutes)**. TypeScript check and production build passed; backend **18/18** and optics/rotation **16/16** passed. Existing tests and intro bypass remain unmodified relative to the resumed checkout `67d46ec`.
+- **Startup correction:** fake glass now avoids generating a PBR environment for the small cursor mesh; that mesh uses restrained Phong highlights. This preserves the independently added interaction while removing the default-tier PMREM compiler warning and startup work. Shader error checking remains enabled.
+- **Fresh default-tier measurements:** desktop live-ready **1293.3 ms** versus saved Phase 1b **1567.6 ms**; post-paint long tasks **2 versus 4**; scene CPU p95 **1.7 versus 2.1 ms**; GPU p95 **1.6 versus 2.2 ms**. Desktop poster paint measured **568 ms**. Mobile poster paint **272 ms**, live-ready **801.2 ms**, GPU p95 **2.8 ms**. Full table: `artifacts/intro-r1a/after-performance.md`.
+- **Acceptance still open:** mobile GPU p95 is above the historical **1.4 ms**; real-glass desktop startup is **2159.5 ms**; post-paint long tasks remain, and desktop poster paint misses the 300 ms target. No fresh Radeon 660M or physical-phone measurements. A cold real-glass run logs an ANGLE precision warning; fake glass records zero warnings/errors. Do not mark the entire performance gate passed or request final R1a acceptance on these numbers.
+- **Visual evidence:** `artifacts/intro-r1a/comparisons/` contains supplied reference / approved R0 / current actual browser screenshots at desktop and mobile in real/fake modes. These current-checkout captures include the independently committed later-phase visuals and are labelled accordingly. R0 exit timing studies remain in `artifacts/intro-redesign/contact-sheet-exit.png`.
+- **Deployment:** only the existing local build and its temporary preview were refreshed; no production deployment or database modification.
+
+## Historical progress record (superseded by verification above)
+
 ## Branch
 `prism-intro-v2`
 
