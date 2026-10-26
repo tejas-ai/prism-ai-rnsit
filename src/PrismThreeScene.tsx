@@ -907,10 +907,12 @@ export default function PrismThreeScene({
     floorPoolMesh.position.set(0, -.38, -.3);
     scene.add(floorPoolMesh);
 
-    // Floor Base (Seamless dark violet-grey)
+    // Floor Base (Seamless dark violet-grey with transparency so starry wallpaper shines through)
     const floorGeo = new THREE.PlaneGeometry(80, 80);
     const floorMat = new THREE.MeshBasicMaterial({
       color: 0x06030c,
+      transparent: true,
+      opacity: 0.25,
       depthWrite: false,
     });
     const floorMesh = new THREE.Mesh(floorGeo, floorMat);

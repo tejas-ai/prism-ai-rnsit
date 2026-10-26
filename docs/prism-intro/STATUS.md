@@ -278,3 +278,32 @@ Upgraded the optical dispersion renderer to simulate and visualize the complete 
 
 
 
+
+
+---
+
+## 9. Intro-Only Starry Wallpaper Backdrop (Completed)
+
+### Requirements Fulfilled:
+1. **Intro-Only Scoping**:
+   - The starry black wallpaper (`stars-bg.png`, 201 KB) is strictly encapsulated inside `<div className="prism-intro__wallpaper" />` within `PrismIntroScreen.tsx`.
+   - When the user clicks **"ENTER PRISM AI"**, "Skip intro", or presses Escape, `PrismIntroScreen` cleanly unmounts (`if (!open) return null;`).
+   - The entire intro container including the starry wallpaper is completely removed from the DOM.
+   - The main PRISM AI website retains its standard sleek dark background and layout without any visual leakage or style inheritance.
+2. **Viewport Coverage & Aspect Ratio**:
+   - Styled with `background-image: url("/art/intro/stars-bg.png")`, `background-size: cover`, `background-position: center`, `background-repeat: no-repeat`, `position: absolute; inset: 0; width: 100%; height: 100%`.
+   - Zero empty gaps, zero stretching distortion, and zero visible borders on desktop (1440×900), tablet (768×1024), and mobile (390×844).
+3. **Cinematic Deep-Space Atmosphere & Contrast**:
+   - Background maintains deep blacks while preserving individual stars cleanly with zero artificial heavy blurring or over-brightening.
+   - An overlay layer `<div className="prism-intro__wallpaper-overlay" />` applies a fine radial vignette:
+     `radial-gradient(circle at 50% 50%, rgba(3, 2, 6, 0.20) 0%, rgba(5, 3, 10, 0.40) 55%, rgba(5, 3, 10, 0.70) 100%)`.
+   - The prism glass, 3D flashlight, refracted rainbow beam, and interactive CTA buttons remain in high contrast above the stars.
+4. **Three.js Layering & Floor Transparency**:
+   - The WebGL canvas has `alpha: true` and `scene.background = null`.
+   - The 3D floor geometry was updated to `transparent: true, opacity: 0.25`, allowing the stars to bleed seamlessly into the lower half of the screen without any harsh floor cutoff while maintaining subtle floor reflections.
+
+### Visual Verification Artifacts:
+- **Desktop (1440×900)**: `artifacts/intro-starry-desktop.png` (Crisp stars, 3D flashlight, and full rainbow emergence).
+- **Tablet (768×1024)**: `artifacts/intro-starry-tablet.png` (Portrait starfield backdrop with responsive framing).
+- **Mobile (390×844)**: `artifacts/intro-starry-mobile.png` (Mobile viewport with deep-space backdrop and clear UI).
+- **Website Main Screen After Intro**: `artifacts/website-main-after-intro.png` (Confirms main site displays default theme when intro is completed).

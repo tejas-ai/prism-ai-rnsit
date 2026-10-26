@@ -349,6 +349,10 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
       aria-label="Enter PRISM AI"
       data-testid="prism-entrance"
     >
+      {/* Starry deep-space cinematic backdrop (Intro section only) */}
+      <div className="prism-intro__wallpaper" aria-hidden="true" />
+      <div className="prism-intro__wallpaper-overlay" aria-hidden="true" />
+
       {/* Section A.5: CSS Radial Halo behind transparent WebGL canvas */}
       <div className="prism-intro__halo-bg" aria-hidden="true" />
 
