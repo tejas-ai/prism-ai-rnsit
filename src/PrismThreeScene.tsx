@@ -3,14 +3,15 @@ import * as THREE from "three";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { getLightPath } from "./prismLightPath";
 import {
-  solvePrismOptics,
-  DEFAULT_WAVELENGTHS,
-  DEFAULT_ARTISTIC_GAIN,
-  type OpticsSolverOutput,
-  type PrismGeometryDef,
-  type RayDef,
-} from "./prismOptics";
+  PRISM_YAW_MIN_DEG,
+  PRISM_YAW_MAX_DEG,
+  PRISM_YAW_REST_DEG,
+  PRISM_PITCH_DEG,
+  PRISM_ROLL_DEG,
+  PrismRotationController,
+} from "./prismRotation";
 
 export interface PrismThreeSceneProps {
   progress: number; // 0 to 100
@@ -212,7 +213,7 @@ const FakeGlassBackShader = {
     void main() {
       vec3 reflVec = reflect(-vViewDir, -vNormal);
       vec4 envCol = textureCube(uEnvMap, reflVec);
-      vec3 col = mix(uTint * 0.5, envCol.rgb * 1.5, 0.40);
+      vec3 col = mix(uTint * 0.12, envCol.rgb * .65, 0.40);
       gl_FragColor = vec4(col, uOpacity);
     }
   `,
@@ -266,13 +267,15 @@ const FakeGlassFrontShader = {
       float r = texture2D(uBackdropTexture, clamp(screenUv + offset * 0.90, 0.0, 1.0)).r;
       float g = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.00, 0.0, 1.0)).g;
       float b = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.10, 0.0, 1.0)).b;
-      vec3 refracted = vec3(r, g, b);
+      vec3 refracted = vec3(r, g, b) * texture2D(uBackdropTexture, screenUv + offset).a;
 
       // Glass body is transparent light lavender (never dark/black!)
-      vec3 glassBase = uTint * 0.18 + refracted * 0.65;
-      vec3 finalCol = mix(glassBase, envCol.rgb * 1.9, fresnel * 0.70 + 0.18);
+      vec3 glassBase = uTint * 0.065 + refracted * 0.20;
+      vec3 finalCol = mix(glassBase, envCol.rgb * .85, fresnel * 0.55 + 0.12);
+      float streak = exp(-pow((vUv.x + vUv.y * .38 - .12) * 15.0, 2.0));
+      finalCol += uTint * streak * .30;
 
-      float alpha = clamp(0.14 + fresnel * 0.76, 0.12, 0.96);
+      float alpha = clamp(0.12 + fresnel * 0.65, 0.12, 0.82);
       gl_FragColor = vec4(finalCol, alpha);
     }
   `,
@@ -404,7 +407,7 @@ export default function PrismThreeScene({
     const isMobile = window.innerWidth <= 650;
     const isTablet = window.innerWidth > 650 && window.innerWidth <= 900;
 
-    const baseDpr = isMobile ? 1.0 : Math.min(window.devicePixelRatio || 1, 1.25);
+    const baseDpr = isMobile ? .85 : Math.min(window.devicePixelRatio || 1, 1.25);
     let currentDpr = baseDpr;
 
     const renderer = new THREE.WebGLRenderer({
@@ -416,7 +419,7 @@ export default function PrismThreeScene({
       stencil: false,
       depth: true,
     });
-    renderer.debug.checkShaderErrors = false;
+    renderer.debug.checkShaderErrors = true;
     renderer.setPixelRatio(currentDpr);
     renderer.setSize(container.clientWidth, container.clientHeight, false);
     renderer.setClearColor(0x000000, 0);
@@ -431,6 +434,13 @@ export default function PrismThreeScene({
     // 2. Scene Setup
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x05030a, 0.08);
+    // The existing poster is also the first GPU frame: same decoded image, no
+    // extra overlay/composer/context. Subsequent frames use the studio geometry.
+    const posterImage = document.querySelector<HTMLImageElement>('.prism-intro__poster img');
+    let posterFailed = false;
+    const posterTexture = new THREE.TextureLoader().load(posterImage?.currentSrc || (isMobile ? '/art/intro/mobile.webp' : '/art/intro/desktop.webp'), undefined, undefined, () => { posterFailed = true; });
+    posterTexture.colorSpace = THREE.SRGBColorSpace;
+    let firstFramePainted = false;
 
     // Section B.1: Build studio env map ONCE from emissive softbox strips
     const envScene = new THREE.Scene();
@@ -461,14 +471,14 @@ export default function PrismThreeScene({
     envScene.add(stripR);
 
     // Front vertical softbox strips facing -z (produces long streak reflections on front face)
-    const frontVioletGeo = new THREE.PlaneGeometry(12, 6);
+    const frontVioletGeo = new THREE.PlaneGeometry(.9, 8);
     const frontVioletMat = new THREE.MeshBasicMaterial({ color: 0xd9c5ff });
     const frontVioletStrip = new THREE.Mesh(frontVioletGeo, frontVioletMat);
     frontVioletStrip.position.set(-3.5, 4.0, 7.5);
     frontVioletStrip.lookAt(0, 0.8, 0);
     envScene.add(frontVioletStrip);
 
-    const frontBlueGeo = new THREE.PlaneGeometry(12, 6);
+    const frontBlueGeo = new THREE.PlaneGeometry(.65, 8);
     const frontBlueMat = new THREE.MeshBasicMaterial({ color: 0x88b0ff });
     const frontBlueStrip = new THREE.Mesh(frontBlueGeo, frontBlueMat);
     frontBlueStrip.position.set(3.5, 4.0, 7.5);
@@ -497,22 +507,9 @@ export default function PrismThreeScene({
     frontBlueMat.dispose();
 
     // 3. Camera Setup
-    const camera = new THREE.PerspectiveCamera(
-      isMobile ? 48 : isTablet ? 42 : 38,
-      container.clientWidth / container.clientHeight,
-      0.1,
-      100
-    );
-    if (isMobile) {
-      camera.position.set(-0.10, 1.45, 6.2);
-      camera.lookAt(-0.10, 0.82, 0);
-    } else if (isTablet) {
-      camera.position.set(-0.08, 1.60, 6.2);
-      camera.lookAt(-0.08, 0.82, 0);
-    } else {
-      camera.position.set(0, 1.70, 6.0);
-      camera.lookAt(0, 0.82, 0);
-    }
+    const camera = new THREE.OrthographicCamera(-4, 4, 3, -1, .1, 100);
+    camera.position.set(0, 0, 8);
+    camera.lookAt(0, 0, 0);
 
     // 4. Scene Lighting
     const ambientLight = new THREE.AmbientLight(0x181226, 0.75);
@@ -536,26 +533,26 @@ export default function PrismThreeScene({
     horizonCanvas.height = 256;
     const hCtx = horizonCanvas.getContext("2d");
     if (hCtx) {
-      const hGrad = hCtx.createLinearGradient(0, 0, 0, 256);
-      hGrad.addColorStop(0.0, "rgba(207, 196, 255, 0.48)");
-      hGrad.addColorStop(0.4, "rgba(168, 135, 255, 0.32)");
-      hGrad.addColorStop(0.8, "rgba(91, 123, 255, 0.12)");
-      hGrad.addColorStop(1.0, "rgba(5, 3, 10, 0.0)");
+      const hGrad = hCtx.createRadialGradient(256,128,0,256,128,256);
+      hCtx.scale(1, .5); hCtx.translate(0,128);
+      hGrad.addColorStop(0, "rgba(207,196,255,.28)");
+      hGrad.addColorStop(.35, "rgba(207,196,255,.13)");
+      hGrad.addColorStop(1, "rgba(207,196,255,0)");
       hCtx.fillStyle = hGrad;
-      hCtx.fillRect(0, 0, 512, 256);
+      hCtx.fillRect(0,-128,512,512);
     }
     const horizonTexture = new THREE.CanvasTexture(horizonCanvas);
     horizonTexture.flipY = false;
-    const horizonGeo = new THREE.PlaneGeometry(5.2, 2.8);
+    const horizonGeo = new THREE.PlaneGeometry(8.2, .62);
     const horizonMat = new THREE.MeshBasicMaterial({
       map: horizonTexture,
       transparent: true,
-      opacity: 0.90,
-      blending: THREE.AdditiveBlending,
+      opacity: 1,
+      blending: THREE.NormalBlending,
       depthWrite: false,
     });
     const horizonMesh = new THREE.Mesh(horizonGeo, horizonMat);
-    horizonMesh.position.set(0, 1.45, -0.75);
+    horizonMesh.position.set(0, .04, -.8);
     scene.add(horizonMesh);
 
     // Section B.1: Lit violet-grey floor pool behind and under prism
@@ -574,7 +571,7 @@ export default function PrismThreeScene({
     }
     const floorPoolTexture = new THREE.CanvasTexture(floorPoolCanvas);
     floorPoolTexture.flipY = false;
-    const floorPoolGeo = new THREE.PlaneGeometry(6.4, 4.4);
+    const floorPoolGeo = new THREE.PlaneGeometry(5.6, .7);
     const floorPoolMat = new THREE.MeshBasicMaterial({
       map: floorPoolTexture,
       transparent: true,
@@ -582,8 +579,8 @@ export default function PrismThreeScene({
       depthWrite: false,
     });
     const floorPoolMesh = new THREE.Mesh(floorPoolGeo, floorPoolMat);
-    floorPoolMesh.rotation.x = -Math.PI / 2;
-    floorPoolMesh.position.set(0, 0.001, 0);
+    floorPoolMesh.rotation.x = 0;
+    floorPoolMesh.position.set(0, -.38, -.3);
     scene.add(floorPoolMesh);
 
     // Floor Base (Seamless dark violet-grey)
@@ -613,7 +610,7 @@ export default function PrismThreeScene({
     }
     const shadowTexture = new THREE.CanvasTexture(shadowCanvas);
     shadowTexture.flipY = false;
-    const shadowGeo = new THREE.PlaneGeometry(3.6, 2.4);
+    const shadowGeo = new THREE.PlaneGeometry(2.3, .10);
     const shadowMat = new THREE.MeshBasicMaterial({
       map: shadowTexture,
       transparent: true,
@@ -621,8 +618,8 @@ export default function PrismThreeScene({
       depthWrite: false,
     });
     const shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
-    shadowMesh.rotation.x = -Math.PI / 2;
-    shadowMesh.position.y = 0.002;
+    shadowMesh.rotation.x = 0;
+    shadowMesh.position.set(0,-.025,.12);
     scene.add(shadowMesh);
 
     // Soft blurred reflection of prism and rim glow on floor
@@ -631,27 +628,31 @@ export default function PrismThreeScene({
     reflCanvas.height = 256;
     const rCtx = reflCanvas.getContext("2d");
     if (rCtx) {
-      const rGrad = rCtx.createRadialGradient(128, 128, 8, 128, 128, 120);
-      rGrad.addColorStop(0, "rgba(168, 85, 255, 0.32)");
-      rGrad.addColorStop(0.35, "rgba(120, 95, 255, 0.18)");
-      rGrad.addColorStop(0.7, "rgba(91, 123, 255, 0.08)");
-      rGrad.addColorStop(1, "rgba(5, 3, 10, 0)");
-      rCtx.fillStyle = rGrad;
-      rCtx.fillRect(0, 0, 256, 256);
+      const rGrad = rCtx.createLinearGradient(0,0,0,256);
+      rGrad.addColorStop(0,"rgba(217,208,255,.35)");
+      rGrad.addColorStop(.20,"rgba(217,208,255,.16)");
+      rGrad.addColorStop(1,"rgba(217,208,255,0)");
+      rCtx.fillStyle=rGrad; rCtx.fillRect(0,0,256,256);
+      rCtx.globalCompositeOperation='destination-in';
+      const feather=rCtx.createLinearGradient(0,0,256,0);
+      feather.addColorStop(0,'transparent'); feather.addColorStop(.18,'white');
+      feather.addColorStop(.82,'white'); feather.addColorStop(1,'transparent');
+      rCtx.fillStyle=feather; rCtx.fillRect(0,0,256,256);
     }
     const reflTexture = new THREE.CanvasTexture(reflCanvas);
-    reflTexture.flipY = false;
-    const reflGeo = new THREE.PlaneGeometry(4.4, 3.0);
+    reflTexture.flipY = true;
+    function triReflectionHeight() { return 1.732 * .40; }
+    const reflGeo = new THREE.PlaneGeometry(2.1, triReflectionHeight());
     const reflMat = new THREE.MeshBasicMaterial({
       map: reflTexture,
       transparent: true,
-      opacity: 0.90,
+      opacity: 1,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const reflMesh = new THREE.Mesh(reflGeo, reflMat);
-    reflMesh.rotation.x = -Math.PI / 2;
-    reflMesh.position.y = 0.003;
+    reflMesh.rotation.x = 0;
+    reflMesh.position.set(0, -triReflectionHeight()/2, .1);
     scene.add(reflMesh);
 
     // Spectrum spill on floor
@@ -670,7 +671,7 @@ export default function PrismThreeScene({
     }
     const spillTexture = new THREE.CanvasTexture(spillCanvas);
     spillTexture.flipY = false;
-    const spillGeo = new THREE.PlaneGeometry(5.5, 4.0);
+    const spillGeo = new THREE.PlaneGeometry(2.4, .38);
     const spillMat = new THREE.MeshBasicMaterial({
       map: spillTexture,
       transparent: true,
@@ -679,7 +680,7 @@ export default function PrismThreeScene({
       depthWrite: false,
     });
     const spillMesh = new THREE.Mesh(spillGeo, spillMat);
-    spillMesh.rotation.x = -Math.PI / 2;
+    spillMesh.rotation.x = 0;
     spillMesh.position.set(2.4, 0.004, 0.3);
     scene.add(spillMesh);
 
@@ -699,14 +700,14 @@ export default function PrismThreeScene({
     triangleShape.lineTo(-halfSide, yBase);
     triangleShape.closePath();
 
-    const extrudeDepth = 1.2;
+    const extrudeDepth = .46;
     const extrudeSettings: THREE.ExtrudeGeometryOptions = {
       depth: extrudeDepth,
       bevelEnabled: true,
-      bevelSegments: 4,
+      bevelSegments: 2,
       steps: 1,
-      bevelSize: 0.035,
-      bevelThickness: 0.035,
+      bevelSize: 0.008,
+      bevelThickness: 0.008,
     };
     const prismGeo = new THREE.ExtrudeGeometry(triangleShape, extrudeSettings);
     prismGeo.center();
@@ -715,8 +716,8 @@ export default function PrismThreeScene({
     const minY = prismGeo.boundingBox?.min.y ?? -0.90;
     const prismPivotY = -minY + 0.004;
 
-    const mobileOffsetX = isMobile ? -0.45 : isTablet ? -0.25 : 0.0;
-    const mobileScale = isMobile ? 0.70 : isTablet ? 0.86 : 1.0;
+    let mobileOffsetX = 0;
+    let mobileScale = isMobile ? .70 : 1;
 
     prismGroup.position.set(mobileOffsetX, prismPivotY, 0);
     prismGroup.scale.setScalar(mobileScale);
@@ -756,7 +757,7 @@ export default function PrismThreeScene({
         uniforms: {
           uEnvMap: { value: cubeTexture },
           uTint: { value: new THREE.Color(0xd9d0ff) },
-          uOpacity: { value: 0.25 },
+          uOpacity: { value: 0.12 },
         },
         side: THREE.BackSide,
         transparent: true,
@@ -784,7 +785,7 @@ export default function PrismThreeScene({
     const yCenter = (yTop + yBase) / 2; // ~0.288675
     const yC_top = yTop - yCenter; // ~0.866025
     const yC_base = yBase - yCenter; // ~-0.866025
-    const zF = extrudeDepth / 2; // +0.60
+    const zF = extrudeDepth / 2 + .009;
     const zB = -extrudeDepth / 2; // -0.60
 
     const pTopF = [0, yC_top, zF];
@@ -804,7 +805,7 @@ export default function PrismThreeScene({
     frontEdgeGeo.setPositions(frontEdgesPos);
     const frontEdgeMat = new LineMaterial({
       color: 0xf5f0ff,
-      linewidth: 2.0,
+      linewidth: 1.15,
       transparent: true,
       opacity: 0.90,
       blending: THREE.AdditiveBlending,
@@ -827,7 +828,7 @@ export default function PrismThreeScene({
     backEdgeGeo.setPositions(backEdgesPos);
     const backEdgeMat = new LineMaterial({
       color: 0xd8ceff,
-      linewidth: 1.5,
+      linewidth: .75,
       transparent: true,
       opacity: 0.35,
       depthTest: false, // Visible through the front glass face (Section B.3)
@@ -853,7 +854,7 @@ export default function PrismThreeScene({
     innerEdgeGeo.setPositions(innerEdgesPos);
     const innerEdgeMat = new LineMaterial({
       color: 0xede6ff,
-      linewidth: 1.5,
+      linewidth: .75,
       transparent: true,
       opacity: 0.25,
       depthWrite: false,
@@ -863,28 +864,8 @@ export default function PrismThreeScene({
     prismGroup.add(innerEdgeLines);
 
     // 8. Section C.1: Physical Prism Geometry & Fixed World-Space Incoming Beam
-    const prismGeoDef: PrismGeometryDef = {
-      side: 2.0,
-      depth: 1.2,
-      apexAngleDeg: 60,
-    };
-
-    const beamSource = new THREE.Vector3(
-      isMobile ? -4.5 : -5.4,
-      isMobile ? 0.35 : 0.25,
-      0.15
-    );
-    const beamTarget = new THREE.Vector3(
-      isMobile ? -0.75 : -0.50,
-      0.90,
-      0.15
-    );
-    const beamDirVec = new THREE.Vector3().subVectors(beamTarget, beamSource).normalize();
-    const beamDef: RayDef = {
-      origin: [beamSource.x, beamSource.y, beamSource.z],
-      direction: [beamDirVec.x, beamDirVec.y, beamDirVec.z],
-      width: 0.1,
-    };
+    const beamSource = new THREE.Vector3(-5.4, 1.8, .3);
+    const beamDirVec = new THREE.Vector3(1, -.1763, 0).normalize();
 
     // Section B.4 & C.2: Thick Incident White Beam (slides dynamically along entry face or shoots through air)
     const incidentBeamGeo = new THREE.BufferGeometry();
@@ -1052,12 +1033,14 @@ export default function PrismThreeScene({
     apexFlare.scale.set(0.24, 0.24, 1);
     apexFlare.position.set(0, yC_top, zF);
     apexFlare.renderOrder = 4;
-    prismGroup.add(apexFlare);
+    // No decorative apex flare; the incident/exit contacts are the only hot spots.
 
     // 10. Section D: Interaction & Physics State (Rotation with inertia + Translation)
+    const rotationController = new PrismRotationController(PRISM_YAW_REST_DEG);
+    let limitFeedbackProgress = 0.0;
+    let hapticTriggered = false;
+
     const physics = {
-      rotY: 0.0,
-      spinVelY: 0.0,
       tiltX: 0.0,
       tiltY: 0.0,
       targetTiltX: 0.0,
@@ -1084,6 +1067,9 @@ export default function PrismThreeScene({
       pixelRatio: currentDpr,
       drawCalls: 0,
       triangles: 0,
+      fanWidthRatio: 0,
+      prismLeft: 0,
+      prismRight: 0,
     };
     (window as unknown as { __PRISM_PERF__?: typeof perfStats }).__PRISM_PERF__ = perfStats;
     (window as unknown as { __PRISM_RENDERER__?: THREE.WebGLRenderer }).__PRISM_RENDERER__ = renderer;
@@ -1124,7 +1110,7 @@ export default function PrismThreeScene({
       physics.isDragging = true;
       physics.lastPointerX = e.clientX;
       physics.lastPointerY = e.clientY;
-      physics.spinVelY = 0;
+      rotationController.reset(rotationController.getTargetYawDeg());
       physics.pulse = 1.0;
       physics.isShiftDragging = e.shiftKey;
       activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1158,9 +1144,20 @@ export default function PrismThreeScene({
           physics.posX = Math.max(-1.4, Math.min(1.4, physics.posX + dx * 0.005));
           physics.posY = Math.max(-1.2, Math.min(1.2, physics.posY - dy * 0.005));
         } else {
-          physics.rotY += dx * 0.009;
-          physics.spinVelY = dx * 0.007;
-          physics.tiltX -= dy * 0.003;
+          rotationController.onDrag(dx, 16.6);
+          // Vertical drag does NOT affect pitch or roll (strictly locked to rest pose)
+
+          // Touch haptic feedback when pushing into boundary
+          if (rotationController.isPushingLimit()) {
+            if (e.pointerType === "touch" && !reducedMotionRef.current && typeof navigator !== "undefined" && navigator.vibrate) {
+              if (!hapticTriggered) {
+                try { navigator.vibrate(5); } catch {}
+                hapticTriggered = true;
+              }
+            }
+          } else {
+            hapticTriggered = false;
+          }
         }
 
         physics.lastPointerX = e.clientX;
@@ -1178,6 +1175,7 @@ export default function PrismThreeScene({
       if (activeTouches.size === 0) {
         physics.isDragging = false;
         physics.isShiftDragging = false;
+        hapticTriggered = false;
       }
     };
 
@@ -1186,12 +1184,29 @@ export default function PrismThreeScene({
     window.addEventListener("pointerup", handlePointerUp);
     window.addEventListener("pointercancel", handlePointerUp);
 
+    const layout = (w: number,h: number) => {
+      const mobile=w<=650; const portrait=h>w;
+      mobileScale=mobile ? .70 : 1;
+      const height=1.75*mobileScale/(mobile ? .22 : portrait ? .34 : .40);
+      const width=height*w/h;
+      camera.left=-width/2; camera.right=width/2;
+      camera.top=height*(mobile ? .69 : .72); camera.bottom=camera.top-height;
+      camera.updateProjectionMatrix();
+      mobileOffsetX=width*(mobile ? -.20 : portrait ? -.14 : -.04);
+      prismGroup.scale.setScalar(mobileScale);
+      reflMesh.scale.set(mobileScale,mobileScale,1);
+      reflMesh.position.y=-triReflectionHeight()*mobileScale/2;
+      horizonMesh.position.x=mobileOffsetX;
+      horizonMesh.scale.x=mobileScale;
+      beamSource.x=camera.left-.2;
+    };
+    layout(container.clientWidth, container.clientHeight);
     const resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const w = Math.floor(entry.contentRect.width);
         const h = Math.floor(entry.contentRect.height);
         if (w > 0 && h > 0) {
-          camera.aspect = w / h;
+          layout(w,h);
           camera.updateProjectionMatrix();
           renderer.setSize(w, h, false);
           frontEdgeMat.resolution.set(w, h);
@@ -1259,8 +1274,7 @@ export default function PrismThreeScene({
     let stableFrameCounter = 0;
     let warmupFrames = 15;
 
-    const worldEntry = new THREE.Vector3();
-    const worldExit = new THREE.Vector3();
+
 
     const render = (timestamp: number) => {
       if (disposed) return;
@@ -1302,17 +1316,7 @@ export default function PrismThreeScene({
       const delta = Math.min(actualRenderDeltaMs / 1000, 0.1);
       const time = (timestamp - startTime) / 1000;
 
-      if (!readyDispatched && shadersReady) {
-        if (actualRenderDeltaMs <= frameDuration * 1.5) {
-          consecutiveUnderBudgetFrames++;
-          if (consecutiveUnderBudgetFrames >= 3) {
-            readyDispatched = true;
-            onReadyRef.current?.();
-          }
-        } else {
-          consecutiveUnderBudgetFrames = 0;
-        }
-      }
+      if (!shadersReady || (!posterFailed && !posterTexture.image?.complete)) return;
 
       if (warmupFrames > 0) {
         warmupFrames--;
@@ -1378,22 +1382,31 @@ export default function PrismThreeScene({
       }
 
       if (!physics.isDragging) {
-        physics.rotY += physics.spinVelY;
-        physics.spinVelY *= 0.94;
+        rotationController.updateInertia(actualRenderDeltaMs);
       }
 
-      const reduced = reducedMotionRef.current;
-      const idleRot = reduced ? 0 : time * 0.10;
-      const wobble = reduced ? 0 : Math.sin(time * 0.6) * 0.012;
+      // Limit feedback: while user pushes into limit, brighten front rim lines by at most 10% over 120ms
+      if (rotationController.isPushingLimit() && physics.isDragging) {
+        limitFeedbackProgress = Math.min(1.0, limitFeedbackProgress + actualRenderDeltaMs / 120.0);
+      } else {
+        limitFeedbackProgress = Math.max(0.0, limitFeedbackProgress - actualRenderDeltaMs / 120.0);
+      }
+      frontEdgeMat.opacity = 0.90 * (1.0 + 0.10 * limitFeedbackProgress);
 
-      physics.tiltX += (physics.targetTiltX - physics.tiltX) * 0.08;
+      const reduced = reducedMotionRef.current;
+      const idleRotDeg = reduced || currentTier === "low" ? 0 : (Math.sin(time * 0.42) * 0.008) * (180 / Math.PI);
+
       physics.tiltY += (physics.targetTiltY - physics.tiltY) * 0.08;
+      const parallaxTiltDeg = (physics.tiltY * 0.5) * (180 / Math.PI);
+
+      // Displayed yaw incorporates idle wobble and parallax but is strictly clamped inside [MIN, MAX]
+      const displayedYawDeg = rotationController.getDisplayedYawDeg(idleRotDeg, parallaxTiltDeg);
 
       // Section D: Apply rotation and translation to prismGroup
-      prismGroup.position.set(mobileOffsetX + physics.posX, prismPivotY + physics.posY, 0);
-      prismGroup.rotation.y = physics.rotY + idleRot + physics.tiltY;
-      prismGroup.rotation.x = wobble + physics.tiltX;
-      prismGroup.rotation.z = 0;
+      prismGroup.position.set(mobileOffsetX + physics.posX, prismPivotY * mobileScale + physics.posY, 0);
+      prismGroup.rotation.y = displayedYawDeg * Math.PI / 180;
+      prismGroup.rotation.x = PRISM_PITCH_DEG; // Locked to rest pose (0.0)
+      prismGroup.rotation.z = PRISM_ROLL_DEG;  // Locked to rest pose (0.0)
 
       physics.pulse *= 0.92;
 
@@ -1402,23 +1415,28 @@ export default function PrismThreeScene({
       }
 
       const pNorm = Math.min(1.0, Math.max(0.0, progressRef.current / 100));
-      const baseIntensity = 0.45 + 0.55 * pNorm + physics.pulse * 0.5;
-      const revealBoost = physics.revealScale * 3.5;
+      const baseIntensity = (.35 + .65 * pNorm) * (reduced ? 1 : 1 + Math.sin(time * Math.PI * 2 / 2.6) * .025);
+      const revealBoost = physics.revealScale * .2;
       const finalIntensity = baseIntensity + revealBoost;
 
       // Section C.4: Synchronous physical optics solve in the SAME frame
       prismGroup.updateMatrixWorld(true);
 
-      const solverRes = solvePrismOptics(
-        prismMesh.matrixWorld.elements,
-        prismGeoDef,
-        beamDef,
-        DEFAULT_WAVELENGTHS,
-        DEFAULT_ARTISTIC_GAIN
-      );
+      const path = getLightPath({ matrix: prismGroup.matrixWorld.elements,
+        emitter: { position: [beamSource.x,beamSource.y,beamSource.z], direction: [beamDirVec.x,beamDirVec.y,beamDirVec.z] },
+        portrait: container.clientWidth < container.clientHeight });
+      beamSource.y = path.entryPoint[1] + (path.entryPoint[0] - beamSource.x) * .1763;
+      const solverRes = { missed: false, entryPoint: path.entryPoint,
+        wavelengths: path.bands.map(b => ({ p2:b.origin, exitDir:b.direction, width:b.width, intensity:b.intensity,
+          totalInternalReflection:false, floorHit:false, floorPoint:[0,0,0] })),
+        reflectedRay: { intensity:0, direction:[0,0,0] } };
+      // Transitional uploader adapter only: the scene consumes the LightPath contract.
+      perfStats.fanWidthRatio = (camera.right - path.exitPoint[0]) / (camera.right - camera.left);
+      perfStats.prismLeft = (mobileOffsetX - mobileScale - camera.left) / (camera.right - camera.left);
+      perfStats.prismRight = (mobileOffsetX + mobileScale - camera.left) / (camera.right - camera.left);
 
       const bp = incidentBeamGeo.attributes.position.array as Float32Array;
-      const beamSourceW = 0.24;
+      const beamSourceW = .035;
       const beamEntryW = 0.010;
       const p1 = solverRes.entryPoint;
 
@@ -1448,7 +1466,7 @@ export default function PrismThreeScene({
       // Update Internal Path Geometry
       const ipPos = internalPathGeo.attributes.position.array as Float32Array;
       const ipInt = internalPathGeo.attributes.aIntensity.array as Float32Array;
-      const ribbonHalfW = 0.035;
+      const ribbonHalfW = 0.004;
 
       for (let i = 0; i < 7; i++) {
         const w = solverRes.wavelengths[i];
@@ -1461,8 +1479,9 @@ export default function PrismThreeScene({
           const p2 = w.p2;
           ipPos[baseIdx + 0] = p1[0]; ipPos[baseIdx + 1] = p1[1] + ribbonHalfW; ipPos[baseIdx + 2] = p1[2];
           ipPos[baseIdx + 3] = p1[0]; ipPos[baseIdx + 4] = p1[1] - ribbonHalfW; ipPos[baseIdx + 5] = p1[2];
-          ipPos[baseIdx + 6] = p2[0]; ipPos[baseIdx + 7] = p2[1] + ribbonHalfW; ipPos[baseIdx + 8] = p2[2];
-          ipPos[baseIdx + 9] = p2[0]; ipPos[baseIdx + 10] = p2[1] - ribbonHalfW; ipPos[baseIdx + 11] = p2[2];
+          const separation = (3-i) * .008;
+          ipPos[baseIdx + 6] = p2[0]; ipPos[baseIdx + 7] = p2[1] + separation + ribbonHalfW; ipPos[baseIdx + 8] = p2[2];
+          ipPos[baseIdx + 9] = p2[0]; ipPos[baseIdx + 10] = p2[1] + separation - ribbonHalfW; ipPos[baseIdx + 11] = p2[2];
 
           const intensity = w.totalInternalReflection ? 0.35 : w.intensity;
           ipInt[intIdx + 0] = intensity;
@@ -1479,7 +1498,7 @@ export default function PrismThreeScene({
       // Update Spectrum Ribbon Geometry
       const spPos = spectrumRibbonGeo.attributes.position.array as Float32Array;
       const spInt = spectrumRibbonGeo.attributes.aIntensity.array as Float32Array;
-      const bandLength = 22.0;
+      const bandLength = Math.max(3, camera.right - path.exitPoint[0] + .2);
 
       for (let i = 0; i < 7; i++) {
         const w = solverRes.wavelengths[i];
@@ -1497,8 +1516,8 @@ export default function PrismThreeScene({
           const nx = perpX / perpLen;
           const ny = perpY / perpLen;
 
-          const w0 = Math.max(0.04, w.width * 0.45);
-          const w1 = w0 * 3.5;
+          const w0 = .008;
+          const w1 = bandLength * .034;
 
           const farX = p2[0] + ed[0] * bandLength;
           const farY = p2[1] + ed[1] * bandLength;
@@ -1575,27 +1594,21 @@ export default function PrismThreeScene({
 
       // Section E: Update Debug Optics HUD if active
       if (debugOverlayEl) {
-        const redW = solverRes.wavelengths[0];
-        const vioW = solverRes.wavelengths[6];
-        const isTirActive = solverRes.wavelengths.some((w) => w.totalInternalReflection);
-        debugOverlayEl.innerHTML = `
-          <div style="font-weight: 700; color: #fff; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center;">
-            <span>PRISM OPTICS HUD</span>
-            ${
-              isTirActive
-                ? '<span style="background: #ff3b4e; color: #fff; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800;">TIR ACTIVE</span>'
-                : '<span style="background: #4be38a; color: #05030a; font-size: 9px; padding: 2px 6px; border-radius: 4px; font-weight: 800;">TRANSMITTING</span>'
-            }
-          </div>
-          <div>Tier / Glass: <b>${currentTier.toUpperCase()} / ${currentGlass.toUpperCase()}</b></div>
-          <div>DPR: <b>${currentDpr.toFixed(2)}</b> | Work: <b>${perfStats.mainThreadWorkMs} ms</b></div>
-          <div>Entry Face: <b>${solverRes.missed ? "MISSED" : `Face ${solverRes.entryFaceIndex}`}</b></div>
-          <div>P1: <b>[${solverRes.entryPoint.map((v) => v.toFixed(2)).join(", ")}]</b></div>
-          <div>P2: <b>[${solverRes.wavelengths[3]?.p2.map((v) => v.toFixed(2)).join(", ")}]</b></div>
-          <div>Red (650nm) Dev: <b>${redW ? redW.deviationDeg.toFixed(1) + "°" : "N/A"}</b></div>
-          <div>Violet (420nm) Dev: <b>${vioW ? vioW.deviationDeg.toFixed(1) + "°" : "N/A"}</b></div>
-          <div>Spread: <b>${redW && vioW ? Math.abs(vioW.deviationDeg - redW.deviationDeg).toFixed(2) + "°" : "N/A"}</b></div>
-        `;
+        debugOverlayEl.textContent = `R1a fixed LightPath · ${currentGlass} · ${perfStats.fps} FPS · Yaw: ${displayedYawDeg.toFixed(1)}° [${PRISM_YAW_MIN_DEG}° .. ${PRISM_YAW_MAX_DEG}°]`;
+      }
+
+      // Expose window.__PRISM_STATE__ ONLY in debug/test mode
+      const isTestOrDebug = isDebugOptics || (typeof window !== "undefined" && (
+        window.location.search.includes("debug") ||
+        window.location.search.includes("test") ||
+        Boolean((navigator as unknown as { webdriver?: boolean }).webdriver)
+      ));
+      if (isTestOrDebug && typeof window !== "undefined") {
+        (window as unknown as { __PRISM_STATE__?: { yawDeg: number; minDeg: number; maxDeg: number } }).__PRISM_STATE__ = {
+          yawDeg: Math.round(displayedYawDeg * 100) / 100,
+          minDeg: PRISM_YAW_MIN_DEG,
+          maxDeg: PRISM_YAW_MAX_DEG,
+        };
       }
 
       // Floor reflections
@@ -1605,10 +1618,26 @@ export default function PrismThreeScene({
       reflMesh.position.x = prismGroup.position.x + 0.08;
       floorPoolMesh.position.x = prismGroup.position.x;
 
-      renderer.render(scene, camera);
+      if (!firstFramePainted && posterTexture.image?.complete) {
+        scene.background = posterTexture;
+        const visibility = scene.children.map(child => child.visible);
+        scene.children.forEach(child => { child.visible = false; });
+        renderer.toneMapping = THREE.NoToneMapping;
+        renderer.render(scene, camera);
+        scene.children.forEach((child, i) => { child.visible = visibility[i]; });
+        scene.background = null;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        firstFramePainted = true;
+      } else {
+        renderer.render(scene, camera);
+      }
 
       const workTimeMs = performance.now() - renderWorkStart;
       workTimesBuffer.push(workTimeMs);
+      if (!readyDispatched && shadersReady) {
+        consecutiveUnderBudgetFrames = workTimeMs <= frameDuration ? consecutiveUnderBudgetFrames + 1 : 0;
+        if (consecutiveUnderBudgetFrames >= 3) { readyDispatched = true; onReadyRef.current?.(); }
+      }
     };
 
     animationFrameId = requestAnimationFrame(render);
@@ -1669,6 +1698,7 @@ export default function PrismThreeScene({
       apexFlare.material.dispose();
       cubeRenderTarget.dispose();
       cubeTexture.dispose();
+      posterTexture.dispose();
 
       renderer.dispose();
       if ((window as unknown as { __PRISM_RENDERER__?: unknown }).__PRISM_RENDERER__ === renderer) {
@@ -1676,6 +1706,9 @@ export default function PrismThreeScene({
       }
       if ((window as unknown as { __PRISM_PERF__?: unknown }).__PRISM_PERF__) {
         (window as unknown as { __PRISM_PERF__?: unknown }).__PRISM_PERF__ = null;
+      }
+      if ((window as unknown as { __PRISM_STATE__?: unknown }).__PRISM_STATE__) {
+        (window as unknown as { __PRISM_STATE__?: unknown }).__PRISM_STATE__ = null;
       }
     };
   }, []);

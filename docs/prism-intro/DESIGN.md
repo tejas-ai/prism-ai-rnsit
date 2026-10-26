@@ -286,4 +286,37 @@ R0 package verification on 26 October: capture script syntax valid; manifest con
 
 **Phase 3 (optics physics):** physical Snell/Sellmeier dispersion, TIR internal bounces, dynamic ribbons uploader.
 
-**Phase 4 (pointer light source):** pointer/touch drives the emitter through the existing LightPath parameters, with accessible fallbacks and performance verification.
+## 13. Yaw Limits & Rotation Boundaries (Fitted from 1917×797 Capture Evidence)
+
+### Single Source of Truth
+- **Module**: [`src/prismRotation.ts`](file:///d:/club%20website%20antigravity/src/prismRotation.ts)
+- **Constants**:
+  - `PRISM_YAW_MIN_DEG = -67.0` (fitted from Photo 2, rounded to 0.5°)
+  - `PRISM_YAW_MAX_DEG = 72.5` (fitted from Photo 1, rounded to 0.5°)
+  - `PRISM_YAW_REST_DEG = 14.0` (approved R0 composition rest pose)
+  - `PRISM_PITCH_DEG = 0.0` (locked to rest value)
+  - `PRISM_ROLL_DEG = 0.0` (locked to rest value)
+  - `DEG_PER_PIXEL = 0.35`
+  - `SOFT_APPROACH_DEG = 8.0`
+
+### Coordinate System & Sign Convention
+- **Coordinate System**: Three.js right-handed Cartesian (X: right, Y: up, Z: toward camera/viewer).
+- **Yaw Axis**: Three.js rotation around `+Y` (vertical axis).
+- **0° = Face-on**: Front triangular cross-section is parallel to the camera view plane, apex pointing up.
+- **Positive Yaw (`+yaw`)**: Counter-clockwise when viewed from above (+Y).
+  - Front triangular face moves toward `+X` (screen right).
+  - Right base corner swings away from the viewer toward `-Z` (**FARTHER** from camera, fitted at **`+72.5°`** in Photo 1, residual RMSE 0.48 px).
+- **Negative Yaw (`-yaw`)**: Clockwise when viewed from above (+Y).
+  - Front triangular face moves toward `-X` (screen left).
+  - Right base corner swings toward the viewer toward `+Z` (**NEARER** to camera, fitted at **`-67.0°`** in Photo 2, residual RMSE 0.61 px).
+- **Allowed Window**: `[-67.0°, +72.5°]` (139.5° wide window passing through 0° face-on; not the 220° window through the back view).
+- **Rest Yaw**: `+14.0°` (comfortably positioned within the allowed window).
+
+### Target Clamping & Kinematics
+1. **Target Clamped Directly**: The scalar target yaw state is clamped immediately via `setYaw(next) = clamp(next, MIN, MAX)`. No raw drag accumulates beyond the boundaries, guaranteeing zero dead zone when reversing direction.
+2. **Immediate Turnaround Response**: Dragging back from a limit responds on the very next input frame.
+3. **Soft Approach**: Within the last 8° approaching either limit, a cubic smoothstep rubber-band ease decelerates input velocity into the limit.
+4. **Velocity Cap**: Angular velocity is capped so a rapid flick cannot traverse the entire 139.5° window in under 400 ms.
+5. **Inertia Zeroing**: When inertia reaches either limit, the velocity component pushing into the limit is zeroed immediately without bounce.
+6. **Limit Feedback**: While pushing into a boundary, rim lines brighten by up to 10% over 120 ms, and `navigator.vibrate(5)` fires once on touch devices (feature-detected, skipped under reduced motion).
+
