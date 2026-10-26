@@ -1,10 +1,14 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import v8 from "node:v8";
 import vm from "node:vm";
 import {
   solvePrismOptics,
+  calculateSellmeierIndex,
   calculateCauchyIndex,
+  wavelengthToRGBHex,
+  HELIUM_D_WAVELENGTH_NM,
   schlickFresnel,
   DEFAULT_WAVELENGTHS,
 } from "../src/prismOptics.ts";
@@ -156,6 +160,99 @@ describe("PRISM AI Physical Optics Solver (prismOptics.ts)", () => {
     assert.ok(
       diff < 65536,
       `Expected heap to remain flat after 10,000 solves, growth was ${diff} bytes`
+    );
+  });
+
+  it("verifies Sellmeier N-BK7 refractive index n_d at 587.6 nm = 1.5168 within 1e-4", () => {
+    const nd = calculateSellmeierIndex(HELIUM_D_WAVELENGTH_NM, 1.0);
+    const expected = 1.5168;
+    const diff = Math.abs(nd - expected);
+    assert.ok(
+      diff <= 1e-4,
+      `Expected n_d at 587.6 nm to be 1.5168 within 1e-4, got ${nd} (diff: ${diff})`
+    );
+  });
+
+  it("verifies violet cuts out before red under Total Internal Reflection (TIR ordering)", () => {
+    // Under rising beam configuration, as yaw increases towards TIR threshold,
+    // violet (higher index) reaches the critical angle and undergoes TIR before red.
+    const pivotY = 0.870;
+    const geom = { side: 2.0, depth: 0.80 };
+    const pitchRad = (8.5 * Math.PI) / 180;
+    const beam = {
+      origin: [-5.4, 0.056, 0.133],
+      direction: [Math.cos(pitchRad), Math.sin(pitchRad), 0],
+      width: 0.055,
+    };
+
+    let violetCutoutYaw = null;
+    let redCutoutYaw = null;
+
+    for (let yaw = 10.0; yaw <= 35.0; yaw += 0.25) {
+      const yRad = (yaw * Math.PI) / 180;
+      const m = [
+        Math.cos(yRad), 0, -Math.sin(yRad), 0,
+        0, 1, 0, 0,
+        Math.sin(yRad), 0, Math.cos(yRad), 0,
+        0, pivotY, 0, 1,
+      ];
+      const res = solvePrismOptics(m, geom, beam, [650, 420], 5.0);
+      if (!res.missed) {
+        if (res.wavelengths[1].totalInternalReflection && violetCutoutYaw === null) {
+          violetCutoutYaw = yaw;
+        }
+        if (res.wavelengths[0].totalInternalReflection && redCutoutYaw === null) {
+          redCutoutYaw = yaw;
+        }
+      }
+    }
+
+    assert.ok(violetCutoutYaw !== null, "Violet must encounter TIR as yaw increases");
+    assert.ok(redCutoutYaw !== null, "Red must encounter TIR at higher yaw than violet");
+    assert.ok(
+      violetCutoutYaw < redCutoutYaw,
+      `Violet TIR cutoff (${violetCutoutYaw}°) must precede red TIR cutoff (${redCutoutYaw}°)`
+    );
+  });
+
+  it("verifies Wyman-Sloan-Shirley fit maps wavelengths to accurate spectral hex codes", () => {
+    const red = wavelengthToRGBHex(650);
+    const orange = wavelengthToRGBHex(600);
+    const yellow = wavelengthToRGBHex(575);
+    const green = wavelengthToRGBHex(530);
+    const cyan = wavelengthToRGBHex(490);
+    const blue = wavelengthToRGBHex(460);
+    const violet = wavelengthToRGBHex(420);
+
+    assert.match(red, /^#[0-9a-f]{6}$/i);
+    assert.match(violet, /^#[0-9a-f]{6}$/i);
+
+    // Red has dominant red channel
+    assert.ok(parseInt(red.slice(1, 3), 16) > 200, "Red channel must be dominant for 650nm");
+    // Green has dominant green channel
+    assert.ok(parseInt(green.slice(3, 5), 16) > 200, "Green channel must be dominant for 530nm");
+    // Blue/violet has dominant blue channel
+    assert.ok(parseInt(blue.slice(5, 7), 16) > 200, "Blue channel must be dominant for 460nm");
+    assert.ok(parseInt(violet.slice(5, 7), 16) > 200, "Blue/violet channel must be dominant for 420nm");
+  });
+
+  it("regression test: verifies src/prismLightPath.ts contains zero hardcoded coordinates", () => {
+    const content = fs.readFileSync("src/prismLightPath.ts", "utf8");
+    assert.ok(
+      !content.includes("-.121"),
+      "src/prismLightPath.ts must not contain hardcoded entry y coord -.121"
+    );
+    assert.ok(
+      !content.includes("-.242"),
+      "src/prismLightPath.ts must not contain hardcoded exit y coord -.242"
+    );
+    assert.ok(
+      !content.includes(".23"),
+      "src/prismLightPath.ts must not contain hardcoded z coord .23"
+    );
+    assert.ok(
+      content.includes("solvePrismOptics"),
+      "src/prismLightPath.ts must invoke solvePrismOptics directly"
     );
   });
 });

@@ -1,34 +1,107 @@
-/** R1a art-directed geometry. Phase 3 can replace this provider without changing uploaders. */
+/**
+ * PRISM AI — LightPath Provider
+ * Synchronously solves physical optics (Sellmeier dispersion, vector Snell's law,
+ * Schlick Fresnel, Total Internal Reflection) to drive all scene illumination.
+ */
+import {
+  solvePrismOptics,
+  wavelengthToRGBHex,
+  DEFAULT_WAVELENGTHS,
+  DEFAULT_ARTISTIC_GAIN,
+} from "./prismOptics";
+
 export type Point3 = [number, number, number];
-export interface LightBand { origin: Point3; direction: Point3; width: number; intensity: number; color: string }
-export interface LightPath { entryPoint: Point3; exitPoint: Point3; bands: [LightBand, LightBand, LightBand, LightBand, LightBand, LightBand, LightBand] }
+
+export interface LightBand {
+  origin: Point3;
+  direction: Point3;
+  width: number;
+  intensity: number;
+  color: string;
+  totalInternalReflection: boolean;
+  floorHit: boolean;
+  floorPoint: Point3;
+  deviationDeg: number;
+}
+
+export interface LightPath {
+  missed: boolean;
+  entryFaceIndex: number;
+  entryPoint: Point3;
+  exitPoint: Point3;
+  bands: [LightBand, LightBand, LightBand, LightBand, LightBand, LightBand, LightBand];
+  reflectedRay: {
+    origin: Point3;
+    direction: Point3;
+    intensity: number;
+  };
+}
+
 export interface LightSceneState {
   matrix: ArrayLike<number>;
   emitter: { position: Point3; direction: Point3 };
   portrait: boolean;
+  artisticGain?: number;
 }
-export const SPECTRUM = ['#FF3B4E', '#FF8A3D', '#FFD84A', '#4BE38A', '#35C9FF', '#4F6BFF', '#A957FF'] as const;
-function transform(p: Point3, m: ArrayLike<number>): Point3 {
-  return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12], m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13], m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
-}
+
+export const SPECTRUM = [
+  "#ff0000", // 650nm Red
+  "#ff1100", // 600nm Orange
+  "#ffa800", // 575nm Yellow
+  "#00ff00", // 530nm Green
+  "#00dbff", // 490nm Cyan
+  "#0000ff", // 460nm Blue
+  "#2d00ff", // 420nm Violet
+] as const;
+
 export function getLightPath(state: LightSceneState): LightPath {
-  // Lateral face planes of equilateral prism at mid-depth (z = 0):
-  // Left face: x = y / sqrt(3) - 0.5
-  // Right face: x = 0.5 - y / sqrt(3)
-  const yEntry = -0.121;
-  const xEntry = yEntry / Math.sqrt(3) - 0.5; // ~ -0.56986
-  const yExit = -0.242;
-  const xExit = 0.5 - yExit / Math.sqrt(3);  // ~ +0.63972
+  const solverRes = solvePrismOptics(
+    state.matrix,
+    { side: 2.0, depth: 0.80 },
+    {
+      origin: state.emitter.position,
+      direction: state.emitter.direction,
+      width: 0.055,
+    },
+    DEFAULT_WAVELENGTHS,
+    state.artisticGain ?? DEFAULT_ARTISTIC_GAIN
+  );
 
-  // Transform mid-depth face contact points (z = 0) to world space
-  const entryPoint = transform([xEntry, yEntry, 0], state.matrix);
-  const exitPoint = transform([xExit, yExit, 0], state.matrix);
+  const bands = solverRes.wavelengths.map((w) => {
+    return {
+      origin: [w.p2[0], w.p2[1], w.p2[2]] as Point3,
+      direction: [w.exitDir[0], w.exitDir[1], w.exitDir[2]] as Point3,
+      width: w.width,
+      intensity: w.intensity,
+      color: wavelengthToRGBHex(w.wavelengthNm),
+      totalInternalReflection: w.totalInternalReflection,
+      floorHit: w.floorHit,
+      floorPoint: [w.floorPoint[0], w.floorPoint[1], w.floorPoint[2]] as Point3,
+      deviationDeg: w.deviationDeg,
+    };
+  }) as LightPath["bands"];
 
-  const incidentAngle = Math.atan2(state.emitter.direction[1], state.emitter.direction[0]);
-  const angle = Math.max(-.35, Math.min(.1, incidentAngle));
-  const bands = SPECTRUM.map((color, i) => {
-    const a = angle - (state.portrait ? .04 : .015) - i * .045;
-    return { origin: exitPoint, direction: [Math.cos(a), Math.sin(a), 0] as Point3, width: .065, intensity: .83, color };
-  }) as LightPath['bands'];
-  return { entryPoint, exitPoint, bands };
+  const midP2 = solverRes.wavelengths[3]?.p2 ?? solverRes.entryPoint;
+  const exitPoint: Point3 = [midP2[0], midP2[1], midP2[2]];
+
+  return {
+    missed: solverRes.missed,
+    entryFaceIndex: solverRes.entryFaceIndex,
+    entryPoint: [solverRes.entryPoint[0], solverRes.entryPoint[1], solverRes.entryPoint[2]],
+    exitPoint,
+    reflectedRay: {
+      origin: [
+        solverRes.reflectedRay.origin[0],
+        solverRes.reflectedRay.origin[1],
+        solverRes.reflectedRay.origin[2],
+      ],
+      direction: [
+        solverRes.reflectedRay.direction[0],
+        solverRes.reflectedRay.direction[1],
+        solverRes.reflectedRay.direction[2],
+      ],
+      intensity: solverRes.reflectedRay.intensity,
+    },
+    bands,
+  };
 }

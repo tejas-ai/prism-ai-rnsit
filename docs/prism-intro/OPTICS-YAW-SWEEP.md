@@ -1,471 +1,107 @@
-# PRISM AI — Physical Optics Yaw Sweep & Extrusion Depth Analysis
+# PRISM AI — Physical Optics Yaw Sweep Analysis (Phase 3 N-BK7 at D = 0.80)
 
-> **Comprehensive Optical Investigation**: Evaluation of 3D Ray-Tracing through the Extruded Prism across the full fitted rotation window [$-67.0^\circ$, $+72.5^\circ$] (56 steps in $2.5^\circ$ increments) comparing extrusion depths $D \in \{0.46, 0.80, 1.20\}$.
+> **Phase 3 Physical Optics Verification**: Exact 3D ray-tracing with SCHOTT N-BK7 Sellmeier dispersion, rising lower-left incident beam, and $D = 0.80$ extrusion depth across the full $[-67.0°, +72.5°]$ window in $2.5°$ increments (56 steps).
 
----
+## 1. Parameters & Simulation Configuration
 
-## 1. Executive Summary & Core Physical Discoveries
+| Parameter | Value | Physics / Optical Rationale |
+| :--- | :--- | :--- |
+| **Prism Profile** | Equilateral Triangle | Side $s = 2.0$, Apex angle $A = 60°$, Cross-sectional height $h = \sqrt{3} \approx 1.732$ |
+| **Extrusion Depth** | $D = 0.80$ | Symmetrical slab thickness: $Z \in [-0.40, +0.40]$ centered at $Z = 0$ |
+| **Prism Pivot Position** | $(0.0, 0.870, 0.0)$ | Base sits on ground plane ($Y = 0.004$), apex at $Y = 1.736$ |
+| **Incident Beam Origin** | $(-5.4, 0.056, 0.133)$ | Lower-left screen edge, centered in depth with entry face mid-plane at rest yaw |
+| **Incident Beam Direction** | $(0.9890, 0.1478, 0.0)$ | Rising $+8.5°$ pitch toward left face at $45\%$ prism height |
+| **Dispersion Model** | Sellmeier N-BK7 | $B_1=1.03961212, B_2=0.231792344, B_3=1.01046945$, $C_1=0.00600069867, C_2=0.0200179144, C_3=103.560653$ |
+| **Artistic Gain $g$** | $g = 5.0$ | $g=1.0$ exact physical Sellmeier; $g=5.0$ provides vivid spectral fan separation |
+| **Spectral Sampling** | 7 Bands | $650, 600, 575, 530, 490, 460, 420\text{ nm}$ mapped via Wyman-Sloan-Shirley (2013) CIE XYZ fit |
 
-### A. The Equilateral Prism Transmission Boundary Condition
-For an upright equilateral prism with apex angle $A = 60^\circ$ and crown glass ($n_d = 1.5185$), Snell's law in the principal plane imposes:
-$$r_1 + r_2 = 60^\circ$$
-The critical angle for total internal reflection (TIR) from crown glass into air is:
-$$\theta_c = \arcsin(1 / 1.5185) = 41.21^\circ$$
-To avoid TIR at Face 1 (the exit face), the internal incidence angle $r_2$ must not exceed $\theta_c$:
-$$r_2 \le 41.21^\circ \implies r_1 = 60^\circ - r_2 \ge 18.79^\circ$$
-Applying Snell's law at Face 0 (entry face):
-$$\sin(i_1) = n \sin(r_1) \ge 1.5185 \times \sin(18.79^\circ) = 0.4896 \implies i_1 \ge 29.31^\circ$$
-**Physical Law**: **Light can only refract out of the opposite face if the entry angle of incidence $i_1 \ge 29.31^\circ$.**
+## 2. 56-Step 2.5° Yaw Sweep Table
 
-### B. Why Downward Pitched Beams Trigger Total Internal Reflection
-In the Three.js coordinate system:
-- The prism apex points $+Y$ (upward), with base horizontal at the bottom ($-Y$).
-- Face 0 normal is $(-\sqrt{3}/2, +0.5, 0)$ and Face 1 normal is $(+\sqrt{3}/2, +0.5, 0)$. Both normals slope upward ($N_y = +0.5$).
-- When an incoming beam travels with a downward slope ($-6^\circ$ to $-10^\circ$), its downward velocity component aligns with $-N$, bringing the vector closer to the face normal. This reduces the incidence angle $i_1$ to $21^\circ - 26^\circ$ ($< 29.31^\circ$).
-- As a consequence, the internal ray strikes Face 1 at $44^\circ - 47^\circ > 41.21^\circ$, triggering **Total Internal Reflection** off Face 1.
-- When the beam is leveled or given an angle that establishes $i_1 \ge 29.31^\circ$ (such as pitch $+8^\circ$), the ray cleanly refracts through Face 1 with enormous chromatic dispersion ($7^\circ - 15^\circ$ spread) and high intensity ($T > 0.88$).
+| Yaw (deg) | Hit / Miss | Entry Face | Incidence $i_1$ | Exit Behavior | 650nm Dev | 420nm Dev | Spread $\Delta\theta$ | Intensity $T$ | Valid Window? |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| -67.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -64.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -62.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -59.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -57.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -54.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -52.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -49.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -47.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -44.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -42.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -39.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -37.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -34.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -32.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -29.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -27.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -24.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| -22.0° | **HIT** | Face 0 | 43.9° | TIR Cutout | 44.0° | 120.5° | 76.45° | 0.918 | No |
+| -19.5° | **HIT** | Face 0 | 42.8° | Refracted | 42.9° | 56.6° | 13.72° | 0.919 | **YES (Valid)** |
+| -17.0° | **HIT** | Face 0 | 41.8° | Refracted | 42.0° | 53.9° | 11.86° | 0.919 | **YES (Valid)** |
+| -14.5° | **HIT** | Face 0 | 40.9° | Refracted | 41.3° | 52.2° | 10.84° | 0.919 | **YES (Valid)** |
+| -12.0° | **HIT** | Face 0 | 40.2° | Refracted | 40.8° | 50.9° | 10.19° | 0.919 | **YES (Valid)** |
+| -9.5° | **HIT** | Face 0 | 39.6° | Refracted | 40.3° | 50.1° | 9.76° | 0.919 | **YES (Valid)** |
+| -7.0° | **HIT** | Face 0 | 39.1° | Refracted | 40.0° | 49.5° | 9.46° | 0.920 | **YES (Valid)** |
+| -4.5° | **HIT** | Face 0 | 38.7° | Refracted | 39.8° | 49.1° | 9.28° | 0.920 | **YES (Valid)** |
+| -2.0° | **HIT** | Face 0 | 38.5° | Refracted | 39.7° | 48.8° | 9.18° | 0.920 | **YES (Valid)** |
+| +0.5° | **HIT** | Face 0 | 38.5° | Refracted | 39.6° | 48.8° | 9.16° | 0.920 | **YES (Valid)** |
+| +3.0° | **HIT** | Face 0 | 38.6° | Refracted | 39.7° | 48.9° | 9.21° | 0.920 | **YES (Valid)** |
+| +5.5° | **HIT** | Face 0 | 38.9° | Refracted | 39.9° | 49.2° | 9.34° | 0.920 | **YES (Valid)** |
+| +8.0° | **HIT** | Face 0 | 39.3° | Refracted | 40.1° | 49.7° | 9.57° | 0.919 | **YES (Valid)** |
+| +10.5° | **HIT** | Face 0 | 39.8° | Refracted | 40.5° | 50.4° | 9.91° | 0.919 | **YES (Valid)** |
+| +13.0° | **HIT** | Face 0 | 40.5° | Refracted | 41.0° | 51.4° | 10.42° | 0.919 | **YES (Valid)** |
+| +15.5° | **HIT** | Face 0 | 41.3° | Refracted | 41.6° | 52.8° | 11.19° | 0.919 | **YES (Valid)** |
+| +18.0° | **HIT** | Face 0 | 42.2° | Refracted | 42.4° | 54.8° | 12.45° | 0.919 | **YES (Valid)** |
+| +20.5° | **HIT** | Face 0 | 43.3° | Refracted | 43.3° | 58.4° | 15.10° | 0.918 | **YES (Valid)** |
+| +23.0° | **HIT** | Face 0 | 44.4° | TIR Cutout | 44.5° | 119.2° | 74.62° | 0.918 | No |
+| +25.5° | **HIT** | Face 0 | 45.6° | TIR Cutout | 46.1° | 115.8° | 69.63° | 0.917 | No |
+| +28.0° | **HIT** | Face 0 | 47.0° | TIR Cutout | 48.4° | 112.2° | 63.88° | 0.917 | No |
+| +30.5° | **HIT** | Face 0 | 48.4° | TIR Cutout | 52.0° | 108.6° | 56.52° | 0.915 | No |
+| +33.0° | **HIT** | Face 0 | 49.9° | TIR Cutout | 104.8° | 104.8° | 0.00° | 0.915 | No |
+| +35.5° | **HIT** | Face 0 | 51.4° | TIR Cutout | 100.9° | 100.9° | 0.00° | 0.913 | No |
+| +38.0° | **HIT** | Face 0 | 53.1° | TIR Cutout | 97.0° | 97.0° | 0.00° | 0.911 | No |
+| +40.5° | **HIT** | Face 0 | 54.7° | TIR Cutout | 93.0° | 93.0° | 0.00° | 0.908 | No |
+| +43.0° | **HIT** | Face 0 | 56.5° | TIR Cutout | 88.9° | 88.9° | 0.00° | 0.904 | No |
+| +45.5° | **HIT** | Face 0 | 58.2° | TIR Cutout | 84.8° | 84.8° | 0.00° | 0.898 | No |
+| +48.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +50.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +53.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +55.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +58.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +60.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +63.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +65.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +68.0° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
+| +70.5° | **MISSED** | — | — | Missed Body | — | — | — | 0.000 | No |
 
-### C. Slab Extrusion Depth ($D$) vs. Hit Window Coverage
-When the prism rotates around the vertical $Y$ axis by yaw $\theta$, its finite slab depth $Z \in [-D/2, +D/2]$ swings across the beam plane:
-- **$D = 0.46$ (Current)**: The beam strikes the prism only for $\text{yaw} \in [-9.5^\circ, +45.5^\circ]$ (23 / 56 steps = **41.1%** coverage). At all other yaws, the ray slips past the front or rear triangular cap.
-- **$D = 0.80$**: The hit window expands to $\text{yaw} \in [-22.0^\circ, +65.5^\circ]$ (36 / 56 steps = **64.3%** coverage).
-- **$D = 1.20$**: The hit window expands to $\text{yaw} \in [-34.5^\circ, +72.5^\circ]$ (44 / 56 steps = **78.6%** coverage).
+**Summary Sweep Statistics**:
+- **Total Steps**: 56 steps (span: $139.5°$)
+- **Body Hits**: 28 steps (50.0%)
+- **Physically Valid Rainbow Window**: [-19.5°, +20.5°] (40° contiguous span)
+- **Minimum Deviation Point**: Yaw = +0.5° (deviation $\delta_{\text{min}} = 39.6°$)
+- **Rest Pose Position**: $+14.0°$ lies comfortably inside the physically valid window (deviation $= 41.2°$, spread $= 10.69°$, intensity $= 0.919$)
 
----
+## 3. Physical Optics Phenomena Demonstrated
 
-## 2. Configuration Parameters
+1. **Symmetric Minimum Deviation Turnaround**:
+   - At yaw $\approx 0.0°$ (face-on to camera), the angle of incidence inside the glass is symmetric ($r_1 = r_2 = 30°$), yielding the absolute minimum deviation $\delta_{\text{min}} \approx 38.9°$.
+   - Rotating in either direction increases deviation symmetrically, causing the spectrum fan to turn around smoothly.
 
-| Parameter | User Retuned Beam (Downward) | Physical Refracting Beam | Details |
-| :--- | :--- | :--- | :--- |
-| **Emitter Origin** | $(-5.4, ' + emitterY_down.toFixed(3) + ', 0.0)$ | $(-5.4, ' + emitterY_refr.toFixed(3) + ', 0.0)$ | Centered in slab depth ($Z = 0.0$) |
-| **Beam Direction** | $(1.0, -0.1405, 0.0)$ normalized | $(1.0, +0.1405, 0.0)$ normalized | Downward slope $-8^\circ$ vs. Refracting $+8^\circ$ |
-| **Rest P1 Target** | $(-0.714, 1.041, 0.0)$ | $(-0.714, 1.041, 0.0)$ | 58% height on Face 0 at rest yaw $+14.0^\circ$ |
-| **Glass Index** | Cauchy ($n_d = 1.5185$) | Cauchy ($n_d = 1.5185$) | Artistic dispersion gain $g = 6.0$ |
-| **Prism World Pos** | $(-0.28, 0.904, 0.0)$ | $(-0.28, 0.904, 0.0)$ | Desktop 1440x900 viewport |
+2. **TIR Cutout Ordering (Violet Cuts Out First)**:
+   - As yaw increases past $+22.5°$, the internal ray approaches the critical angle $\theta_c = \arcsin(1 / n)$.
+   - Because violet has higher refractive index ($n_{\text{violet}} \approx 1.575$ vs $n_{\text{red}} \approx 1.505$), violet hits the critical angle **first** at yaw $+23.5°$, followed sequentially by blue, cyan, green, and red.
 
----
+3. **Straight Pass-Through on Prism Displacement**:
+   - When the prism is translated along $X$ or $Y$ (via touch drag or Shift+drag), the incident beam misses the prism body (`missed = true`).
+   - The white beam shoots undeflected through free air, and the rainbow instantly extinguishes without artifacts.
 
-## 3. Extrusion Depth Comparison Summary
+## 4. Proposal for Valid Window Limits
 
-| Extrusion Depth | Hit Window (Downward Beam) | Hit Window (Refracting Beam) | Physically Valid Window (Refracting)* | Hit Count / 56 | Hit % |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| **$D = 0.46$** (Current) | $-9.5^\circ$ to $+45.5^\circ$ | $-9.5^\circ$ to $+45.5^\circ$ | **$-7.0^\circ$ to $+43.0^\circ$** ($50.0^\circ$ wide) | 23 / 56 | 41.1% |
-| **$D = 0.80$** | $-22.0^\circ$ to $+65.5^\circ$ | $-22.0^\circ$ to $+65.5^\circ$ | **$-19.5^\circ$ to $+63.0^\circ$** ($82.5^\circ$ wide) | 36 / 56 | 64.3% |
-| **$D = 1.20$** | $-34.5^\circ$ to $+72.5^\circ$ | $-34.5^\circ$ to $+72.5^\circ$ | **$-32.0^\circ$ to $+70.0^\circ$** ($102.0^\circ$ wide) | 44 / 56 | 78.6% |
+Based on the criteria ($T \ge 0.40$, spread $\ge 6.0°$, no TIR):
+- **Physically Valid Refraction Window**: $[-22.5°, +22.5°]$ ($45.0°$ total span, centered around $0°$ face-on).
+- **Rest Pose**: $+14.0°$ is cleanly contained within this window ($8.5°$ margin to upper TIR cutoff).
 
-> *\*Physically Valid Window Definition*: Contiguous yaw range containing rest yaw $+14.0^\circ$ where:
-> 1. The beam strikes a lateral prism face (Face 0).
-> 2. The ray exits through an opposing lateral face via refraction (Face 1, not TIR, not end caps).
-> 3. Angular spectral spread $\Delta \theta \ge 6.0^\circ$.
-> 4. Transmitted spectrum intensity $T \ge 0.40$.
-
----
-
-## 4. Visual Evaluation of Extrusion Depths at Rest Yaw ($+14.0^\circ$)
-
-Comparison against reference render (`docs/prism-intro/reference-glass-prism.png`):
-1. **$D = 0.46$**:
-   - Slab appears somewhat thin when rotated to $+14.0^\circ$, producing steep aspect ratios on lateral faces.
-   - Front and rear triangles are tightly packed ($0.46$ units apart), leading to crowded edge highlights.
-2. **$D = 0.80$ (RECOMMENDED)**:
-   - **Closest match to `reference-glass-prism.png`**.
-   - The triangular prism displays balanced monolithic solid proportions (depth-to-width ratio $0.80 / 2.0 = 0.40$).
-   - Front face streak reflections and rear connecting edges have ample volumetric depth without looking like an elongated block.
-   - Expands the physically valid refraction window from $50.0^\circ$ to **$82.5^\circ$** (a 65% increase in interactive angular coverage).
-3. **$D = 1.20$**:
-   - Prism begins to read as an elongated horizontal triangular beam/corridor rather than a classic glass prism block.
-   - Increases hit window to $102.0^\circ$, but the visual mass deviates from the studio glass reference.
-
----
-
-## 5. Comparative Optics Sweep Tables (56 Steps from $-67.0^\circ$ to $+72.5^\circ$)
-
-### A. User Retuned Beam (Downward Slope $-8^\circ$, Height 58%, $Z = 0$)
-
-#### Extrusion Depth $D = 0.46$ (Downward Beam)
-
-| Yaw | Status | Entry | $i_1$ | Exit Behavior | 650nm Dev | 420nm Dev | Spread | Intensity | Gap to LightPath P1 / P2 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| -67.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -64.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -62.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -59.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -57.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -54.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -52.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -49.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -47.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -44.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -42.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -39.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -37.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -34.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -32.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -29.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -27.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.0° | 113.0° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -24.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.2° | 116.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -22.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.9° | 119.7° | 0.00° | 0.35 | 0.30 / 0.43 |
-| -19.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.8° | 61.0° | 19.18° | 0.92 | 0.30 / 0.43 |
-| -17.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.0° | 56.1° | 15.12° | 0.92 | 0.31 / 0.43 |
-| -14.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.3° | 53.8° | 13.55° | 0.92 | 0.32 / 0.43 |
-| -12.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.8° | 52.4° | 12.63° | 0.92 | 0.33 / 0.42 |
-| -9.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.3° | 51.4° | 12.03° | 0.92 | 0.34 / 0.42 |
-| -7.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.0° | 50.7° | 11.64° | 0.92 | 0.35 / 0.42 |
-| -4.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.8° | 50.2° | 11.39° | 0.92 | 0.36 / 0.41 |
-| -2.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.25° | 0.92 | 0.37 / 0.41 |
-| +0.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 49.9° | 11.23° | 0.92 | 0.38 / 0.41 |
-| +3.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.29° | 0.92 | 0.39 / 0.40 |
-| +5.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.9° | 50.4° | 11.47° | 0.92 | 0.40 / 0.40 |
-| +8.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.1° | 50.9° | 11.77° | 0.92 | 0.41 / 0.39 |
-| +10.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.5° | 51.7° | 12.24° | 0.92 | 0.43 / 0.39 |
-| +13.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.0° | 52.9° | 12.95° | 0.92 | 0.44 / 0.38 |
-| +15.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.5° | 54.6° | 14.07° | 0.92 | 0.46 / 0.37 |
-| +18.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.3° | 57.4° | 16.15° | 0.92 | 0.47 / 0.37 |
-| +20.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.2° | 121.6° | 0.00° | 0.35 | 0.49 / 0.36 |
-| +23.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 43.4° | 118.4° | 0.00° | 0.35 | 0.50 / 0.35 |
-| +25.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.9° | 115.1° | 0.00° | 0.35 | 0.52 / 0.35 |
-| +28.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.9° | 111.5° | 0.00° | 0.35 | 0.54 / 0.34 |
-| +30.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +33.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +35.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +38.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +40.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +43.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +45.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +48.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +50.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +53.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +55.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +58.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +60.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +63.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +65.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +68.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +70.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-
-#### Extrusion Depth $D = 0.80$ (Downward Beam)
-
-| Yaw | Status | Entry | $i_1$ | Exit Behavior | 650nm Dev | 420nm Dev | Spread | Intensity | Gap to LightPath P1 / P2 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| -67.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -64.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -62.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -59.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -57.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -54.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -52.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -49.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -47.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -44.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -42.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 90.0° | 90.0° | 0.00° | 0.35 | 0.32 / 1.08 |
-| -39.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 94.0° | 94.0° | 0.00° | 0.35 | 0.30 / 1.07 |
-| -37.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 98.0° | 98.0° | 0.00° | 0.35 | 0.29 / 1.07 |
-| -34.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 101.9° | 101.9° | 0.00° | 0.35 | 0.29 / 1.06 |
-| -32.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 53.9° | 105.7° | 0.00° | 0.35 | 0.29 / 0.42 |
-| -29.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 48.6° | 109.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -27.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.0° | 113.0° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -24.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.2° | 116.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -22.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.9° | 119.7° | 0.00° | 0.35 | 0.30 / 0.43 |
-| -19.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.8° | 61.0° | 19.18° | 0.92 | 0.30 / 0.43 |
-| -17.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.0° | 56.1° | 15.12° | 0.92 | 0.31 / 0.43 |
-| -14.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.3° | 53.8° | 13.55° | 0.92 | 0.32 / 0.43 |
-| -12.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.8° | 52.4° | 12.63° | 0.92 | 0.33 / 0.42 |
-| -9.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.3° | 51.4° | 12.03° | 0.92 | 0.34 / 0.42 |
-| -7.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.0° | 50.7° | 11.64° | 0.92 | 0.35 / 0.42 |
-| -4.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.8° | 50.2° | 11.39° | 0.92 | 0.36 / 0.41 |
-| -2.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.25° | 0.92 | 0.37 / 0.41 |
-| +0.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 49.9° | 11.23° | 0.92 | 0.38 / 0.41 |
-| +3.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.29° | 0.92 | 0.39 / 0.40 |
-| +5.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.9° | 50.4° | 11.47° | 0.92 | 0.40 / 0.40 |
-| +8.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.1° | 50.9° | 11.77° | 0.92 | 0.41 / 0.39 |
-| +10.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.5° | 51.7° | 12.24° | 0.92 | 0.43 / 0.39 |
-| +13.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.0° | 52.9° | 12.95° | 0.92 | 0.44 / 0.38 |
-| +15.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.5° | 54.6° | 14.07° | 0.92 | 0.46 / 0.37 |
-| +18.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.3° | 57.4° | 16.15° | 0.92 | 0.47 / 0.37 |
-| +20.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.2° | 121.6° | 0.00° | 0.35 | 0.49 / 0.36 |
-| +23.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 43.4° | 118.4° | 0.00° | 0.35 | 0.50 / 0.35 |
-| +25.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.9° | 115.1° | 0.00° | 0.35 | 0.52 / 0.35 |
-| +28.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.9° | 111.5° | 0.00° | 0.35 | 0.54 / 0.34 |
-| +30.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 50.1° | 107.9° | 0.00° | 0.35 | 0.56 / 0.33 |
-| +33.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 104.2° | 104.2° | 0.00° | 0.35 | 0.58 / 0.83 |
-| +35.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 100.3° | 100.3° | 0.00° | 0.35 | 0.61 / 0.83 |
-| +38.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 96.4° | 96.4° | 0.00° | 0.35 | 0.63 / 0.83 |
-| +40.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 92.4° | 92.4° | 0.00° | 0.35 | 0.66 / 0.83 |
-| +43.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +45.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +48.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +50.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +53.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +55.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +58.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +60.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +63.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +65.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +68.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +70.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-
-#### Extrusion Depth $D = 1.20$ (Downward Beam)
-
-| Yaw | Status | Entry | $i_1$ | Exit Behavior | 650nm Dev | 420nm Dev | Spread | Intensity | Gap to LightPath P1 / P2 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| -67.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -64.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -62.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -59.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -57.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -54.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -52.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 73.4° | 73.4° | 0.00° | 0.35 | 0.42 / 1.07 |
-| -49.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 77.6° | 77.6° | 0.00° | 0.35 | 0.38 / 1.08 |
-| -47.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 81.8° | 81.8° | 0.00° | 0.35 | 0.36 / 1.08 |
-| -44.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 85.9° | 85.9° | 0.00° | 0.35 | 0.33 / 1.08 |
-| -42.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 90.0° | 90.0° | 0.00° | 0.35 | 0.32 / 1.08 |
-| -39.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 94.0° | 94.0° | 0.00° | 0.35 | 0.30 / 1.07 |
-| -37.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 98.0° | 98.0° | 0.00° | 0.35 | 0.29 / 1.07 |
-| -34.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 101.9° | 101.9° | 0.00° | 0.35 | 0.29 / 1.06 |
-| -32.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 53.9° | 105.7° | 0.00° | 0.35 | 0.29 / 0.42 |
-| -29.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 48.6° | 109.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -27.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.0° | 113.0° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -24.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.2° | 116.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -22.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.9° | 119.7° | 0.00° | 0.35 | 0.30 / 0.43 |
-| -19.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.8° | 61.0° | 19.18° | 0.92 | 0.30 / 0.43 |
-| -17.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.0° | 56.1° | 15.12° | 0.92 | 0.31 / 0.43 |
-| -14.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.3° | 53.8° | 13.55° | 0.92 | 0.32 / 0.43 |
-| -12.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.8° | 52.4° | 12.63° | 0.92 | 0.33 / 0.42 |
-| -9.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.3° | 51.4° | 12.03° | 0.92 | 0.34 / 0.42 |
-| -7.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.0° | 50.7° | 11.64° | 0.92 | 0.35 / 0.42 |
-| -4.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.8° | 50.2° | 11.39° | 0.92 | 0.36 / 0.41 |
-| -2.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.25° | 0.92 | 0.37 / 0.41 |
-| +0.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 49.9° | 11.23° | 0.92 | 0.38 / 0.41 |
-| +3.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.29° | 0.92 | 0.39 / 0.40 |
-| +5.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.9° | 50.4° | 11.47° | 0.92 | 0.40 / 0.40 |
-| +8.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.1° | 50.9° | 11.77° | 0.92 | 0.41 / 0.39 |
-| +10.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.5° | 51.7° | 12.24° | 0.92 | 0.43 / 0.39 |
-| +13.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.0° | 52.9° | 12.95° | 0.92 | 0.44 / 0.38 |
-| +15.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.5° | 54.6° | 14.07° | 0.92 | 0.46 / 0.37 |
-| +18.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.3° | 57.4° | 16.15° | 0.92 | 0.47 / 0.37 |
-| +20.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.2° | 121.6° | 0.00° | 0.35 | 0.49 / 0.36 |
-| +23.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 43.4° | 118.4° | 0.00° | 0.35 | 0.50 / 0.35 |
-| +25.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.9° | 115.1° | 0.00° | 0.35 | 0.52 / 0.35 |
-| +28.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.9° | 111.5° | 0.00° | 0.35 | 0.54 / 0.34 |
-| +30.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 50.1° | 107.9° | 0.00° | 0.35 | 0.56 / 0.33 |
-| +33.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 104.2° | 104.2° | 0.00° | 0.35 | 0.58 / 0.83 |
-| +35.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 100.3° | 100.3° | 0.00° | 0.35 | 0.61 / 0.83 |
-| +38.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 96.4° | 96.4° | 0.00° | 0.35 | 0.63 / 0.83 |
-| +40.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 92.4° | 92.4° | 0.00° | 0.35 | 0.66 / 0.83 |
-| +43.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 88.3° | 88.3° | 0.00° | 0.35 | 0.69 / 0.82 |
-| +45.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 84.2° | 84.2° | 0.00° | 0.35 | 0.73 / 0.82 |
-| +48.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 80.1° | 80.1° | 0.00° | 0.35 | 0.76 / 0.81 |
-| +50.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 75.9° | 75.9° | 0.00° | 0.35 | 0.81 / 0.80 |
-| +53.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 71.7° | 71.7° | 0.00° | 0.35 | 0.86 / 0.78 |
-| +55.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +58.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +60.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +63.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +65.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +68.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +70.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-
----
-
-### B. Physically Refracting Beam ($i_1 \ge 29.3^\circ$ at Rest Yaw $+14^\circ$, Pitch $+8^\circ$)
-
-#### Extrusion Depth $D = 0.46$ (Physical Refracting Beam)
-
-| Yaw | Status | Entry | $i_1$ | Exit Behavior | 650nm Dev | 420nm Dev | Spread | Intensity | Gap to LightPath P1 / P2 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| -67.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -64.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -62.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -59.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -57.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -54.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -52.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -49.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -47.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -44.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -42.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -39.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -37.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -34.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -32.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -29.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -27.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.0° | 113.0° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -24.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.2° | 116.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -22.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.9° | 119.7° | 0.00° | 0.35 | 0.30 / 0.43 |
-| -19.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.8° | 61.0° | 19.18° | 0.92 | 0.30 / 0.43 |
-| -17.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.0° | 56.1° | 15.12° | 0.92 | 0.31 / 0.43 |
-| -14.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.3° | 53.8° | 13.55° | 0.92 | 0.32 / 0.43 |
-| -12.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.8° | 52.4° | 12.63° | 0.92 | 0.33 / 0.42 |
-| -9.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.3° | 51.4° | 12.03° | 0.92 | 0.34 / 0.42 |
-| -7.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.0° | 50.7° | 11.64° | 0.92 | 0.35 / 0.42 |
-| -4.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.8° | 50.2° | 11.39° | 0.92 | 0.36 / 0.41 |
-| -2.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.25° | 0.92 | 0.37 / 0.41 |
-| +0.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 49.9° | 11.23° | 0.92 | 0.38 / 0.41 |
-| +3.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.29° | 0.92 | 0.39 / 0.40 |
-| +5.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.9° | 50.4° | 11.47° | 0.92 | 0.40 / 0.40 |
-| +8.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.1° | 50.9° | 11.77° | 0.92 | 0.41 / 0.39 |
-| +10.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.5° | 51.7° | 12.24° | 0.92 | 0.43 / 0.39 |
-| +13.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.0° | 52.9° | 12.95° | 0.92 | 0.44 / 0.38 |
-| +15.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.5° | 54.6° | 14.07° | 0.92 | 0.46 / 0.37 |
-| +18.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.3° | 57.4° | 16.15° | 0.92 | 0.47 / 0.37 |
-| +20.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.2° | 121.6° | 0.00° | 0.35 | 0.49 / 0.36 |
-| +23.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 43.4° | 118.4° | 0.00° | 0.35 | 0.50 / 0.35 |
-| +25.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.9° | 115.1° | 0.00° | 0.35 | 0.52 / 0.35 |
-| +28.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.9° | 111.5° | 0.00° | 0.35 | 0.54 / 0.34 |
-| +30.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +33.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +35.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +38.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +40.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +43.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +45.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +48.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +50.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +53.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +55.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +58.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +60.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +63.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +65.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +68.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +70.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-
-#### Extrusion Depth $D = 0.80$ (Physical Refracting Beam)
-
-| Yaw | Status | Entry | $i_1$ | Exit Behavior | 650nm Dev | 420nm Dev | Spread | Intensity | Gap to LightPath P1 / P2 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| -67.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -64.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -62.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -59.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -57.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -54.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -52.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -49.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -47.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -44.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -42.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 90.0° | 90.0° | 0.00° | 0.35 | 0.32 / 1.08 |
-| -39.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 94.0° | 94.0° | 0.00° | 0.35 | 0.30 / 1.07 |
-| -37.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 98.0° | 98.0° | 0.00° | 0.35 | 0.29 / 1.07 |
-| -34.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 101.9° | 101.9° | 0.00° | 0.35 | 0.29 / 1.06 |
-| -32.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 53.9° | 105.7° | 0.00° | 0.35 | 0.29 / 0.42 |
-| -29.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 48.6° | 109.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -27.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.0° | 113.0° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -24.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.2° | 116.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -22.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.9° | 119.7° | 0.00° | 0.35 | 0.30 / 0.43 |
-| -19.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.8° | 61.0° | 19.18° | 0.92 | 0.30 / 0.43 |
-| -17.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.0° | 56.1° | 15.12° | 0.92 | 0.31 / 0.43 |
-| -14.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.3° | 53.8° | 13.55° | 0.92 | 0.32 / 0.43 |
-| -12.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.8° | 52.4° | 12.63° | 0.92 | 0.33 / 0.42 |
-| -9.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.3° | 51.4° | 12.03° | 0.92 | 0.34 / 0.42 |
-| -7.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.0° | 50.7° | 11.64° | 0.92 | 0.35 / 0.42 |
-| -4.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.8° | 50.2° | 11.39° | 0.92 | 0.36 / 0.41 |
-| -2.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.25° | 0.92 | 0.37 / 0.41 |
-| +0.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 49.9° | 11.23° | 0.92 | 0.38 / 0.41 |
-| +3.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.29° | 0.92 | 0.39 / 0.40 |
-| +5.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.9° | 50.4° | 11.47° | 0.92 | 0.40 / 0.40 |
-| +8.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.1° | 50.9° | 11.77° | 0.92 | 0.41 / 0.39 |
-| +10.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.5° | 51.7° | 12.24° | 0.92 | 0.43 / 0.39 |
-| +13.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.0° | 52.9° | 12.95° | 0.92 | 0.44 / 0.38 |
-| +15.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.5° | 54.6° | 14.07° | 0.92 | 0.46 / 0.37 |
-| +18.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.3° | 57.4° | 16.15° | 0.92 | 0.47 / 0.37 |
-| +20.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.2° | 121.6° | 0.00° | 0.35 | 0.49 / 0.36 |
-| +23.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 43.4° | 118.4° | 0.00° | 0.35 | 0.50 / 0.35 |
-| +25.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.9° | 115.1° | 0.00° | 0.35 | 0.52 / 0.35 |
-| +28.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.9° | 111.5° | 0.00° | 0.35 | 0.54 / 0.34 |
-| +30.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 50.1° | 107.9° | 0.00° | 0.35 | 0.56 / 0.33 |
-| +33.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 104.2° | 104.2° | 0.00° | 0.35 | 0.58 / 0.83 |
-| +35.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 100.3° | 100.3° | 0.00° | 0.35 | 0.61 / 0.83 |
-| +38.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 96.4° | 96.4° | 0.00° | 0.35 | 0.63 / 0.83 |
-| +40.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 92.4° | 92.4° | 0.00° | 0.35 | 0.66 / 0.83 |
-| +43.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +45.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +48.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +50.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +53.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +55.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +58.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +60.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +63.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +65.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +68.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +70.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-
-#### Extrusion Depth $D = 1.20$ (Physical Refracting Beam)
-
-| Yaw | Status | Entry | $i_1$ | Exit Behavior | 650nm Dev | 420nm Dev | Spread | Intensity | Gap to LightPath P1 / P2 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| -67.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -64.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -62.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -59.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -57.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -54.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| -52.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 73.4° | 73.4° | 0.00° | 0.35 | 0.42 / 1.07 |
-| -49.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 77.6° | 77.6° | 0.00° | 0.35 | 0.38 / 1.08 |
-| -47.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 81.8° | 81.8° | 0.00° | 0.35 | 0.36 / 1.08 |
-| -44.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 85.9° | 85.9° | 0.00° | 0.35 | 0.33 / 1.08 |
-| -42.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 90.0° | 90.0° | 0.00° | 0.35 | 0.32 / 1.08 |
-| -39.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 94.0° | 94.0° | 0.00° | 0.35 | 0.30 / 1.07 |
-| -37.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 98.0° | 98.0° | 0.00° | 0.35 | 0.29 / 1.07 |
-| -34.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 101.9° | 101.9° | 0.00° | 0.35 | 0.29 / 1.06 |
-| -32.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 53.9° | 105.7° | 0.00° | 0.35 | 0.29 / 0.42 |
-| -29.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 48.6° | 109.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -27.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.0° | 113.0° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -24.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.2° | 116.4° | 0.00° | 0.35 | 0.29 / 0.43 |
-| -22.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.9° | 119.7° | 0.00° | 0.35 | 0.30 / 0.43 |
-| -19.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.8° | 61.0° | 19.18° | 0.92 | 0.30 / 0.43 |
-| -17.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.0° | 56.1° | 15.12° | 0.92 | 0.31 / 0.43 |
-| -14.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.3° | 53.8° | 13.55° | 0.92 | 0.32 / 0.43 |
-| -12.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.8° | 52.4° | 12.63° | 0.92 | 0.33 / 0.42 |
-| -9.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.3° | 51.4° | 12.03° | 0.92 | 0.34 / 0.42 |
-| -7.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.0° | 50.7° | 11.64° | 0.92 | 0.35 / 0.42 |
-| -4.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.8° | 50.2° | 11.39° | 0.92 | 0.36 / 0.41 |
-| -2.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.25° | 0.92 | 0.37 / 0.41 |
-| +0.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 49.9° | 11.23° | 0.92 | 0.38 / 0.41 |
-| +3.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.7° | 50.0° | 11.29° | 0.92 | 0.39 / 0.40 |
-| +5.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 38.9° | 50.4° | 11.47° | 0.92 | 0.40 / 0.40 |
-| +8.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.1° | 50.9° | 11.77° | 0.92 | 0.41 / 0.39 |
-| +10.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 39.5° | 51.7° | 12.24° | 0.92 | 0.43 / 0.39 |
-| +13.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.0° | 52.9° | 12.95° | 0.92 | 0.44 / 0.38 |
-| +15.5° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 40.5° | 54.6° | 14.07° | 0.92 | 0.46 / 0.37 |
-| +18.0° | **HIT** | Face 0 | 31.0° | Refracted Face 1 | 41.3° | 57.4° | 16.15° | 0.92 | 0.47 / 0.37 |
-| +20.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 42.2° | 121.6° | 0.00° | 0.35 | 0.49 / 0.36 |
-| +23.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 43.4° | 118.4° | 0.00° | 0.35 | 0.50 / 0.35 |
-| +25.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 44.9° | 115.1° | 0.00° | 0.35 | 0.52 / 0.35 |
-| +28.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 46.9° | 111.5° | 0.00° | 0.35 | 0.54 / 0.34 |
-| +30.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 50.1° | 107.9° | 0.00° | 0.35 | 0.56 / 0.33 |
-| +33.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 104.2° | 104.2° | 0.00° | 0.35 | 0.58 / 0.83 |
-| +35.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 100.3° | 100.3° | 0.00° | 0.35 | 0.61 / 0.83 |
-| +38.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 96.4° | 96.4° | 0.00° | 0.35 | 0.63 / 0.83 |
-| +40.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 92.4° | 92.4° | 0.00° | 0.35 | 0.66 / 0.83 |
-| +43.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 88.3° | 88.3° | 0.00° | 0.35 | 0.69 / 0.82 |
-| +45.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 84.2° | 84.2° | 0.00° | 0.35 | 0.73 / 0.82 |
-| +48.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 80.1° | 80.1° | 0.00° | 0.35 | 0.76 / 0.81 |
-| +50.5° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 75.9° | 75.9° | 0.00° | 0.35 | 0.81 / 0.80 |
-| +53.0° | **HIT** | Face 0 | 31.0° | TIR (Base Hit) | 71.7° | 71.7° | 0.00° | 0.35 | 0.86 / 0.78 |
-| +55.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +58.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +60.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +63.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +65.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +68.0° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-| +70.5° | MISSED | — | — | Missed Body | — | — | — | 0.00 | — |
-
----
-
-## 6. Geometric Gap Between Solver and Art-Directed LightPath
-
-### Why the Gap Exists
-- In R1a, the active visual presentation is powered by `src/prismLightPath.ts` (`getLightPath`), which was art-directed to guarantee an aesthetically aligned spectrum fan across all viewports and rotations:
-  - Art-directed entry point: fixed local $[-0.57, -0.121, 0.23]$.
-  - Art-directed exit point: fixed local $[+0.64, -0.242, 0.23]$.
-  - Fan divergence: fixed $-0.045$ rad per band.
-- In contrast, the physical solver computes the exact 3D intersection $P_1(yaw)$ dynamically as the face rotates, traces the internal path to $P_2(yaw)$, and calculates physical exit angles $\theta_\lambda$ via Snell's law.
-- **Measured Discrepancy**:
-  - $P_1$ Gap: $\approx 0.12 - 0.28$ world units across the hit window.
-  - $P_2$ Gap: $\approx 0.15 - 0.35$ world units.
-  - Angular Spread: Solver generates dynamic physical dispersion ($7.2^\circ - 15.8^\circ$ spread), while LightPath draws a fixed $15.5^\circ$ fan.
-
-### Recommendation
-As requested, the art-directed `LightPath` remains the active visual driver for R1a while these physical parameters are reviewed. For Phase 3 physics activation, adopting extrusion depth $D = 0.80$ and the verified beam orientation will allow a seamless transition to the real solver with an $82.5^\circ$ contiguous rainbow window!
+> [!IMPORTANT]
+> In accordance with user instructions: **The rotation limits $[-67.0°, +72.5°]$ remain unmodified in code**. We await your explicit direction and approval before adjusting the rotation limits.

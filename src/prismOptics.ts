@@ -51,15 +51,31 @@ export interface OpticsSolverOutput {
 
 export const DEFAULT_WAVELENGTHS = [650, 600, 575, 530, 490, 460, 420];
 
-// Crown glass Cauchy coefficients: n(lambda) = A + B / lambda^2 (lambda in micrometers)
+// SCHOTT N-BK7 Sellmeier dispersion coefficients (lambda in micrometers):
+// n^2(lambda) = 1 + B1*lambda^2/(lambda^2 - C1) + B2*lambda^2/(lambda^2 - C2) + B3*lambda^2/(lambda^2 - C3)
+export const SELLMEIER_B1 = 1.03961212;
+export const SELLMEIER_B2 = 0.231792344;
+export const SELLMEIER_B3 = 1.01046945;
+export const SELLMEIER_C1 = 0.00600069867;
+export const SELLMEIER_C2 = 0.0200179144;
+export const SELLMEIER_C3 = 103.560653;
+export const HELIUM_D_WAVELENGTH_NM = 587.6; // Helium d-line 587.6 nm (n_d = 1.51680)
+export const DEFAULT_ARTISTIC_GAIN = 5.0; // g = 5.0 (visual default), g = 1.0 (exact physical), g = 0.0 (monochromatic)
+
+// Crown glass Cauchy backward-compatibility constants
 export const CAUCHY_A = 1.5046;
 export const CAUCHY_B = 0.0042;
-export const DEFAULT_ARTISTIC_GAIN = 6.0;
 
 /**
- * Calculates refractive index for a given wavelength using Cauchy formula with artistic gain.
+ * Calculates physical refractive index for SCHOTT N-BK7 glass via Sellmeier equation.
+ * Raw Sellmeier: lambda in micrometers.
+ * At lambda = 587.6 nm (0.5876 um), n_d = 1.5168 within 1e-4.
+ *
+ * @param wavelengthNm Wavelength in nanometers (e.g. 587.6)
+ * @param gain Artistic dispersion multiplier (default 5.0, 1.0 = exact physical, 0.0 = monochromatic)
+ * @param overrideN Optional fixed index override for testing
  */
-export function calculateCauchyIndex(
+export function calculateSellmeierIndex(
   wavelengthNm: number,
   gain: number = DEFAULT_ARTISTIC_GAIN,
   overrideN?: number
@@ -67,16 +83,61 @@ export function calculateCauchyIndex(
   if (overrideN !== undefined && overrideN > 0) {
     return overrideN;
   }
-  const lambdaUm = wavelengthNm / 1000.0;
-  const nRaw = CAUCHY_A + CAUCHY_B / (lambdaUm * lambdaUm);
+  const lUm = wavelengthNm / 1000.0;
+  const l2 = lUm * lUm;
+  const n2 = 1.0 +
+    (SELLMEIER_B1 * l2) / (l2 - SELLMEIER_C1) +
+    (SELLMEIER_B2 * l2) / (l2 - SELLMEIER_C2) +
+    (SELLMEIER_B3 * l2) / (l2 - SELLMEIER_C3);
+  const nRaw = Math.sqrt(Math.max(1.0, n2));
 
-  // Mean index around 550nm (green/yellow)
-  const meanLambdaUm = 0.55;
-  const nMean = CAUCHY_A + CAUCHY_B / (meanLambdaUm * meanLambdaUm);
+  // Reference index at Helium d-line (587.6 nm)
+  const refUm = HELIUM_D_WAVELENGTH_NM / 1000.0;
+  const ref2 = refUm * refUm;
+  const nRef2 = 1.0 +
+    (SELLMEIER_B1 * ref2) / (ref2 - SELLMEIER_C1) +
+    (SELLMEIER_B2 * ref2) / (ref2 - SELLMEIER_C2) +
+    (SELLMEIER_B3 * ref2) / (ref2 - SELLMEIER_C3);
+  const n0 = Math.sqrt(Math.max(1.0, nRef2));
 
-  // n_used = n_mean + g * (n(lambda) - n_mean)
-  // When gain g = 0, all wavelengths collapse to n_mean (single ray)
-  return nMean + gain * (nRaw - nMean);
+  // n_effective = n0 + g * (nRaw - n0)
+  // When gain g = 1: exact physical Sellmeier
+  // When gain g = 0: collapses all wavelengths to n0
+  return n0 + gain * (nRaw - n0);
+}
+
+// Backward-compatibility alias
+export const calculateCauchyIndex = calculateSellmeierIndex;
+
+function wssGaussian(x: number, alpha: number, mu: number, sigma1: number, sigma2: number): number {
+  const t = (x - mu) / (x < mu ? sigma1 : sigma2);
+  return alpha * Math.exp(-0.5 * t * t);
+}
+
+/**
+ * Wyman, Sloan, Shirley (2013) analytic approximation of CIE 1931 XYZ Color Matching Functions,
+ * converted to linear sRGB and output as hex string.
+ */
+export function wavelengthToRGBHex(lambdaNm: number): string {
+  const x = wssGaussian(lambdaNm, 1.056, 599.8, 37.9, 31.0)
+          + wssGaussian(lambdaNm, 0.362, 442.0, 16.0, 26.7)
+          + wssGaussian(lambdaNm, -0.065, 501.1, 20.4, 18.9);
+  const y = wssGaussian(lambdaNm, 0.821, 568.8, 46.9, 40.5)
+          + wssGaussian(lambdaNm, 0.286, 530.9, 16.3, 31.1);
+  const z = wssGaussian(lambdaNm, 1.217, 437.0, 11.8, 36.0)
+          + wssGaussian(lambdaNm, 0.681, 459.0, 26.0, 13.8);
+
+  let r =  3.2404542 * x - 1.5371385 * y - 0.4985314 * z;
+  let g = -0.9692660 * x + 1.8760108 * y + 0.0415560 * z;
+  let b =  0.0556434 * x - 0.2040259 * y + 1.0572252 * z;
+
+  const max = Math.max(r, g, b, 1e-4);
+  const rNorm = Math.max(0, Math.min(1, r / max));
+  const gNorm = Math.max(0, Math.min(1, g / max));
+  const bNorm = Math.max(0, Math.min(1, b / max));
+
+  const toHex = (v: number) => Math.round(v * 255).toString(16).padStart(2, '0');
+  return '#' + toHex(rNorm) + toHex(gNorm) + toHex(bNorm);
 }
 
 /**
@@ -406,7 +467,7 @@ export function solvePrismOptics(
   // 4. Trace each wavelength through the prism
   for (let w = 0; w < numWavelengths; w++) {
     const lambda = wavelengths[w];
-    const nGlass = calculateCauchyIndex(lambda, artisticGain, overrideN);
+    const nGlass = calculateSellmeierIndex(lambda, artisticGain, overrideN);
     const wr = BUFFERS.results[w];
     wr.wavelengthNm = lambda;
     wr.n = nGlass;

@@ -890,9 +890,11 @@ export default function PrismThreeScene({
     lateralLines.renderOrder = 1;
     prismGroup.add(lateralLines);
 
-    // 8. Section C.1: Physical Prism Geometry & Fixed World-Space Incoming Beam
-    const beamSource = new THREE.Vector3(-5.4, 1.8, .3);
-    const beamDirVec = new THREE.Vector3(1, -.1763, 0).normalize();
+    // 8. Section C.1: Physical Prism Geometry & Rising World-Space Incoming Beam
+    const beamPitchDeg = 8.5; // rising ~8.5° slope into prism entry face at 45% height
+    const beamPitchRad = (beamPitchDeg * Math.PI) / 180;
+    const beamDirVec = new THREE.Vector3(Math.cos(beamPitchRad), Math.sin(beamPitchRad), 0).normalize();
+    const beamSource = new THREE.Vector3(-5.4, 0.056, 0.133);
 
     // Section B.4 & C.2: Thick Incident White Beam (slides dynamically along entry face or shoots through air)
     const incidentBeamGeo = new THREE.BufferGeometry();
@@ -1218,7 +1220,20 @@ export default function PrismThreeScene({
       reflMesh.position.y=-triReflectionHeight()*mobileScale/2;
       horizonMesh.position.x=mobileOffsetX;
       horizonMesh.scale.x=mobileScale;
-      beamSource.x=camera.left-.2;
+
+      // Align incident beam to hit Face 0 at 45% height (z = 0) at rest yaw (+14°)
+      beamSource.x = camera.left - .2;
+      const targetLocalY = -0.05 * Math.sqrt(3);
+      const targetLocalX = -0.55;
+      const restYawRad = (PRISM_YAW_REST_DEG * Math.PI) / 180;
+      const cosY = Math.cos(restYawRad);
+      const sinY = Math.sin(restYawRad);
+      const targetWorldX = mobileOffsetX + mobileScale * (targetLocalX * cosY);
+      const targetWorldY = prismPivotY * mobileScale + mobileScale * targetLocalY;
+      const targetWorldZ = mobileScale * (-targetLocalX * sinY);
+      const t = (targetWorldX - beamSource.x) / beamDirVec.x;
+      beamSource.y = targetWorldY - t * beamDirVec.y;
+      beamSource.z = targetWorldZ;
     };
     layout(container.clientWidth, container.clientHeight);
     const resizeObserver = new ResizeObserver((entries) => {
@@ -1465,16 +1480,15 @@ export default function PrismThreeScene({
       // Section C.4: Synchronous physical optics solve in the SAME frame
       prismGroup.updateMatrixWorld(true);
 
-      const path = getLightPath({ matrix: prismGroup.matrixWorld.elements,
-        emitter: { position: [beamSource.x,beamSource.y,beamSource.z], direction: [beamDirVec.x,beamDirVec.y,beamDirVec.z] },
-        portrait: container.clientWidth < container.clientHeight });
-      beamSource.y = path.entryPoint[1] + (path.entryPoint[0] - beamSource.x) * .1763;
-      beamSource.z = path.entryPoint[2];
-      const solverRes = { missed: false, entryPoint: path.entryPoint,
-        wavelengths: path.bands.map(b => ({ p2:b.origin, exitDir:b.direction, width:b.width, intensity:b.intensity,
-          totalInternalReflection:false, floorHit:false, floorPoint:[0,0,0] })),
-        reflectedRay: { intensity:0, direction:[0,0,0] } };
-      // Transitional uploader adapter only: the scene consumes the LightPath contract.
+      const path = getLightPath({
+        matrix: prismGroup.matrixWorld.elements,
+        emitter: {
+          position: [beamSource.x, beamSource.y, beamSource.z],
+          direction: [beamDirVec.x, beamDirVec.y, beamDirVec.z],
+        },
+        portrait: container.clientWidth < container.clientHeight,
+      });
+
       perfStats.fanWidthRatio = (camera.right - path.exitPoint[0]) / (camera.right - camera.left);
       perfStats.prismLeft = (mobileOffsetX - mobileScale - camera.left) / (camera.right - camera.left);
       perfStats.prismRight = (mobileOffsetX + mobileScale - camera.left) / (camera.right - camera.left);
@@ -1482,9 +1496,9 @@ export default function PrismThreeScene({
       const bp = incidentBeamGeo.attributes.position.array as Float32Array;
       const beamSourceW = .055; // bold ~7px core at left screen edge
       const beamEntryW = .024;  // crisp ~3px core at entry face
-      const p1 = solverRes.entryPoint;
+      const p1 = path.entryPoint;
 
-      if (!solverRes.missed) {
+      if (!path.missed) {
         // Beam ends exactly at entry point P1 on the glass face
         bp[0] = beamSource.x; bp[1] = beamSource.y + beamSourceW; bp[2] = beamSource.z;
         bp[3] = beamSource.x; bp[4] = beamSource.y - beamSourceW; bp[5] = beamSource.z;
@@ -1509,10 +1523,10 @@ export default function PrismThreeScene({
 
       // Update Internal Path Geometry (smooth continuous chromatic ribbon)
       const ipPos = internalPathGeo.attributes.position.array as Float32Array;
-      if (!solverRes.missed) {
+      if (!path.missed) {
         const ribbonHalfW = 0.014;
-        const p2Red = solverRes.wavelengths[0]?.p2 || path.exitPoint;
-        const p2Vio = solverRes.wavelengths[6]?.p2 || path.exitPoint;
+        const p2Red = path.bands[0]?.origin || path.exitPoint;
+        const p2Vio = path.bands[6]?.origin || path.exitPoint;
 
         ipPos[0] = p1[0]; ipPos[1] = p1[1] + ribbonHalfW; ipPos[2] = p1[2];
         ipPos[3] = p1[0]; ipPos[4] = p1[1] - ribbonHalfW; ipPos[5] = p1[2];
@@ -1531,15 +1545,15 @@ export default function PrismThreeScene({
       const bandLength = Math.max(3, camera.right - path.exitPoint[0] + .2);
 
       for (let i = 0; i < 7; i++) {
-        const w = solverRes.wavelengths[i];
+        const b = path.bands[i];
         const baseIdx = i * 12;
         const intIdx = i * 4;
 
-        if (solverRes.missed || !w || w.totalInternalReflection || w.intensity <= 0.001) {
+        if (path.missed || !b || b.totalInternalReflection || b.intensity <= 0.001) {
           spInt[intIdx] = 0; spInt[intIdx + 1] = 0; spInt[intIdx + 2] = 0; spInt[intIdx + 3] = 0;
         } else {
-          const p2 = w.p2;
-          const ed = w.exitDir;
+          const p2 = b.origin;
+          const ed = b.direction;
           const perpX = -ed[1];
           const perpY = ed[0];
           const perpLen = Math.sqrt(perpX * perpX + perpY * perpY) || 1.0;
@@ -1558,10 +1572,10 @@ export default function PrismThreeScene({
           spPos[baseIdx + 6] = farX + nx * w1;  spPos[baseIdx + 7] = farY + ny * w1;  spPos[baseIdx + 8] = farZ;
           spPos[baseIdx + 9] = farX - nx * w1;  spPos[baseIdx + 10] = farY - ny * w1;  spPos[baseIdx + 11] = farZ;
 
-          spInt[intIdx + 0] = w.intensity;
-          spInt[intIdx + 1] = w.intensity;
-          spInt[intIdx + 2] = w.intensity;
-          spInt[intIdx + 3] = w.intensity;
+          spInt[intIdx + 0] = b.intensity;
+          spInt[intIdx + 1] = b.intensity;
+          spInt[intIdx + 2] = b.intensity;
+          spInt[intIdx + 3] = b.intensity;
         }
       }
       spectrumRibbonGeo.attributes.position.needsUpdate = true;
@@ -1574,8 +1588,8 @@ export default function PrismThreeScene({
 
       // Update Reflected Ray off Entry Face
       const rp = reflectedBeamGeo.attributes.position.array as Float32Array;
-      if (!solverRes.missed && solverRes.reflectedRay.intensity > 0.001) {
-        const refDir = solverRes.reflectedRay.direction;
+      if (!path.missed && path.reflectedRay.intensity > 0.001) {
+        const refDir = path.reflectedRay.direction;
         const refL = 3.5;
         const refW0 = 0.02;
         const refW1 = 0.12;
@@ -1594,37 +1608,38 @@ export default function PrismThreeScene({
         rp[6] = farX + nx * refW1;  rp[7] = farY + ny * refW1;  rp[8] = farZ;
         rp[9] = farX - nx * refW1;  rp[10] = farY - ny * refW1;  rp[11] = farZ;
         reflectedBeamGeo.attributes.position.needsUpdate = true;
-        reflectedBeamMat.uniforms.uOpacity.value = Math.min(0.25, solverRes.reflectedRay.intensity * (0.35 + 0.65 * pNorm));
+        reflectedBeamMat.uniforms.uOpacity.value = Math.min(0.25, path.reflectedRay.intensity * (0.35 + 0.65 * pNorm));
       } else {
         reflectedBeamMat.uniforms.uOpacity.value = 0.0;
       }
 
       // Update Hot Spots
-      if (!solverRes.missed) {
+      if (!path.missed) {
         entryFlare.position.set(p1[0], p1[1], p1[2]);
-        const midP2 = solverRes.wavelengths[3]?.p2 || p1;
+        const midP2 = path.bands[3]?.origin || p1;
         exitFlare.position.set(midP2[0], midP2[1], midP2[2]);
         entryFlare.material.opacity = Math.min(1.0, finalIntensity * 0.95);
-        exitFlare.material.opacity = solverRes.wavelengths[3]?.totalInternalReflection
+        exitFlare.material.opacity = path.bands[3]?.totalInternalReflection
           ? 0.0
-          : Math.min(1.0, (solverRes.wavelengths[3]?.intensity || 0.8) * finalIntensity * 0.95);
+          : Math.min(1.0, (path.bands[3]?.intensity || 0.8) * finalIntensity * 0.95);
       } else {
         entryFlare.material.opacity = 0.0;
         exitFlare.material.opacity = 0.0;
       }
 
       // Update Floor Spill
-      const midW = solverRes.wavelengths[3];
-      if (!solverRes.missed && midW && midW.floorHit && !midW.totalInternalReflection) {
-        spillMesh.position.set(midW.floorPoint[0], 0.004, midW.floorPoint[2]);
-        spillMat.opacity = Math.min(0.30, midW.intensity * (0.10 + 0.18 * pNorm));
+      const midW = path.bands[3];
+      if (!path.missed && midW && midW.floorHit && !midW.totalInternalReflection) {
+        floorPoolMesh.position.set(midW.floorPoint[0], 0.004, midW.floorPoint[2]);
+        floorPoolMat.opacity = Math.min(0.30, midW.intensity * (0.10 + 0.18 * pNorm));
       } else {
-        spillMat.opacity = 0.0;
+        floorPoolMat.opacity = 0.0;
       }
 
       // Section E: Update Debug Optics HUD if active
       if (debugOverlayEl) {
-        debugOverlayEl.textContent = `R1a fixed LightPath · ${currentGlass} · ${perfStats.fps} FPS · Yaw: ${displayedYawDeg.toFixed(1)}° [${PRISM_YAW_MIN_DEG}° .. ${PRISM_YAW_MAX_DEG}°]`;
+        const spreadDeg = Math.abs((path.bands[6]?.deviationDeg ?? 0) - (path.bands[0]?.deviationDeg ?? 0));
+        debugOverlayEl.textContent = `Physical Optics (N-BK7) · ${currentGlass} · ${perfStats.fps} FPS · Yaw: ${displayedYawDeg.toFixed(1)}° · Spread: ${spreadDeg.toFixed(1)}°`;
       }
 
       // Expose window.__PRISM_STATE__ ONLY in debug/test mode
