@@ -1,0 +1,82 @@
+[
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "glass": "fake",
+    "errors": [],
+    "glError": 0,
+    "renderers": 1,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.57,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 1,
+      "drawCalls": 17,
+      "triangles": 184
+    },
+    "overflow": false
+  },
+  {
+    "name": "desktop",
+    "width": 1440,
+    "height": 900,
+    "glass": "real",
+    "errors": [],
+    "glError": 0,
+    "renderers": 1,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.81,
+      "fps": 60,
+      "tier": "high",
+      "glass": "real",
+      "pixelRatio": 1,
+      "drawCalls": 17,
+      "triangles": 154
+    },
+    "overflow": false
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "glass": "fake",
+    "errors": [],
+    "glError": 0,
+    "renderers": 1,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.59,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 1,
+      "drawCalls": 17,
+      "triangles": 184
+    },
+    "overflow": false
+  },
+  {
+    "name": "mobile",
+    "width": 390,
+    "height": 844,
+    "glass": "real",
+    "errors": [],
+    "glError": 0,
+    "renderers": 1,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.85,
+      "fps": 60,
+      "tier": "high",
+      "glass": "real",
+      "pixelRatio": 1,
+      "drawCalls": 17,
+      "triangles": 154
+    },
+    "overflow": false
+  }
+]

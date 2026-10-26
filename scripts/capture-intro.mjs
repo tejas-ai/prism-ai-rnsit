@@ -25,11 +25,16 @@ function installAudit({ freezeProgress }) {
   Object.defineProperty(navigator, 'webdriver', { get: () => false });
   const audit = window.__INTRO_AUDIT__ = {
     renderers: [], frames: [], callbacks: [], cadence: [], longTasks: [], gpu: [],
-    errors: [], posterAt: null, canvasAt: null, frozenAt: null, frozen: false,
+    errors: [], posterAt: null, posterPaintAt: null, canvasAt: null, frozenAt: null, frozen: false,
   };
   new PerformanceObserver(list => {
     for (const entry of list.getEntries()) audit.longTasks.push({ start: entry.startTime, duration: entry.duration });
   }).observe({ type: 'longtask', buffered: true });
+  if (PerformanceObserver.supportedEntryTypes.includes('element')) {
+    new PerformanceObserver(list => {
+      for (const entry of list.getEntries()) if (entry.identifier === 'prism-poster' && !audit.posterPaintAt) audit.posterPaintAt = entry.renderTime || entry.loadTime;
+    }).observe({type:'element',buffered:true});
+  }
   const sampleDom = () => {
     if (audit.posterAt === null && document.querySelector('.prism-intro__poster')) audit.posterAt = performance.now();
     if (audit.canvasAt === null && document.querySelector('.prism-intro__canvas-wrap--ready')) audit.canvasAt = performance.now();
@@ -177,7 +182,7 @@ try {
     const paint = await page.evaluate(() => performance.getEntriesByType('paint').map(e => ({ name: e.name, start: e.startTime })));
     const steadyFrames = beforeExit.frames.filter(frame => frame.start > 1500 && frame.start < 5500);
     const summary = {
-      viewport, posterDomAtMs: beforeExit.posterAt, liveCanvasClassAtMs: beforeExit.canvasAt,
+      viewport, posterDomAtMs: beforeExit.posterAt, posterPaintAtMs: beforeExit.posterPaintAt, liveCanvasClassAtMs: beforeExit.canvasAt,
       paint,
       rendererCreations: beforeExit.renderers.length,
       renderCpuMs: stats(beforeExit.frames.map(f => f.duration)),
