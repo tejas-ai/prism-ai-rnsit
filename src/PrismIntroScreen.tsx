@@ -51,6 +51,16 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   const [hasWebGL, setHasWebGL] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
   const [mountScene, setMountScene] = useState(false);
+  const [showOpticsHud, setShowOpticsHud] = useState(false);
+  const [opticsData, setOpticsData] = useState<{
+    incidentAngleDeg: number;
+    refractedAngleDeg: number;
+    spreadDeg: number;
+    isTir: boolean;
+    isMissed: boolean;
+    entryFace: string;
+    n_d: number;
+  } | null>(null);
 
   const handleContextLost = useCallback(() => {
     setHasWebGL(false);
@@ -291,6 +301,9 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
         e.preventDefault();
         dismiss();
       }
+      if (e.key === "o" || e.key === "O") {
+        setShowOpticsHud((prev) => !prev);
+      }
       if (e.key !== "Tab" || !dialogRef.current) return;
       const buttons = Array.from(
         dialogRef.current.querySelectorAll<HTMLButtonElement>(
@@ -364,6 +377,8 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
               progress={progress}
               isRevealing={isRevealing}
               reducedMotion={reducedMotion}
+              showOpticsHud={showOpticsHud}
+              onOpticsUpdate={setOpticsData}
               onFirstInteraction={handleFirstInteraction}
               onContextLost={handleContextLost}
               onReady={handleReady}
@@ -380,9 +395,71 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
       {/* Optical Flash Overlay */}
       <div className="prism-intro__flash" aria-hidden="true" />
 
-      {/* Top Header: Centered Wordmark & Skip Button */}
+      {/* Optional Optical Information Overlay (HUD) */}
+      {showOpticsHud && opticsData && (
+        <aside className="prism-intro__optics-hud" aria-label="Live Optical Measurements">
+          <div className="prism-intro__hud-header">
+            <span className="prism-intro__hud-title">SCHOTT N-BK7 DISPERSION</span>
+            <span
+              className={`prism-intro__hud-badge ${
+                opticsData.isMissed
+                  ? "prism-intro__hud-badge--miss"
+                  : opticsData.isTir
+                  ? "prism-intro__hud-badge--tir"
+                  : ""
+              }`}
+            >
+              {opticsData.isMissed
+                ? "AIR TRAVERSAL"
+                : opticsData.isTir
+                ? "TIR EXTINGUISHED"
+                : "DISPERSING"}
+            </span>
+          </div>
+          <div className="prism-intro__hud-grid">
+            <div className="prism-intro__hud-row">
+              <span>Incident Angle (θ₁)</span>
+              <strong>{opticsData.incidentAngleDeg.toFixed(1)}°</strong>
+            </div>
+            <div className="prism-intro__hud-row">
+              <span>Refracted Angle (θ₂)</span>
+              <strong>{opticsData.refractedAngleDeg.toFixed(1)}°</strong>
+            </div>
+            <div className="prism-intro__hud-row">
+              <span>Helium d-line Index</span>
+              <strong>{opticsData.n_d.toFixed(4)}</strong>
+            </div>
+            <div className="prism-intro__hud-row">
+              <span>Spectral Spread (Δθ)</span>
+              <strong>{opticsData.spreadDeg.toFixed(2)}°</strong>
+            </div>
+            <div className="prism-intro__hud-row">
+              <span>Internal Exit</span>
+              <strong>
+                {opticsData.isTir
+                  ? "Total Internal Reflection"
+                  : opticsData.isMissed
+                  ? "Missed Prism"
+                  : "Refracted Out"}
+              </strong>
+            </div>
+          </div>
+        </aside>
+      )}
+
+      {/* Top Header: Centered Wordmark, Optics HUD Toggle & Skip Button */}
       <header className="prism-intro__topline">
-        <div className="prism-intro__top-spacer" aria-hidden="true" />
+        <div className="prism-intro__top-left">
+          <button
+            type="button"
+            className={`prism-intro__hud-btn ${showOpticsHud ? "prism-intro__hud-btn--active" : ""}`}
+            onClick={() => setShowOpticsHud((prev) => !prev)}
+            aria-label="Toggle optical physics data overlay"
+          >
+            <span className="prism-intro__hud-icon">ℹ</span>
+            <span>Optics HUD</span>
+          </button>
+        </div>
         <div className="prism-intro__brand">
           <span className="prism-intro__brand-mark" aria-hidden="true">
             ▲
@@ -409,18 +486,20 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
         </button>
       </header>
 
-      {/* Tactile Interaction Hint */}
-      {!isComplete && (
-        <div
-          className={`prism-intro__hint ${
-            isInteracting ? "prism-intro__hint--fade" : ""
-          }`}
-          aria-hidden="true"
-        >
-          <span className="prism-intro__hint-dot" />
-          <span>DRAG TO ROTATE</span>
-        </div>
-      )}
+      {/* Tactile Guided Interaction Hint */}
+      <div
+        className={`prism-intro__hint ${
+          isInteracting ? "prism-intro__hint--fade" : ""
+        }`}
+        aria-hidden="true"
+      >
+        <span className="prism-intro__hint-dot" />
+        <span className="prism-intro__hint-title">CONTROL THE LIGHT</span>
+        <span className="prism-intro__hint-sep">·</span>
+        <span className="prism-intro__hint-desc">
+          Move your torch. Aim at the prism. Discover the spectrum.
+        </span>
+      </div>
 
       {/* Bottom Dashboard: Progress line + CTA */}
       <footer className="prism-intro__footer">

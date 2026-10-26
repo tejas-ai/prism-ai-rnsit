@@ -165,6 +165,13 @@
   visibility: hidden;
 }
 
+.prism-intro__top-left {
+  display: flex;
+  align-items: center;
+  z-index: 12;
+  min-width: 90px;
+}
+
 /* Mathematically centered top wordmark */
 .prism-intro__brand {
   position: absolute;
@@ -258,8 +265,143 @@
 }
 
 /* --------------------------------------------------------------------------
+   Interactive Torch Cursor & Optics HUD (Precision Experiment UI)
+   -------------------------------------------------------------------------- */
+.prism-intro__three-container {
+  cursor: crosshair;
+  cursor: none;
+}
+
+.prism-intro__topline button,
+.prism-intro__footer button,
+.prism-intro__hud-btn,
+.prism-intro__skip,
+.prism-intro__enter {
+  cursor: pointer !important;
+  pointer-events: auto !important;
+}
+
+.prism-intro__hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(18, 11, 28, 0.78);
+  border: 1px solid rgba(168, 85, 255, 0.22);
+  color: #d8ccee;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 200ms ease;
+  backdrop-filter: blur(8px);
+}
+
+.prism-intro__hud-btn:hover,
+.prism-intro__hud-btn--active {
+  background: rgba(42, 24, 68, 0.90);
+  border-color: rgba(168, 85, 255, 0.60);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(168, 85, 255, 0.25);
+}
+
+.prism-intro__hud-icon {
+  font-size: 11px;
+  color: #bf8aff;
+}
+
+.prism-intro__optics-hud {
+  position: absolute;
+  top: calc(max(16px, env(safe-area-inset-top)) + 52px);
+  left: 20px;
+  z-index: 25;
+  width: 290px;
+  max-width: calc(100vw - 40px);
+  background: rgba(8, 4, 16, 0.88);
+  border: 1px solid rgba(168, 85, 255, 0.35);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  color: #e2dbf5;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 20px rgba(168, 85, 255, 0.12);
+  pointer-events: auto;
+  animation: prismHudFade 250ms ease-out;
+}
+
+@keyframes prismHudFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.prism-intro__hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.prism-intro__hud-title {
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #cbb8ff;
+}
+
+.prism-intro__hud-badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(168, 85, 255, 0.20);
+  border: 1px solid rgba(168, 85, 255, 0.40);
+  color: #ffffff;
+}
+
+.prism-intro__hud-badge--tir {
+  background: rgba(255, 80, 110, 0.25);
+  border-color: rgba(255, 80, 110, 0.50);
+  color: #ffb8c8;
+}
+
+.prism-intro__hud-badge--miss {
+  background: rgba(120, 120, 140, 0.25);
+  border-color: rgba(140, 140, 160, 0.40);
+  color: #d0d0e0;
+}
+
+.prism-intro__hud-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.prism-intro__hud-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+}
+
+.prism-intro__hud-row span {
+  color: rgba(200, 190, 220, 0.72);
+}
+
+.prism-intro__hud-row strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
    Tactile Interaction Hint
-   "DRAG TO ROTATE / MOVE TO BEND THE LIGHT" (Section E.14)
+   "CONTROL THE LIGHT / Move your torch. Aim at the prism. Discover the spectrum."
    -------------------------------------------------------------------------- */
 .prism-intro__hint {
   position: absolute;
@@ -270,18 +412,18 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 5px 14px;
+  padding: 6px 16px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(225, 218, 238, 0.85);
-  background: rgba(20, 12, 32, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.10);
+  letter-spacing: 0.08em;
+  color: rgba(235, 228, 248, 0.92);
+  background: rgba(18, 10, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   pointer-events: none;
   white-space: nowrap;
   transition: opacity 500ms ease, transform 500ms ease;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
 }
 
 .prism-intro__hint--fade {
@@ -293,11 +435,29 @@
 }
 
 .prism-intro__hint-dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: #a855ff;
-  opacity: 0.85;
+  box-shadow: 0 0 6px #a855ff;
+  opacity: 0.95;
+}
+
+.prism-intro__hint-title {
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f7f2ff;
+}
+
+.prism-intro__hint-sep {
+  opacity: 0.45;
+  margin: 0 2px;
+}
+
+.prism-intro__hint-desc {
+  font-weight: 400;
+  color: rgba(220, 212, 238, 0.82);
+  letter-spacing: 0.04em;
 }
 
 /* --------------------------------------------------------------------------
@@ -576,9 +736,19 @@
     white-space: nowrap;
   }
   .prism-intro__hint {
-    font-size: 11px;
+    font-size: 10px;
     top: calc(max(14px, env(safe-area-inset-top)) + 46px);
-    padding: 4.5px 12px;
+    padding: 4px 12px;
+  }
+  .prism-intro__hint-desc,
+  .prism-intro__hint-sep {
+    display: none;
+  }
+  .prism-intro__optics-hud {
+    width: calc(100vw - 32px);
+    left: 16px;
+    top: calc(max(14px, env(safe-area-inset-top)) + 46px);
+    padding: 10px 12px;
   }
   .prism-intro__footer {
     padding: 0 16px;

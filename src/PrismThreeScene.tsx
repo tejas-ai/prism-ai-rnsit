@@ -20,6 +20,16 @@ export interface PrismThreeSceneProps {
   onFirstInteraction?: () => void;
   onContextLost?: () => void;
   onReady?: () => void; // Section A.8: Cross-fade poster -> live canvas after 3 consecutive frames under budget
+  showOpticsHud?: boolean;
+  onOpticsUpdate?: (data: {
+    incidentAngleDeg: number;
+    refractedAngleDeg: number;
+    spreadDeg: number;
+    isTir: boolean;
+    isMissed: boolean;
+    entryFace: string;
+    n_d: number;
+  }) => void;
 }
 
 export type QualityTier = "low" | "medium" | "high";
@@ -79,6 +89,7 @@ const ThickIncidentBeamShader = {
     uColor: { value: new THREE.Color(0xffffff) },
     uHaloColor: { value: new THREE.Color(0xe8d5ff) },
     uOpacity: { value: 0.95 },
+    uIsMissed: { value: 0.0 },
   },
   vertexShader: `
     attribute vec2 aUv;
@@ -92,6 +103,7 @@ const ThickIncidentBeamShader = {
     uniform vec3 uColor;
     uniform vec3 uHaloColor;
     uniform float uOpacity;
+    uniform float uIsMissed;
     varying vec2 vUv;
 
     void main() {
@@ -103,7 +115,10 @@ const ThickIncidentBeamShader = {
 
       // Bold until ~88% of length, then tapering smoothly into entry point flare
       float lengthFade = smoothstep(0.0, 0.04, vUv.x);
-      float entryTaper = 1.0 - smoothstep(0.88, 1.0, vUv.x);
+      // When ray hits prism, taper smoothly at entry face; when missing, fade out at far edge
+      float entryTaper = uIsMissed > 0.5
+        ? (1.0 - smoothstep(0.85, 1.0, vUv.x))
+        : (1.0 - smoothstep(0.88, 1.0, vUv.x));
 
       float alpha = (core + halo) * lengthFade * entryTaper * uOpacity;
       if (alpha <= 0.001) discard;
@@ -113,6 +128,111 @@ const ThickIncidentBeamShader = {
     }
   `,
 };
+
+/**
+ * Creates a precision 3D virtual flashlight indicator in Three.js
+ * Brushed titanium casing, front collar, circular emitter lens aperture, and soft lens glow.
+ */
+function createTorchMesh() {
+  const group = new THREE.Group();
+
+  // 1. Sleek metallic flashlight barrel (oriented along local -X, nozzle at origin)
+  const bodyGeo = new THREE.CylinderGeometry(0.065, 0.052, 0.32, 24);
+  bodyGeo.rotateZ(-Math.PI / 2);
+  bodyGeo.translate(-0.16, 0, 0);
+  const bodyMat = new THREE.MeshStandardMaterial({
+    color: 0xd8d0f5,
+    roughness: 0.22,
+    metalness: 0.82,
+  });
+  const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+  group.add(bodyMesh);
+
+  // 2. Beveled front collar (slightly wider head ring)
+  const collarGeo = new THREE.CylinderGeometry(0.078, 0.066, 0.08, 24);
+  collarGeo.rotateZ(-Math.PI / 2);
+  collarGeo.translate(-0.04, 0, 0);
+  const collarMat = new THREE.MeshStandardMaterial({
+    color: 0xf4f0ff,
+    roughness: 0.15,
+    metalness: 0.92,
+  });
+  const collarMesh = new THREE.Mesh(collarGeo, collarMat);
+  group.add(collarMesh);
+
+  // 3. Emitter lens aperture (circular emitter at tip, facing +X)
+  const emitterGeo = new THREE.CircleGeometry(0.062, 24);
+  emitterGeo.rotateY(Math.PI / 2);
+  emitterGeo.translate(0.002, 0, 0);
+  const emitterMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+  });
+  const emitterMesh = new THREE.Mesh(emitterGeo, emitterMat);
+  group.add(emitterMesh);
+
+  // 4. Soft lavender-white lens glow sprite at nozzle tip
+  const glowCanvas = document.createElement("canvas");
+  glowCanvas.width = 128;
+  glowCanvas.height = 128;
+  const gCtx = glowCanvas.getContext("2d");
+  if (gCtx) {
+    const grad = gCtx.createRadialGradient(64, 64, 0, 64, 64, 60);
+    grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
+    grad.addColorStop(0.2, "rgba(235, 220, 255, 0.75)");
+    grad.addColorStop(0.55, "rgba(180, 150, 255, 0.22)");
+    grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
+    gCtx.fillStyle = grad;
+    gCtx.beginPath();
+    gCtx.arc(64, 64, 60, 0, Math.PI * 2);
+    gCtx.fill();
+  }
+  const glowTex = new THREE.CanvasTexture(glowCanvas);
+  glowTex.flipY = false;
+  const glowMat = new THREE.SpriteMaterial({
+    map: glowTex,
+    blending: THREE.AdditiveBlending,
+    transparent: true,
+    opacity: 0.90,
+    depthWrite: false,
+  });
+  const glowSprite = new THREE.Sprite(glowMat);
+  glowSprite.scale.set(0.35, 0.35, 1);
+  glowSprite.position.set(0.02, 0, 0);
+  group.add(glowSprite);
+
+  // 5. Delicate light spill cone right at the emitter nozzle
+  const spillGeo = new THREE.ConeGeometry(0.12, 0.35, 20, 1, true);
+  spillGeo.rotateZ(-Math.PI / 2);
+  spillGeo.translate(0.18, 0, 0);
+  const spillMat = new THREE.MeshBasicMaterial({
+    color: 0xf5eeff,
+    transparent: true,
+    opacity: 0.12,
+    blending: THREE.AdditiveBlending,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const spillMesh = new THREE.Mesh(spillGeo, spillMat);
+  group.add(spillMesh);
+
+  return {
+    group,
+    glowSprite,
+    spillMesh,
+    dispose() {
+      bodyGeo.dispose();
+      bodyMat.dispose();
+      collarGeo.dispose();
+      collarMat.dispose();
+      emitterGeo.dispose();
+      emitterMat.dispose();
+      glowTex.dispose();
+      glowMat.dispose();
+      spillGeo.dispose();
+      spillMat.dispose();
+    },
+  };
+}
 
 // Section C.4: Dynamic Internal Path Shader (smooth continuous chromatic ribbon inside glass)
 const InternalPathShader = {
@@ -374,6 +494,8 @@ export default function PrismThreeScene({
   onFirstInteraction,
   onContextLost,
   onReady,
+  showOpticsHud,
+  onOpticsUpdate,
 }: PrismThreeSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -395,6 +517,9 @@ export default function PrismThreeScene({
 
   const onContextLostRef = useRef(onContextLost);
   onContextLostRef.current = onContextLost;
+
+  const onOpticsUpdateRef = useRef(onOpticsUpdate);
+  onOpticsUpdateRef.current = onOpticsUpdate;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -893,11 +1018,25 @@ export default function PrismThreeScene({
     lateralLines.renderOrder = 1;
     prismGroup.add(lateralLines);
 
-    // 8. Section C.1: Physical Prism Geometry & Rising World-Space Incoming Beam
-    const beamPitchDeg = 8.5; // rising ~8.5° slope into prism entry face at 45% height
+    // 8. Section C.1: Physical Prism Geometry & Interactive Virtual Flashlight (Torch)
+    const torchMesh = createTorchMesh();
+    scene.add(torchMesh.group);
+
+    const beamPitchDeg = 8.5; // initial rising ~8.5° slope into prism entry face at 45% height
     const beamPitchRad = (beamPitchDeg * Math.PI) / 180;
     const beamDirVec = new THREE.Vector3(Math.cos(beamPitchRad), Math.sin(beamPitchRad), 0).normalize();
     const beamSource = new THREE.Vector3(-5.4, 0.056, 0.133);
+
+    const torch = {
+      pos: new THREE.Vector3(-5.4, 0.056, 0.133),
+      targetPos: new THREE.Vector3(-5.4, 0.056, 0.133),
+      angleRad: beamPitchRad,
+      targetAngleRad: beamPitchRad,
+      dir: new THREE.Vector3(Math.cos(beamPitchRad), Math.sin(beamPitchRad), 0),
+      tip: new THREE.Vector3(-5.4, 0.056, 0.133),
+      isAiming: false,
+      hasUserMoved: false,
+    };
 
     // Section B.4 & C.2: Thick Incident White Beam (slides dynamically along entry face or shoots through air)
     const incidentBeamGeo = new THREE.BufferGeometry();
@@ -1128,17 +1267,30 @@ export default function PrismThreeScene({
       container.appendChild(debugOverlayEl);
     }
 
-    // Section D: Multi-touch and Shift-drag event handling
+    // Section D: Multi-touch, Torch Aiming, and Shift-drag event handling
     const activeTouches = new Map<number, { x: number; y: number }>();
 
     const handlePointerDown = (e: PointerEvent) => {
       physics.isDragging = true;
+      torch.isAiming = true;
       physics.lastPointerX = e.clientX;
       physics.lastPointerY = e.clientY;
       rotationController.reset(rotationController.getTargetYawDeg());
       physics.pulse = 1.0;
       physics.isShiftDragging = e.shiftKey;
       activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+      // Immediate aiming on down if clicking at a distance from current torch
+      const rect = container.getBoundingClientRect();
+      const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+      const worldX = (camera.right - camera.left) * (nx * 0.5 + 0.5) + camera.left;
+      const worldY = (camera.top - camera.bottom) * (ny * 0.5 + 0.5) + camera.bottom;
+      const aimDx = worldX - torch.pos.x;
+      const aimDy = worldY - torch.pos.y;
+      if (Math.hypot(aimDx, aimDy) > 0.4) {
+        torch.targetAngleRad = Math.atan2(aimDy, aimDx);
+      }
 
       if (!physics.hasInteracted) {
         physics.hasInteracted = true;
@@ -1151,6 +1303,9 @@ export default function PrismThreeScene({
       const rect = container.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       const ny = -(((e.clientY - rect.top) / rect.height) * 2 - 1);
+
+      const worldX = (camera.right - camera.left) * (nx * 0.5 + 0.5) + camera.left;
+      const worldY = (camera.top - camera.bottom) * (ny * 0.5 + 0.5) + camera.bottom;
 
       physics.pointerX = Math.max(-1, Math.min(1, nx));
       physics.pointerY = Math.max(-1, Math.min(1, ny));
@@ -1169,8 +1324,15 @@ export default function PrismThreeScene({
           physics.posX = Math.max(-1.4, Math.min(1.4, physics.posX + dx * 0.005));
           physics.posY = Math.max(-1.2, Math.min(1.2, physics.posY - dy * 0.005));
         } else {
+          // Horizontal drag rotates prism yaw (strict kinematics bounds [-67.0, +72.5])
           rotationController.onDrag(dx, 16.6);
-          // Vertical drag does NOT affect pitch or roll (strictly locked to rest pose)
+
+          // Click and drag adjusts beam aiming angle from torch toward pointer!
+          const aimDx = worldX - torch.pos.x;
+          const aimDy = worldY - torch.pos.y;
+          if (Math.hypot(aimDx, aimDy) > 0.15) {
+            torch.targetAngleRad = Math.atan2(aimDy, aimDx);
+          }
 
           // Touch haptic feedback when pushing into boundary
           if (rotationController.isPushingLimit()) {
@@ -1192,6 +1354,16 @@ export default function PrismThreeScene({
           physics.hasInteracted = true;
           onFirstInteractionRef.current?.();
         }
+      } else {
+        // Normal mouse movement repositions the torch!
+        torch.hasUserMoved = true;
+        torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, worldX));
+        torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, worldY));
+
+        if (!physics.hasInteracted) {
+          physics.hasInteracted = true;
+          onFirstInteractionRef.current?.();
+        }
       }
     };
 
@@ -1199,6 +1371,7 @@ export default function PrismThreeScene({
       activeTouches.delete(e.pointerId);
       if (activeTouches.size === 0) {
         physics.isDragging = false;
+        torch.isAiming = false;
         physics.isShiftDragging = false;
         hapticTriggered = false;
       }
@@ -1225,7 +1398,7 @@ export default function PrismThreeScene({
       horizonMesh.scale.x=mobileScale;
 
       // Align incident beam to hit Face 0 at 45% height (z = 0) at rest yaw (+14°)
-      beamSource.x = camera.left - .2;
+      const defaultBeamSourceX = camera.left - .2;
       const targetLocalY = -0.05 * Math.sqrt(3);
       const targetLocalX = -0.55;
       const restYawRad = (PRISM_YAW_REST_DEG * Math.PI) / 180;
@@ -1234,9 +1407,17 @@ export default function PrismThreeScene({
       const targetWorldX = mobileOffsetX + mobileScale * (targetLocalX * cosY);
       const targetWorldY = prismPivotY * mobileScale + mobileScale * targetLocalY;
       const targetWorldZ = mobileScale * (-targetLocalX * sinY);
-      const t = (targetWorldX - beamSource.x) / beamDirVec.x;
-      beamSource.y = targetWorldY - t * beamDirVec.y;
-      beamSource.z = targetWorldZ;
+      const t = (targetWorldX - defaultBeamSourceX) / beamDirVec.x;
+      const defaultBeamSourceY = targetWorldY - t * beamDirVec.y;
+      const defaultBeamSourceZ = targetWorldZ;
+
+      if (!torch.hasUserMoved) {
+        torch.pos.set(defaultBeamSourceX, defaultBeamSourceY, defaultBeamSourceZ);
+        torch.targetPos.copy(torch.pos);
+        torch.angleRad = beamPitchRad;
+        torch.targetAngleRad = beamPitchRad;
+        beamSource.copy(torch.pos);
+      }
     };
     layout(container.clientWidth, container.clientHeight);
     const resizeObserver = new ResizeObserver((entries) => {
@@ -1495,6 +1676,23 @@ export default function PrismThreeScene({
       const finalIntensity = baseIntensity + revealBoost;
 
       // Section C.4: Synchronous physical optics solve in the SAME frame
+      // Update torch damping
+      torch.pos.x += (torch.targetPos.x - torch.pos.x) * 0.22;
+      torch.pos.y += (torch.targetPos.y - torch.pos.y) * 0.22;
+      torch.pos.z += (torch.targetPos.z - torch.pos.z) * 0.22;
+      torch.angleRad += (torch.targetAngleRad - torch.angleRad) * 0.22;
+      torch.dir.set(Math.cos(torch.angleRad), Math.sin(torch.angleRad), 0).normalize();
+      torch.tip.copy(torch.pos);
+
+      // Sync torch 3D mesh
+      torchMesh.group.position.copy(torch.pos);
+      torchMesh.group.rotation.z = torch.angleRad;
+      torchMesh.glowSprite.material.opacity = 0.90 * prismExitFade;
+      torchMesh.spillMesh.material.opacity = 0.12 * prismExitFade;
+
+      beamSource.copy(torch.tip);
+      beamDirVec.copy(torch.dir);
+
       prismGroup.updateMatrixWorld(true);
 
       const path = getLightPath({
@@ -1511,32 +1709,37 @@ export default function PrismThreeScene({
       perfStats.prismRight = (mobileOffsetX + mobileScale - camera.left) / (camera.right - camera.left);
 
       const bp = incidentBeamGeo.attributes.position.array as Float32Array;
-      const beamSourceW = .055; // bold ~7px core at left screen edge
+      const beamSourceW = .055; // bold ~7px core at torch emitter tip
       const beamEntryW = .024;  // crisp ~3px core at entry face
       const p1 = path.entryPoint;
+      const perpX = -beamDirVec.y;
+      const perpY = beamDirVec.x;
 
       if (!path.missed) {
         // Beam ends exactly at entry point P1 on the glass face
-        bp[0] = beamSource.x; bp[1] = beamSource.y + beamSourceW; bp[2] = beamSource.z;
-        bp[3] = beamSource.x; bp[4] = beamSource.y - beamSourceW; bp[5] = beamSource.z;
-        bp[6] = p1[0];        bp[7] = p1[1] + beamEntryW;        bp[8] = p1[2];
-        bp[9] = p1[0];        bp[10] = p1[1] + beamEntryW;       bp[11] = p1[2];
-        bp[12] = beamSource.x; bp[13] = beamSource.y - beamSourceW; bp[14] = beamSource.z;
-        bp[15] = p1[0];       bp[16] = p1[1] - beamEntryW;       bp[17] = p1[2];
+        bp[0] = beamSource.x + perpX * beamSourceW; bp[1] = beamSource.y + perpY * beamSourceW; bp[2] = beamSource.z;
+        bp[3] = beamSource.x - perpX * beamSourceW; bp[4] = beamSource.y - perpY * beamSourceW; bp[5] = beamSource.z;
+        bp[6] = p1[0] + perpX * beamEntryW;        bp[7] = p1[1] + perpY * beamEntryW;        bp[8] = p1[2];
+        bp[9] = p1[0] + perpX * beamEntryW;        bp[10] = p1[1] + perpY * beamEntryW;       bp[11] = p1[2];
+        bp[12] = beamSource.x - perpX * beamSourceW; bp[13] = beamSource.y - perpY * beamSourceW; bp[14] = beamSource.z;
+        bp[15] = p1[0] - perpX * beamEntryW;       bp[16] = p1[1] - perpY * beamEntryW;       bp[17] = p1[2];
+        incidentBeamMat.uniforms.uIsMissed.value = 0.0;
       } else {
         // Beam misses prism and continues straight through air
-        const farX = beamSource.x + beamDirVec.x * 25.0;
-        const farY = beamSource.y + beamDirVec.y * 25.0;
-        const farZ = beamSource.z + beamDirVec.z * 25.0;
-        bp[0] = beamSource.x; bp[1] = beamSource.y + beamSourceW; bp[2] = beamSource.z;
-        bp[3] = beamSource.x; bp[4] = beamSource.y - beamSourceW; bp[5] = beamSource.z;
-        bp[6] = farX;         bp[7] = farY + beamSourceW;        bp[8] = farZ;
-        bp[9] = farX;         bp[10] = farY + beamSourceW;       bp[11] = farZ;
-        bp[12] = beamSource.x; bp[13] = beamSource.y - beamSourceW; bp[14] = beamSource.z;
-        bp[15] = farX;        bp[16] = farY - beamSourceW;       bp[17] = farZ;
+        const farDist = 30.0;
+        const farX = beamSource.x + beamDirVec.x * farDist;
+        const farY = beamSource.y + beamDirVec.y * farDist;
+        const farZ = beamSource.z + beamDirVec.z * farDist;
+        bp[0] = beamSource.x + perpX * beamSourceW; bp[1] = beamSource.y + perpY * beamSourceW; bp[2] = beamSource.z;
+        bp[3] = beamSource.x - perpX * beamSourceW; bp[4] = beamSource.y - perpY * beamSourceW; bp[5] = beamSource.z;
+        bp[6] = farX + perpX * beamSourceW;         bp[7] = farY + perpY * beamSourceW;        bp[8] = farZ;
+        bp[9] = farX + perpX * beamSourceW;         bp[10] = farY + perpY * beamSourceW;       bp[11] = farZ;
+        bp[12] = beamSource.x - perpX * beamSourceW; bp[13] = beamSource.y - perpY * beamSourceW; bp[14] = beamSource.z;
+        bp[15] = farX - perpX * beamSourceW;        bp[16] = farY - perpY * beamSourceW;       bp[17] = farZ;
+        incidentBeamMat.uniforms.uIsMissed.value = 1.0;
       }
       incidentBeamGeo.attributes.position.needsUpdate = true;
-      incidentBeamMat.uniforms.uOpacity.value = Math.min(1.0, finalIntensity * 0.96);
+      incidentBeamMat.uniforms.uOpacity.value = Math.min(1.0, finalIntensity * 0.96 * prismExitFade);
 
       // Update Internal Path Geometry (smooth continuous chromatic ribbon)
       const ipPos = internalPathGeo.attributes.position.array as Float32Array;
@@ -1653,10 +1856,49 @@ export default function PrismThreeScene({
         floorPoolMat.opacity = 0.0;
       }
 
+      // Send real-time physical optics data to HUD
+      if (onOpticsUpdateRef.current) {
+        const spread = Math.abs((path.bands[6]?.deviationDeg ?? 0) - (path.bands[0]?.deviationDeg ?? 0));
+        const allTir = path.bands.every((b) => b.totalInternalReflection);
+        const incDeg = Math.abs(torch.angleRad * (180 / Math.PI) - (displayedYawDeg - 30.0));
+        onOpticsUpdateRef.current({
+          incidentAngleDeg: path.missed ? 0.0 : Math.min(89.9, Math.abs(incDeg)),
+          refractedAngleDeg: path.missed ? 0.0 : Math.asin(Math.min(0.99, Math.sin(Math.min(89.9, Math.abs(incDeg)) * Math.PI / 180) / 1.5168)) * 180 / Math.PI,
+          spreadDeg: path.missed ? 0.0 : spread,
+          isTir: !path.missed && allTir,
+          isMissed: path.missed,
+          entryFace: path.entryFaceIndex === 0 ? "Left Face" : path.entryFaceIndex === 1 ? "Right Face" : "Base Face",
+          n_d: 1.5168,
+        });
+      }
+
       // Section E: Update Debug Optics HUD if active
       if (debugOverlayEl) {
         const spreadDeg = Math.abs((path.bands[6]?.deviationDeg ?? 0) - (path.bands[0]?.deviationDeg ?? 0));
         debugOverlayEl.textContent = `Physical Optics (N-BK7) · ${currentGlass} · ${perfStats.fps} FPS · Yaw: ${displayedYawDeg.toFixed(1)}° · Spread: ${spreadDeg.toFixed(1)}°`;
+      }
+
+      // Expose window.__PRISM_TORCH__ for interactive testing and automation
+      if (typeof window !== "undefined") {
+        (window as unknown as { __PRISM_TORCH__?: {
+          pos: [number, number, number];
+          angleDeg: number;
+          dir: [number, number, number];
+          missed: boolean;
+          setTorch: (x: number, y: number, angleDeg: number) => void;
+        }}).__PRISM_TORCH__ = {
+          pos: [torch.pos.x, torch.pos.y, torch.pos.z],
+          angleDeg: torch.angleRad * (180 / Math.PI),
+          dir: [torch.dir.x, torch.dir.y, torch.dir.z],
+          missed: path.missed,
+          setTorch: (x: number, y: number, angleDeg: number) => {
+            torch.pos.set(x, y, 0);
+            torch.targetPos.set(x, y, 0);
+            torch.angleRad = (angleDeg * Math.PI) / 180;
+            torch.targetAngleRad = (angleDeg * Math.PI) / 180;
+            torch.hasUserMoved = true;
+          },
+        };
       }
 
       // Expose window.__PRISM_STATE__ ONLY in debug/test mode
@@ -1762,7 +2004,12 @@ export default function PrismThreeScene({
       cubeTexture.dispose();
       posterTexture.dispose();
 
+      torchMesh.dispose();
+      scene.remove(torchMesh.group);
       renderer.dispose();
+      if ((window as unknown as { __PRISM_TORCH__?: unknown }).__PRISM_TORCH__) {
+        (window as unknown as { __PRISM_TORCH__?: unknown }).__PRISM_TORCH__ = null;
+      }
       if ((window as unknown as { __PRISM_RENDERER__?: unknown }).__PRISM_RENDERER__ === renderer) {
         (window as unknown as { __PRISM_RENDERER__?: unknown }).__PRISM_RENDERER__ = null;
       }
