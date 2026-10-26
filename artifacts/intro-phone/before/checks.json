@@ -1,0 +1,222 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "errors": [],
+    "overflow": false,
+    "glError": 0,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 2.17,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 0.85,
+      "drawCalls": 20,
+      "triangles": 196,
+      "fanWidthRatio": 0.478347648666209,
+      "prismLeft": 0.07294139194139196,
+      "prismRight": 0.6170586080586081
+    },
+    "controls": [
+      {
+        "label": "Toggle optical physics data overlay",
+        "x": 16,
+        "y": 14.5,
+        "width": 103.734375,
+        "height": 29,
+        "top": 14.5,
+        "right": 119.734375,
+        "bottom": 43.5,
+        "left": 16
+      },
+      {
+        "label": "Skip intro",
+        "x": 278.046875,
+        "y": 14,
+        "width": 95.953125,
+        "height": 30,
+        "top": 14,
+        "right": 374,
+        "bottom": 44,
+        "left": 278.046875
+      },
+      {
+        "label": "Enter the PRISM AI",
+        "x": 99.984375,
+        "y": 745.3125,
+        "width": 190,
+        "height": 46,
+        "top": 745.3125,
+        "right": 289.984375,
+        "bottom": 791.3125,
+        "left": 99.984375
+      }
+    ]
+  },
+  {
+    "width": 360,
+    "height": 680,
+    "errors": [],
+    "overflow": false,
+    "glError": 0,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 2.21,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 0.85,
+      "drawCalls": 20,
+      "triangles": 196,
+      "fanWidthRatio": 0.5008129163453913,
+      "prismLeft": 0.10753968253968252,
+      "prismRight": 0.5824603174603175
+    },
+    "controls": [
+      {
+        "label": "Toggle optical physics data overlay",
+        "x": 16,
+        "y": 14.5,
+        "width": 103.734375,
+        "height": 29,
+        "top": 14.5,
+        "right": 119.734375,
+        "bottom": 43.5,
+        "left": 16
+      },
+      {
+        "label": "Skip intro",
+        "x": 248.046875,
+        "y": 14,
+        "width": 95.953125,
+        "height": 30,
+        "top": 14,
+        "right": 344,
+        "bottom": 44,
+        "left": 248.046875
+      },
+      {
+        "label": "Enter the PRISM AI",
+        "x": 84.984375,
+        "y": 581.3125,
+        "width": 190,
+        "height": 46,
+        "top": 581.3125,
+        "right": 274.984375,
+        "bottom": 627.3125,
+        "left": 84.984375
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "errors": [],
+    "overflow": false,
+    "glError": 0,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 1.97,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 0.85,
+      "drawCalls": 20,
+      "triangles": 196,
+      "fanWidthRatio": 0.5101094898880518,
+      "prismLeft": 0.12185714285714286,
+      "prismRight": 0.5681428571428572
+    },
+    "controls": [
+      {
+        "label": "Toggle optical physics data overlay",
+        "x": 16,
+        "y": 14.5,
+        "width": 103.734375,
+        "height": 29,
+        "top": 14.5,
+        "right": 119.734375,
+        "bottom": 43.5,
+        "left": 16
+      },
+      {
+        "label": "Skip intro",
+        "x": 208.046875,
+        "y": 14,
+        "width": 95.953125,
+        "height": 30,
+        "top": 14,
+        "right": 304,
+        "bottom": 44,
+        "left": 208.046875
+      },
+      {
+        "label": "Enter the PRISM AI",
+        "x": 64.984375,
+        "y": 469.3125,
+        "width": 190,
+        "height": 46,
+        "top": 469.3125,
+        "right": 254.984375,
+        "bottom": 515.3125,
+        "left": 64.984375
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "errors": [],
+    "overflow": false,
+    "glError": 0,
+    "performance": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 2.67,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 1.25,
+      "drawCalls": 20,
+      "triangles": 196,
+      "fanWidthRatio": 0.471419434200382,
+      "prismLeft": 0.3543805010155721,
+      "prismRight": 0.5656194989844279
+    },
+    "controls": [
+      {
+        "label": "Toggle optical physics data overlay",
+        "x": 33.75,
+        "y": 17.5,
+        "width": 103.734375,
+        "height": 29,
+        "top": 17.5,
+        "right": 137.484375,
+        "bottom": 46.5,
+        "left": 33.75
+      },
+      {
+        "label": "Skip intro",
+        "x": 701.375,
+        "y": 16,
+        "width": 108.875,
+        "height": 32,
+        "top": 16,
+        "right": 810.25,
+        "bottom": 48,
+        "left": 701.375
+      },
+      {
+        "label": "Enter the PRISM AI",
+        "x": 317,
+        "y": 336,
+        "width": 210,
+        "height": 40,
+        "top": 336,
+        "right": 527,
+        "bottom": 376,
+        "left": 317
+      }
+    ]
+  }
+]

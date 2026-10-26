@@ -400,6 +400,25 @@
   font-weight: 600;
 }
 
+.prism-intro__hud-credit {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  color: #9f8bb8;
+  line-height: 1.4;
+}
+
+.prism-intro__hud-credit a {
+  color: #c4b5fd;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prism-intro__hud-credit a:hover {
+  color: #f3e8ff;
+}
+
 /* --------------------------------------------------------------------------
    Tactile Interaction Hint
    "CONTROL THE LIGHT / Move your torch. Aim at the prism. Discover the spectrum."

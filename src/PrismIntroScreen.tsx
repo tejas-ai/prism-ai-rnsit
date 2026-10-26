@@ -444,6 +444,18 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
               </strong>
             </div>
           </div>
+          <div className="prism-intro__hud-credit">
+            <span>3D Torch: </span>
+            <a
+              href="https://sketchfab.com/3d-models/small-plastic-torch-ef0f2ea9ba7c49a6a479ee8e35f9765e"
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={showOpticsHud ? 0 : -1}
+            >
+              Small Plastic Torch
+            </a>
+            <span> by Console Art Cybernetic (CC BY 4.0)</span>
+          </div>
         </aside>
       )}
 

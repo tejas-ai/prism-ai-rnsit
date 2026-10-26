@@ -221,4 +221,49 @@ Upgraded the optical dispersion renderer to simulate and visualize the complete 
 - **Full Playwright Suite**: All 21 tests passed (100% green, 1.2m).
 - **Test Integrity**: Zero modifications to existing tests in `tests/` or `src/main.tsx`.
 
+---
+
+## 8. Realistic 3D Torch Model Integration (`small_plastic_torch.glb`) (Completed)
+
+### 3D Asset Identification & Geometry Calibration:
+1. **Asset Location**: Placed model at `public/models/small_plastic_torch.glb` (4,070,052 bytes).
+2. **Mesh Hierarchy & Geometry**:
+   - Inspected binary GLB headers, accessors, and meshes via Three.js `GLTFLoader`:
+     - Plastic Body: `small_plastic_torch_body_0` (8,181 vertices, bounds $[-0.0275, -0.1151, -0.0275]$ to $[+0.0722, +0.1124, +0.0275]$).
+     - Glass Lens: `small_plastic_torch_glass_0` (65 vertices, bounds $[-0.0190, -0.1121, -0.0190]$ to $[+0.0190, -0.1120, +0.0190]$).
+   - **Lens Position**: Centered exactly at $(0.0, -0.11204, 0.0)$ in local model space.
+   - **Lens Normal / Forward Direction**: Vector points along local $-Y$ ($[0.0, -0.9908, 0.0]$).
+
+### Mathematical Rigging & Beam Alignment:
+1. **Transform Hierarchy**:
+   - `torchMesh.group` (world position `torch.pos`, yaw `torch.angleRad`, pitch `torchMesh.group.rotation.x = Math.sin(torch.angleRad) * 0.10`).
+   - `pivot` (rotation: $\text{rot}_z = +\frac{\pi}{2}$ rad), mapping local $-Y$ to the canonical forward ray vector $+X$.
+   - `model` (scale: $4.2$, position offset: $(0.0, +0.11204 \times 4.2, 0.0)$), centering the lens exactly at the root origin $(0, 0, 0)$.
+2. **Kinematic Precision**:
+   - The white light beam emanates directly from $(0, 0, 0)$ in group space, corresponding to the physical glass lens center.
+   - Angular alignment between the 3D model body/lens and optical beam direction is verified at $0.000000^\circ$ difference across full $360^\circ$ rotation.
+   - Smooth shortest-angle delta interpolation in `render()` prevents flipping when crossing $\pm\pi$.
+
+### PBR Materials & Visual Polish:
+1. **Plastic Body**: `roughness = 0.38`, `metalness = 0.12`, environment reflection mapped with intensity $1.0$.
+2. **Glass Lens**: `transparent = true`, `opacity = 0.88`, `roughness = 0.05`, `metalness = 0.05`, glowing bulb emission `emissive = 0xfff8ee`, `emissiveIntensity = 2.2`, `depthWrite = false`.
+3. **Atmospheric Flare & Volumetric Beam**: Seamlessly anchored at the lens vertex, projecting smoothly into the scene.
+
+### Creator Attribution & License:
+- Creator: **Console Art Cybernetic**
+- Asset: *"Small Plastic Torch"*
+- License: **Creative Commons Attribution (CC BY 4.0)**
+- Displayed cleanly in the Optics HUD (`O` key / button) with an external link to the Sketchfab source.
+
+### Security & CSP:
+- Updated `server/app.mjs` Helmet Content Security Policy to include `blob:` and `data:` under `imgSrc` and `connectSrc` to support `GLTFLoader` embedded texture unpacking without policy errors.
+
+### Verification Proofs:
+- **TypeScript**: `npx tsc --noEmit` $\implies$ **0 errors**.
+- **Backend Unit Tests**: `node --test tests/backend.test.mjs` $\implies$ **18 / 18 passed** (100%).
+- **Optics Unit Tests**: `node --test tests/prism-optics.test.mjs tests/prism-rotation.test.mjs` $\implies$ **16 / 16 passed** (100%).
+- **Full Playwright Suite**: All 21 tests passed across all specs (100% green).
+- **Visual Evidence**: Screenshots refreshed in `artifacts/intro-torch/` and synced to brain directory.
+
+
 

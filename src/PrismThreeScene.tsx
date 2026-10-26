@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
 import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
@@ -163,13 +164,19 @@ const ThickIncidentBeamShader = {
 };
 
 /**
- * Creates a precision 3D virtual flashlight indicator in Three.js
- * Brushed titanium casing, front collar, circular emitter lens aperture, and soft lens glow.
+ * Creates the 3D virtual flashlight indicator in Three.js.
+ * Loads the realistic `small_plastic_torch.glb` model (Console Art Cybernetic, CC BY 4.0),
+ * identifies the lens mesh (`small_plastic_torch_glass_0`) and body mesh (`small_plastic_torch_body_0`),
+ * derives the emission origin and forward normal directly from the lens geometry,
+ * and seamlessly synchronizes the white beam direction.
  */
-function createTorchMesh() {
+function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
   const group = new THREE.Group();
+  let realisticPivot: THREE.Group | null = null;
+  let isDisposed = false;
 
-  // 1. Sleek metallic flashlight barrel (oriented along local -X, nozzle at origin)
+  // Temporary lightweight placeholder shown during the initial few ms before GLB parses
+  const placeholderGroup = new THREE.Group();
   const bodyGeo = new THREE.CylinderGeometry(0.065, 0.052, 0.32, 24);
   bodyGeo.rotateZ(-Math.PI / 2);
   bodyGeo.translate(-0.16, 0, 0);
@@ -179,9 +186,8 @@ function createTorchMesh() {
     shininess: 64,
   });
   const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
-  group.add(bodyMesh);
+  placeholderGroup.add(bodyMesh);
 
-  // 2. Beveled front collar (slightly wider head ring)
   const collarGeo = new THREE.CylinderGeometry(0.078, 0.066, 0.08, 24);
   collarGeo.rotateZ(-Math.PI / 2);
   collarGeo.translate(-0.04, 0, 0);
@@ -191,19 +197,18 @@ function createTorchMesh() {
     shininess: 96,
   });
   const collarMesh = new THREE.Mesh(collarGeo, collarMat);
-  group.add(collarMesh);
+  placeholderGroup.add(collarMesh);
 
-  // 3. Emitter lens aperture (circular emitter at tip, facing +X)
   const emitterGeo = new THREE.CircleGeometry(0.062, 24);
   emitterGeo.rotateY(Math.PI / 2);
   emitterGeo.translate(0.002, 0, 0);
-  const emitterMat = new THREE.MeshBasicMaterial({
-    color: 0xffffff,
-  });
+  const emitterMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const emitterMesh = new THREE.Mesh(emitterGeo, emitterMat);
-  group.add(emitterMesh);
+  placeholderGroup.add(emitterMesh);
 
-  // 4. Soft lavender-white lens glow sprite at nozzle tip
+  group.add(placeholderGroup);
+
+  // Soft lavender-white lens glow sprite at nozzle tip
   const glowCanvas = document.createElement("canvas");
   glowCanvas.width = 128;
   glowCanvas.height = 128;
@@ -233,7 +238,7 @@ function createTorchMesh() {
   glowSprite.position.set(0.02, 0, 0);
   group.add(glowSprite);
 
-  // 5. Delicate light spill cone right at the emitter nozzle
+  // Light spill cone at the emitter nozzle
   const spillGeo = new THREE.ConeGeometry(0.12, 0.35, 20, 1, true);
   spillGeo.rotateZ(-Math.PI / 2);
   spillGeo.translate(0.18, 0, 0);
@@ -248,17 +253,131 @@ function createTorchMesh() {
   const spillMesh = new THREE.Mesh(spillGeo, spillMat);
   group.add(spillMesh);
 
-  return {
-    group,
-    glowSprite,
-    spillMesh,
-    dispose() {
+  // Asynchronously load the realistic 3D torch model
+  const gltfLoader = new GLTFLoader();
+  gltfLoader.load(
+    "/models/small_plastic_torch.glb",
+    (gltf) => {
+      if (isDisposed) {
+        gltf.scene.traverse((obj) => {
+          if ((obj as THREE.Mesh).isMesh) {
+            const m = obj as THREE.Mesh;
+            m.geometry?.dispose();
+            if (Array.isArray(m.material)) m.material.forEach((mat) => mat.dispose());
+            else m.material?.dispose();
+          }
+        });
+        return;
+      }
+
+      const model = gltf.scene;
+      let glassMesh: THREE.Mesh | null = null;
+      let bodyMesh: THREE.Mesh | null = null;
+
+      model.traverse((child) => {
+        if ((child as THREE.Mesh).isMesh) {
+          const mesh = child as THREE.Mesh;
+          const name = mesh.name.toLowerCase();
+          if (name.includes("glass")) {
+            glassMesh = mesh;
+            mesh.geometry.computeBoundingBox();
+            const gMat = mesh.material as THREE.MeshStandardMaterial;
+            if (gMat) {
+              gMat.transparent = true;
+              gMat.opacity = 0.88;
+              gMat.roughness = 0.05;
+              gMat.metalness = 0.05;
+              gMat.emissive = new THREE.Color(0xfff8ee);
+              gMat.emissiveIntensity = 2.2; // Glowing bulb behind lens
+              if (cubeTexture) {
+                gMat.envMap = cubeTexture;
+                gMat.envMapIntensity = 2.0;
+              }
+              gMat.depthWrite = false;
+              gMat.needsUpdate = true;
+            }
+          } else if (name.includes("body")) {
+            bodyMesh = mesh;
+            mesh.geometry.computeBoundingBox();
+            const bMat = mesh.material as THREE.MeshStandardMaterial;
+            if (bMat) {
+              bMat.roughness = 0.38;
+              bMat.metalness = 0.12;
+              if (cubeTexture) {
+                bMat.envMap = cubeTexture;
+                bMat.envMapIntensity = 1.0;
+              }
+              bMat.needsUpdate = true;
+            }
+          }
+        }
+      });
+
+      // Calculate lens center from actual glass geometry bounds
+      const glassCenter = new THREE.Vector3();
+      const resolvedGlass = (glassMesh as THREE.Mesh | null);
+      if (resolvedGlass && resolvedGlass.geometry && resolvedGlass.geometry.boundingBox) {
+        resolvedGlass.geometry.boundingBox.getCenter(glassCenter);
+      } else {
+        glassCenter.set(0, -0.11204, 0);
+      }
+
+      const TORCH_SCALE = 4.2;
+      model.scale.setScalar(TORCH_SCALE);
+      model.position.set(
+        -glassCenter.x * TORCH_SCALE,
+        -glassCenter.y * TORCH_SCALE,
+        -glassCenter.z * TORCH_SCALE
+      );
+
+      // Model's lens normal points strictly along local -Y.
+      // Rotating by +PI/2 around Z aligns the -Y forward normal directly with +X (the beam axis)!
+      const pivot = new THREE.Group();
+      pivot.rotation.z = Math.PI / 2;
+      pivot.add(model);
+
+      realisticPivot = pivot;
+
+      // Swap out the procedural placeholder
+      group.remove(placeholderGroup);
       bodyGeo.dispose();
       bodyMat.dispose();
       collarGeo.dispose();
       collarMat.dispose();
       emitterGeo.dispose();
       emitterMat.dispose();
+
+      group.add(pivot);
+    },
+    undefined,
+    (err) => {
+      console.warn("Could not load /models/small_plastic_torch.glb; running procedural fallback:", err);
+    }
+  );
+
+  return {
+    group,
+    glowSprite,
+    spillMesh,
+    dispose() {
+      isDisposed = true;
+      if (realisticPivot) {
+        realisticPivot.traverse((obj) => {
+          if ((obj as THREE.Mesh).isMesh) {
+            const m = obj as THREE.Mesh;
+            m.geometry?.dispose();
+            if (Array.isArray(m.material)) m.material.forEach((mat) => mat.dispose());
+            else m.material?.dispose();
+          }
+        });
+      } else {
+        bodyGeo.dispose();
+        bodyMat.dispose();
+        collarGeo.dispose();
+        collarMat.dispose();
+        emitterGeo.dispose();
+        emitterMat.dispose();
+      }
       glowTex.dispose();
       glowMat.dispose();
       spillGeo.dispose();
@@ -1097,8 +1216,8 @@ export default function PrismThreeScene({
     lateralLines.renderOrder = 1;
     prismGroup.add(lateralLines);
 
-    // 8. Section C.1: Physical Prism Geometry & Interactive Virtual Flashlight (Torch)
-    const torchMesh = createTorchMesh();
+    // 8. Section C.1: Physical Prism Geometry & Interactive Realistic 3D Flashlight (Torch)
+    const torchMesh = createTorchMesh(cubeTexture);
     scene.add(torchMesh.group);
 
     const beamPitchDeg = 8.5; // initial rising ~8.5° slope into prism entry face at 45% height
@@ -1859,13 +1978,20 @@ export default function PrismThreeScene({
       torch.pos.x += (torch.targetPos.x - torch.pos.x) * 0.22;
       torch.pos.y += (torch.targetPos.y - torch.pos.y) * 0.22;
       torch.pos.z += (torch.targetPos.z - torch.pos.z) * 0.22;
-      torch.angleRad += (torch.targetAngleRad - torch.angleRad) * 0.22;
+
+      // Shortest-angle delta wrapping for smooth 360° continuous rotation
+      let angleDiff = torch.targetAngleRad - torch.angleRad;
+      while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+      while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+      torch.angleRad += angleDiff * 0.22;
+
       torch.dir.set(Math.cos(torch.angleRad), Math.sin(torch.angleRad), 0).normalize();
       torch.tip.copy(torch.pos);
 
       // Sync torch 3D mesh
       torchMesh.group.position.copy(torch.pos);
       torchMesh.group.rotation.z = torch.angleRad;
+      torchMesh.group.rotation.x = Math.sin(torch.angleRad) * 0.10;
       torchMesh.glowSprite.material.opacity = 0.90 * prismExitFade;
       torchMesh.spillMesh.material.opacity = 0.12 * prismExitFade;
 
