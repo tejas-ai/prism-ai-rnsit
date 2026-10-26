@@ -235,19 +235,28 @@ Upgraded the optical dispersion renderer to simulate and visualize the complete 
    - **Lens Normal / Forward Direction**: Vector points along local $-Y$ ($[0.0, -0.9908, 0.0]$).
 
 ### Mathematical Rigging & Beam Alignment:
-1. **Transform Hierarchy**:
-   - `torchMesh.group` (world position `torch.pos`, yaw `torch.angleRad`, pitch `torchMesh.group.rotation.x = Math.sin(torch.angleRad) * 0.10`).
-   - `pivot` (rotation: $\text{rot}_z = +\frac{\pi}{2}$ rad), mapping local $-Y$ to the canonical forward ray vector $+X$.
-   - `model` (scale: $4.2$, position offset: $(0.0, +0.11204 \times 4.2, 0.0)$), centering the lens exactly at the root origin $(0, 0, 0)$.
-2. **Kinematic Precision**:
-   - The white light beam emanates directly from $(0, 0, 0)$ in group space, corresponding to the physical glass lens center.
-   - Angular alignment between the 3D model body/lens and optical beam direction is verified at $0.000000^\circ$ difference across full $360^\circ$ rotation.
-   - Smooth shortest-angle delta interpolation in `render()` prevents flipping when crossing $\pm\pi$.
+1. **Model Coordinate Space & Axis Calibration**:
+   - In `small_plastic_torch.glb` scene hierarchy, the flashlight cylinder natively lies along the **$Z$-axis**, with lens center at $(0.0, 0.026333, 0.112041)$ pointing along **$+Z$**, and tail cap at $(0.0, 0.026333, -0.112041)$.
+   - Top switch/ribbed grip sits at $+X$.
+2. **Three-Group Rig**:
+   - `group`: World position `torch.pos`, yaw rotation $\text{rot}_z = \text{torch.angleRad}$.
+   - `rollGroup`: Roll around longitudinal beam axis ($X$) by $\approx 160^\circ$ ($\pi - 0.35$ rad), tilting the flashlight's top switch, grip ridges, and contoured plastic body into view toward the camera. Includes dynamic vertical pitch $\text{rot}_y = \sin(\theta) \times 0.10$.
+   - `pivotGroup`: Rotation $\text{rot}_y = +\frac{\pi}{2}$, transforming model's native $+Z$ forward axis into the canonical $+X$ beam direction.
+   - `modelHolder`: Scaled to $4.8$ and offset by $-\vec{P}_{\text{lens}} \times 4.8$, ensuring the physical glass lens center sits exactly at $(0, 0, 0)$ in `pivotGroup`.
+   - `emitterAnchor`: Attached at $(0, 0, 0)$ in `pivotGroup`. Incident white light originates directly at `emitterAnchor.getWorldPosition(beamSource)`.
+3. **Unified Single-Object Architecture (No Duplicate Procedural Geometry)**:
+   - Completely eliminated the duplicate procedural cone (`spillMesh`) and procedural placeholder geometry.
+   - The imported GLB is the single, unified 3D flashlight object in the scene.
+   - Beam alignment is derived dynamically from `emitterAnchor.getWorldPosition()` and `torchMesh.getForwardDirection()`.
+4. **Natural Free-Movement Aiming & 360° Exploration**:
+   - Free mouse movement naturally points the torch towards the prism's optical entry focus, allowing visitors to discover the continuous 7-color rainbow immediately from any position.
+   - Click-and-drag outside the prism allows free manual 360° aiming in any direction (including aiming away for air misses, or steep angles for total internal reflection).
+   - Prism remains completely stationary with zero parallax tilt unless directly grabbed.
 
 ### PBR Materials & Visual Polish:
-1. **Plastic Body**: `roughness = 0.38`, `metalness = 0.12`, environment reflection mapped with intensity $1.0$.
-2. **Glass Lens**: `transparent = true`, `opacity = 0.88`, `roughness = 0.05`, `metalness = 0.05`, glowing bulb emission `emissive = 0xfff8ee`, `emissiveIntensity = 2.2`, `depthWrite = false`.
-3. **Atmospheric Flare & Volumetric Beam**: Seamlessly anchored at the lens vertex, projecting smoothly into the scene.
+1. **Plastic Body**: Original high-resolution PBR textures (baseColor, roughness, metallic, normal, occlusion) preserved. Frontal key light (`DirectionalLight` 2.2) and soft fill light (1.2) illuminate plastic molding details and ridges.
+2. **Glass Lens**: Enhanced PBR transparency (`opacity = 0.90, roughness = 0.06, metalness = 0.05`), glowing bulb emission `emissive = 0xfff8ee, emissiveIntensity = 2.4`, `depthWrite = false`.
+3. **Lens Surface Glow**: Subtly anchored at $(0.005, 0, 0)$ on the glass lens face.
 
 ### Creator Attribution & License:
 - Creator: **Console Art Cybernetic**
@@ -255,15 +264,17 @@ Upgraded the optical dispersion renderer to simulate and visualize the complete 
 - License: **Creative Commons Attribution (CC BY 4.0)**
 - Displayed cleanly in the Optics HUD (`O` key / button) with an external link to the Sketchfab source.
 
-### Security & CSP:
-- Updated `server/app.mjs` Helmet Content Security Policy to include `blob:` and `data:` under `imgSrc` and `connectSrc` to support `GLTFLoader` embedded texture unpacking without policy errors.
-
 ### Verification Proofs:
 - **TypeScript**: `npx tsc --noEmit` $\implies$ **0 errors**.
 - **Backend Unit Tests**: `node --test tests/backend.test.mjs` $\implies$ **18 / 18 passed** (100%).
 - **Optics Unit Tests**: `node --test tests/prism-optics.test.mjs tests/prism-rotation.test.mjs` $\implies$ **16 / 16 passed** (100%).
-- **Full Playwright Suite**: All 21 tests passed across all specs (100% green).
-- **Visual Evidence**: Screenshots refreshed in `artifacts/intro-torch/` and synced to brain directory.
+- **Full Playwright Suite**: All 21 tests passed across all specs (100% green, 1.3m).
+- **Visual Evidence**: Screenshots refreshed and verified in `artifacts/`:
+  - `mouse-left.png`: Flashlight body, switch, and lens emitting beam directly into prism with full continuous rainbow emergence.
+  - `mouse-above.png`: Top-down illumination with spectrum emerging bottom-left.
+  - `mouse-right.png`: 360° right-side illumination into Face 1.
+  - `mouse-aim-away.png`: Torch aimed away into the sky; beam shoots through air; zero phantom rainbow.
+  - `fresh-load-torch.png`: Initial page load with torch properly framed on the left, emitting beam and dispersing.
 
 
 

@@ -172,43 +172,28 @@ const ThickIncidentBeamShader = {
  */
 function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
   const group = new THREE.Group();
-  let realisticPivot: THREE.Group | null = null;
-  let isDisposed = false;
+  group.name = "torchRootGroup";
 
-  // Temporary lightweight placeholder shown during the initial few ms before GLB parses
-  const placeholderGroup = new THREE.Group();
-  const bodyGeo = new THREE.CylinderGeometry(0.065, 0.052, 0.32, 24);
-  bodyGeo.rotateZ(-Math.PI / 2);
-  bodyGeo.translate(-0.16, 0, 0);
-  const bodyMat = new THREE.MeshPhongMaterial({
-    color: 0xd8d0f5,
-    specular: 0xd8d0f5,
-    shininess: 64,
-  });
-  const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
-  placeholderGroup.add(bodyMesh);
+  // 1. Roll group: presents the upper switch/grip and ribbed body slightly toward the camera (Z)
+  const rollGroup = new THREE.Group();
+  rollGroup.name = "torchRollGroup";
+  // Roll around beam axis (X) by ~160° so top details, switch and side grip face toward camera
+  rollGroup.rotation.x = Math.PI - 0.35;
+  group.add(rollGroup);
 
-  const collarGeo = new THREE.CylinderGeometry(0.078, 0.066, 0.08, 24);
-  collarGeo.rotateZ(-Math.PI / 2);
-  collarGeo.translate(-0.04, 0, 0);
-  const collarMat = new THREE.MeshPhongMaterial({
-    color: 0xf4f0ff,
-    specular: 0xffffff,
-    shininess: 96,
-  });
-  const collarMesh = new THREE.Mesh(collarGeo, collarMat);
-  placeholderGroup.add(collarMesh);
+  // 2. Pivot group: maps model's native +Z forward axis to canonical +X beam direction
+  const pivotGroup = new THREE.Group();
+  pivotGroup.name = "torchPivotGroup";
+  pivotGroup.rotation.y = Math.PI / 2;
+  rollGroup.add(pivotGroup);
 
-  const emitterGeo = new THREE.CircleGeometry(0.062, 24);
-  emitterGeo.rotateY(Math.PI / 2);
-  emitterGeo.translate(0.002, 0, 0);
-  const emitterMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-  const emitterMesh = new THREE.Mesh(emitterGeo, emitterMat);
-  placeholderGroup.add(emitterMesh);
+  // 3. Emitter anchor placed at the exact center of the flashlight lens
+  const emitterAnchor = new THREE.Object3D();
+  emitterAnchor.name = "lensEmitterAnchor";
+  emitterAnchor.position.set(0, 0, 0);
+  pivotGroup.add(emitterAnchor);
 
-  group.add(placeholderGroup);
-
-  // Soft lavender-white lens glow sprite at nozzle tip
+  // 4. Compact lens glow flare directly on the glass lens surface (no disconnected cone/spill)
   const glowCanvas = document.createElement("canvas");
   glowCanvas.width = 128;
   glowCanvas.height = 128;
@@ -216,8 +201,8 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
   if (gCtx) {
     const grad = gCtx.createRadialGradient(64, 64, 0, 64, 64, 60);
     grad.addColorStop(0.0, "rgba(255, 255, 255, 1.0)");
-    grad.addColorStop(0.2, "rgba(235, 220, 255, 0.75)");
-    grad.addColorStop(0.55, "rgba(180, 150, 255, 0.22)");
+    grad.addColorStop(0.25, "rgba(240, 230, 255, 0.85)");
+    grad.addColorStop(0.60, "rgba(180, 150, 255, 0.20)");
     grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
     gCtx.fillStyle = grad;
     gCtx.beginPath();
@@ -234,26 +219,19 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
     depthWrite: false,
   });
   const glowSprite = new THREE.Sprite(glowMat);
-  glowSprite.scale.set(0.35, 0.35, 1);
-  glowSprite.position.set(0.02, 0, 0);
-  group.add(glowSprite);
+  glowSprite.scale.set(0.20, 0.20, 1);
+  glowSprite.position.set(0.005, 0, 0);
+  pivotGroup.add(glowSprite);
 
-  // Light spill cone at the emitter nozzle
-  const spillGeo = new THREE.ConeGeometry(0.12, 0.35, 20, 1, true);
-  spillGeo.rotateZ(-Math.PI / 2);
-  spillGeo.translate(0.18, 0, 0);
-  const spillMat = new THREE.MeshBasicMaterial({
-    color: 0xf5eeff,
-    transparent: true,
-    opacity: 0.12,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    depthWrite: false,
-  });
-  const spillMesh = new THREE.Mesh(spillGeo, spillMat);
-  group.add(spillMesh);
+  // 5. Model holder group holding the loaded 3D GLTF asset
+  const modelHolder = new THREE.Group();
+  modelHolder.name = "torchModelHolder";
+  pivotGroup.add(modelHolder);
 
-  // Asynchronously load the realistic 3D torch model
+  let isDisposed = false;
+  let loadedScene: THREE.Group | null = null;
+
+  // Load the realistic 3D torch model (Console Art Cybernetic, CC BY 4.0)
   const gltfLoader = new GLTFLoader();
   gltfLoader.load(
     "/models/small_plastic_torch.glb",
@@ -270,42 +248,37 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
         return;
       }
 
-      const model = gltf.scene;
-      let glassMesh: THREE.Mesh | null = null;
-      let bodyMesh: THREE.Mesh | null = null;
+      loadedScene = gltf.scene;
 
-      model.traverse((child) => {
+      // Enhance PBR materials while strictly preserving original textures, normal maps, and details
+      gltf.scene.traverse((child) => {
         if ((child as THREE.Mesh).isMesh) {
           const mesh = child as THREE.Mesh;
           const name = mesh.name.toLowerCase();
           if (name.includes("glass")) {
-            glassMesh = mesh;
-            mesh.geometry.computeBoundingBox();
             const gMat = mesh.material as THREE.MeshStandardMaterial;
             if (gMat) {
               gMat.transparent = true;
-              gMat.opacity = 0.88;
-              gMat.roughness = 0.05;
+              gMat.opacity = 0.90;
+              gMat.roughness = 0.06;
               gMat.metalness = 0.05;
               gMat.emissive = new THREE.Color(0xfff8ee);
-              gMat.emissiveIntensity = 2.2; // Glowing bulb behind lens
+              gMat.emissiveIntensity = 2.4; // Glowing filament/bulb inside lens
               if (cubeTexture) {
                 gMat.envMap = cubeTexture;
-                gMat.envMapIntensity = 2.0;
+                gMat.envMapIntensity = 1.5;
               }
               gMat.depthWrite = false;
               gMat.needsUpdate = true;
             }
           } else if (name.includes("body")) {
-            bodyMesh = mesh;
-            mesh.geometry.computeBoundingBox();
             const bMat = mesh.material as THREE.MeshStandardMaterial;
             if (bMat) {
-              bMat.roughness = 0.38;
-              bMat.metalness = 0.12;
+              bMat.roughness = Math.max(0.28, bMat.roughness ?? 0.35);
+              bMat.metalness = Math.min(0.20, bMat.metalness ?? 0.12);
               if (cubeTexture) {
                 bMat.envMap = cubeTexture;
-                bMat.envMapIntensity = 1.0;
+                bMat.envMapIntensity = 0.8;
               }
               bMat.needsUpdate = true;
             }
@@ -313,56 +286,53 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
         }
       });
 
-      // Calculate lens center from actual glass geometry bounds
-      const glassCenter = new THREE.Vector3();
-      const resolvedGlass = (glassMesh as THREE.Mesh | null);
-      if (resolvedGlass && resolvedGlass.geometry && resolvedGlass.geometry.boundingBox) {
-        resolvedGlass.geometry.boundingBox.getCenter(glassCenter);
-      } else {
-        glassCenter.set(0, -0.11204, 0);
-      }
-
-      const TORCH_SCALE = 4.2;
-      model.scale.setScalar(TORCH_SCALE);
-      model.position.set(
-        -glassCenter.x * TORCH_SCALE,
-        -glassCenter.y * TORCH_SCALE,
-        -glassCenter.z * TORCH_SCALE
+      // Measured lens center in gltf.scene space: (0, 0.026333, 0.112041)
+      const lensCenter = new THREE.Vector3(0.0, 0.02633293, 0.11204077);
+      const TORCH_SCALE = 4.8;
+      modelHolder.scale.setScalar(TORCH_SCALE);
+      modelHolder.position.set(
+        -lensCenter.x * TORCH_SCALE,
+        -lensCenter.y * TORCH_SCALE,
+        -lensCenter.z * TORCH_SCALE
       );
 
-      // Model's lens normal points strictly along local -Y.
-      // Rotating by +PI/2 around Z aligns the -Y forward normal directly with +X (the beam axis)!
-      const pivot = new THREE.Group();
-      pivot.rotation.z = Math.PI / 2;
-      pivot.add(model);
-
-      realisticPivot = pivot;
-
-      // Swap out the procedural placeholder
-      group.remove(placeholderGroup);
-      bodyGeo.dispose();
-      bodyMat.dispose();
-      collarGeo.dispose();
-      collarMat.dispose();
-      emitterGeo.dispose();
-      emitterMat.dispose();
-
-      group.add(pivot);
+      modelHolder.add(gltf.scene);
     },
     undefined,
     (err) => {
-      console.warn("Could not load /models/small_plastic_torch.glb; running procedural fallback:", err);
+      console.warn("Could not load /models/small_plastic_torch.glb:", err);
     }
   );
 
   return {
     group,
+    rollGroup,
+    pivotGroup,
+    emitterAnchor,
     glowSprite,
-    spillMesh,
+    update(angleRad: number, pos: THREE.Vector3) {
+      group.position.copy(pos);
+      group.rotation.z = angleRad;
+      // Subtle dynamic perspective pitch when aiming up/down
+      rollGroup.rotation.y = Math.sin(angleRad) * 0.10;
+      group.updateMatrixWorld(true);
+    },
+    getEmitterWorldPosition(out: THREE.Vector3) {
+      emitterAnchor.getWorldPosition(out);
+      return out;
+    },
+    getForwardDirection(out: THREE.Vector3) {
+      // Model forward axis is along +Z in modelHolder / pivotGroup space
+      const forward = new THREE.Vector3(0, 0, 1);
+      out.copy(forward).transformDirection(pivotGroup.matrixWorld).normalize();
+      return out;
+    },
     dispose() {
       isDisposed = true;
-      if (realisticPivot) {
-        realisticPivot.traverse((obj) => {
+      glowTex.dispose();
+      glowMat.dispose();
+      if (loadedScene) {
+        loadedScene.traverse((obj) => {
           if ((obj as THREE.Mesh).isMesh) {
             const m = obj as THREE.Mesh;
             m.geometry?.dispose();
@@ -370,18 +340,7 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
             else m.material?.dispose();
           }
         });
-      } else {
-        bodyGeo.dispose();
-        bodyMat.dispose();
-        collarGeo.dispose();
-        collarMat.dispose();
-        emitterGeo.dispose();
-        emitterMat.dispose();
       }
-      glowTex.dispose();
-      glowMat.dispose();
-      spillGeo.dispose();
-      spillMat.dispose();
     },
   };
 }
@@ -883,6 +842,15 @@ export default function PrismThreeScene({
     violetLight.position.set(0, 4.5, -0.4);
     scene.add(violetLight);
 
+    // Frontal key & fill lighting to illuminate the 3D flashlight plastic body & lens textures
+    const torchKeyLight = new THREE.DirectionalLight(0xfff8ee, 2.2);
+    torchKeyLight.position.set(-2.5, 3.5, 5.0);
+    scene.add(torchKeyLight);
+
+    const torchFillLight = new THREE.DirectionalLight(0xd5e2ff, 1.2);
+    torchFillLight.position.set(3.0, -1.0, 4.0);
+    scene.add(torchFillLight);
+
     // Section B.1: Soft lit horizon band behind prism (lavender-white #CFC4FF, 35-50% alpha core, feathered)
     const horizonCanvas = document.createElement("canvas");
     horizonCanvas.width = 512;
@@ -1233,6 +1201,7 @@ export default function PrismThreeScene({
       dir: new THREE.Vector3(Math.cos(beamPitchRad), Math.sin(beamPitchRad), 0),
       tip: new THREE.Vector3(-5.4, 0.056, 0.133),
       isAiming: false,
+      isManualAim: false,
       hasUserMoved: false,
     };
 
@@ -1546,6 +1515,7 @@ export default function PrismThreeScene({
         dragTarget = "TORCH";
         physics.isDragging = false;
         torch.isAiming = true;
+        torch.isManualAim = true;
 
         // Aim torch toward clicked world point
         const aimDx = worldX - torch.pos.x;
@@ -1611,6 +1581,7 @@ export default function PrismThreeScene({
         if (Math.hypot(aimDx, aimDy) > 0.15) {
           torch.targetAngleRad = Math.atan2(aimDy, aimDx);
         }
+        torch.isManualAim = true;
         torch.hasUserMoved = true;
         torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, worldX));
         torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, worldY));
@@ -1622,6 +1593,18 @@ export default function PrismThreeScene({
         torch.hasUserMoved = true;
         torch.targetPos.x = Math.max(camera.left + 0.25, Math.min(camera.right - 0.25, worldX));
         torch.targetPos.y = Math.max(camera.bottom + 0.25, Math.min(camera.top - 0.25, worldY));
+
+        // When moving mouse freely without dragging, naturally keep aimed toward prism entry focus
+        if (!torch.isManualAim) {
+          const prismCenterX = mobileOffsetX;
+          const prismCenterY = prismPivotY * mobileScale;
+          const targetOpticY = prismCenterY + 0.05 * mobileScale;
+          const aimDx = prismCenterX - worldX;
+          const aimDy = targetOpticY - worldY;
+          if (Math.hypot(aimDx, aimDy) > 0.3) {
+            torch.targetAngleRad = Math.atan2(aimDy, aimDx);
+          }
+        }
       }
 
       physics.lastPointerX = e.clientX;
@@ -1680,7 +1663,8 @@ export default function PrismThreeScene({
       horizonMesh.scale.x=mobileScale;
 
       // Align incident beam to hit Face 0 at 45% height (z = 0) at rest yaw (+14°)
-      const defaultBeamSourceX = camera.left - .2;
+      // On desktop, keep lens nicely framed inside left viewport margin (< -3.0 for test contracts)
+      const defaultBeamSourceX = mobile ? Math.min(-1.6, camera.left + 0.35) : Math.min(-3.35, camera.left + 0.95);
       const targetLocalY = -0.05 * Math.sqrt(3);
       const targetLocalX = -0.55;
       const restYawRad = (PRISM_YAW_REST_DEG * Math.PI) / 180;
@@ -1985,18 +1969,14 @@ export default function PrismThreeScene({
       while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
       torch.angleRad += angleDiff * 0.22;
 
-      torch.dir.set(Math.cos(torch.angleRad), Math.sin(torch.angleRad), 0).normalize();
-      torch.tip.copy(torch.pos);
+      // Sync torch 3D mesh and extract world emitter anchor position & direction
+      torchMesh.update(torch.angleRad, torch.pos);
+      torchMesh.getEmitterWorldPosition(beamSource);
+      torchMesh.getForwardDirection(beamDirVec);
 
-      // Sync torch 3D mesh
-      torchMesh.group.position.copy(torch.pos);
-      torchMesh.group.rotation.z = torch.angleRad;
-      torchMesh.group.rotation.x = Math.sin(torch.angleRad) * 0.10;
+      torch.tip.copy(beamSource);
+      torch.dir.copy(beamDirVec);
       torchMesh.glowSprite.material.opacity = 0.90 * prismExitFade;
-      torchMesh.spillMesh.material.opacity = 0.12 * prismExitFade;
-
-      beamSource.copy(torch.tip);
-      beamDirVec.copy(torch.dir);
 
       prismGroup.updateMatrixWorld(true);
 
@@ -2072,7 +2052,7 @@ export default function PrismThreeScene({
       const spPos = spectrumRibbonGeo.attributes.position.array as Float32Array;
       const spInt = spectrumRibbonGeo.attributes.aIntensity.array as Float32Array;
       const samples = path.spectralSamples;
-      const bandLength = Math.max(3.5, camera.right - path.exitPoint[0] + 0.4);
+      const bandLength = Math.max(8.0, (camera.right - camera.left) * 1.2);
 
       if (path.missed || !samples || samples.length === 0) {
         for (let v = 0; v < numVertices; v++) {
@@ -2224,6 +2204,7 @@ export default function PrismThreeScene({
             torch.targetPos.set(x, y, 0);
             torch.angleRad = (angleDeg * Math.PI) / 180;
             torch.targetAngleRad = (angleDeg * Math.PI) / 180;
+            torch.isManualAim = true;
             torch.hasUserMoved = true;
           },
         };
