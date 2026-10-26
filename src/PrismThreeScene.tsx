@@ -52,9 +52,11 @@ export function detectQualitySettings(): { tier: QualityTier; glass: GlassMode }
     tier = qParam;
   }
 
-  let glass: GlassMode = tier === "high" ? "real" : "fake";
-  if (gParam && ["real", "fake"].includes(gParam)) {
-    glass = gParam;
+  // Ship ONE glass look: fake-glass shader for HIGH/MEDIUM/LOW.
+  // Real-transmission tier is kept ONLY behind ?glass=real as a debug flag.
+  let glass: GlassMode = "fake";
+  if (gParam === "real") {
+    glass = "real";
   }
 
   return { tier, glass };
@@ -99,9 +101,9 @@ const ThickIncidentBeamShader = {
       // Soft luminous lavender halo
       float halo = exp(-2.8 * yDist * yDist) * 0.65;
 
-      // Bold until ~85% of length, then tapering smoothly into entry point
+      // Bold until ~88% of length, then tapering smoothly into entry point flare
       float lengthFade = smoothstep(0.0, 0.04, vUv.x);
-      float entryTaper = 1.0 - smoothstep(0.85, 1.0, vUv.x) * 0.16;
+      float entryTaper = 1.0 - smoothstep(0.88, 1.0, vUv.x);
 
       float alpha = (core + halo) * lengthFade * entryTaper * uOpacity;
       if (alpha <= 0.001) discard;
@@ -153,6 +155,8 @@ const InternalPathShader = {
     void main() {
       // Smooth transverse edge falloff (no hard quad edges or aliased moire lines)
       float edgeFade = smoothstep(0.0, 0.12, vUv.y) * (1.0 - smoothstep(0.88, 1.0, vUv.y));
+      // Longitudinal end fade to blend seamlessly under entry and exit flares (no vertical tick marks)
+      float endFade = smoothstep(0.0, 0.08, vUv.x) * (1.0 - smoothstep(0.92, 1.0, vUv.x));
 
       // White-hot focal spot at entry (P1)
       float entryHot = exp(-7.0 * vUv.x) * exp(-12.0 * (vUv.y - 0.5) * (vUv.y - 0.5));
@@ -162,7 +166,7 @@ const InternalPathShader = {
       vec3 specColor = getSpectrum(vUv.y);
       vec3 col = mix(specColor, vec3(1.0), clamp(entryHot * 1.6 + exitHot, 0.0, 1.0));
 
-      float alpha = edgeFade * uOpacity * (0.45 + 0.55 * uProgress);
+      float alpha = edgeFade * endFade * uOpacity * (0.45 + 0.55 * uProgress);
       if (alpha <= 0.001) discard;
 
       gl_FragColor = vec4(col, alpha);
@@ -204,7 +208,7 @@ const FakeGlassBackShader = {
   uniforms: {
     uEnvMap: { value: null as THREE.Texture | null },
     uTint: { value: new THREE.Color(0xd9d0ff) },
-    uOpacity: { value: 0.26 },
+    uOpacity: { value: 0.10 },
   },
   vertexShader: `
     varying vec3 vNormal;
@@ -226,7 +230,7 @@ const FakeGlassBackShader = {
     void main() {
       vec3 reflVec = reflect(-vViewDir, -vNormal);
       vec4 envCol = textureCube(uEnvMap, reflVec);
-      vec3 col = mix(uTint * 0.12, envCol.rgb * .65, 0.40);
+      vec3 col = mix(uTint * 0.10, envCol.rgb * 0.55, 0.35);
       gl_FragColor = vec4(col, uOpacity);
     }
   `,
@@ -266,7 +270,7 @@ const FakeGlassFrontShader = {
     void main() {
       float NdotV = max(0.0, dot(vNormal, vViewDir));
       // Crisp glass Fresnel
-      float fresnel = 0.05 + pow(1.0 - NdotV, 3.2) * 0.95;
+      float fresnel = 0.04 + pow(1.0 - NdotV, 3.5) * 0.96;
 
       // Studio softbox streak reflections from env map
       vec3 reflVec = reflect(-vViewDir, vNormal);
@@ -274,7 +278,7 @@ const FakeGlassFrontShader = {
 
       // Normalized screen space coords for background refraction
       vec2 screenUv = (vScreenPos.xy / vScreenPos.w) * 0.5 + 0.5;
-      vec2 offset = vNormal.xy * 0.055;
+      vec2 offset = vNormal.xy * 0.045;
 
       // Chromatic fringe (different R/G/B offsets)
       float r = texture2D(uBackdropTexture, clamp(screenUv + offset * 0.88, 0.0, 1.0)).r;
@@ -283,21 +287,26 @@ const FakeGlassFrontShader = {
       float bgAlpha = texture2D(uBackdropTexture, clamp(screenUv + offset, 0.0, 1.0)).a;
       vec3 refracted = vec3(r, g, b) * bgAlpha;
 
-      // Clear solid with subtle interior vertical gradient (not hollow!)
+      // Transparent solid with subtle interior vertical gradient (not hollow, no flat grey fill)
       float interiorGrad = clamp(vUv.y, 0.0, 1.0);
-      vec3 solidTint = mix(uTint * 0.08, vec3(0.08, 0.06, 0.12), (1.0 - interiorGrad) * 0.35);
+      vec3 solidTint = mix(uTint * 0.06, vec3(0.06, 0.04, 0.10), (1.0 - interiorGrad) * 0.28);
+
+      // Studio bevel highlight along front edges (specular gleam on angled bevel normals)
+      vec3 bevelLight = normalize(vec3(0.25, 0.85, 0.45));
+      float bevelSpec = pow(max(0.0, dot(reflect(-bevelLight, vNormal), vViewDir)), 24.0) * 0.40;
 
       // Soft top-face specular highlight
-      float topSpec = smoothstep(0.70, 0.98, vNormal.y) * max(0.0, dot(vNormal, vec3(0.0, 1.0, 0.2))) * 0.25;
+      float topSpec = smoothstep(0.65, 0.98, vNormal.y) * max(0.0, dot(vNormal, vec3(0.0, 1.0, 0.3))) * 0.30;
 
       // Front-face sleek studio streak reflection
-      float streak = exp(-pow((vUv.x + vUv.y * 0.38 - 0.10) * 12.0, 2.0)) * 0.35;
+      float streak = exp(-pow((vUv.x + vUv.y * 0.38 - 0.10) * 12.0, 2.0)) * 0.32;
 
-      vec3 finalCol = solidTint + refracted * 0.40;
-      finalCol = mix(finalCol, envCol.rgb * 0.90, fresnel * 0.60 + 0.10);
-      finalCol += uTint * streak + vec3(topSpec);
+      vec3 finalCol = solidTint + refracted * 0.35;
+      finalCol = mix(finalCol, envCol.rgb * 0.90, fresnel * 0.55 + 0.08);
+      finalCol += uTint * streak + vec3(topSpec + bevelSpec);
 
-      float alpha = clamp(0.14 + fresnel * 0.65 + streak * 0.20, 0.14, 0.88);
+      // Pristine transparency: back edges clearly visible through glass
+      float alpha = clamp(0.12 + fresnel * 0.52 + streak * 0.18 + bevelSpec * 0.30, 0.12, 0.82);
       gl_FragColor = vec4(finalCol, alpha);
     }
   `,
@@ -722,8 +731,8 @@ export default function PrismThreeScene({
     triangleShape.lineTo(-halfSide, yBase);
     triangleShape.closePath();
 
-    const depthParam = typeof window !== "undefined" ? Number(new URLSearchParams(window.location.search).get("depth")) : NaN;
-    const extrudeDepth = Number.isFinite(depthParam) && depthParam > 0 ? depthParam : .46;
+    const rawDepthParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("depth") : null;
+    const extrudeDepth = rawDepthParam !== null && Number.isFinite(Number(rawDepthParam)) && Number(rawDepthParam) > 0 ? Number(rawDepthParam) : 0.80;
     const extrudeSettings: THREE.ExtrudeGeometryOptions = {
       depth: extrudeDepth,
       bevelEnabled: true,
@@ -880,48 +889,6 @@ export default function PrismThreeScene({
     const lateralLines = new LineSegments2(lateralGeo, backEdgeMat);
     lateralLines.renderOrder = 1;
     prismGroup.add(lateralLines);
-
-    // Inner Offset Copy (1.5% inward, ~0.25 alpha) for glass thickness double-line
-    const innerScale = 0.985;
-    const pTopF_in = [0, yC_top * innerScale, zF];
-    const pRightF_in = [halfSide * innerScale, yC_base * innerScale, zF];
-    const pLeftF_in = [-halfSide * innerScale, yC_base * innerScale, zF];
-    const innerF_edgesPos = [
-      ...pTopF_in, ...pRightF_in,
-      ...pRightF_in, ...pLeftF_in,
-      ...pLeftF_in, ...pTopF_in,
-    ];
-
-    const pTopB_in = [0, yC_top * innerScale, zB];
-    const pRightB_in = [halfSide * innerScale, yC_base * innerScale, zB];
-    const pLeftB_in = [-halfSide * innerScale, yC_base * innerScale, zB];
-    const innerB_edgesPos = [
-      ...pTopB_in, ...pRightB_in,
-      ...pRightB_in, ...pLeftB_in,
-      ...pLeftB_in, ...pTopB_in,
-    ];
-
-    const innerEdgeMat = new LineMaterial({
-      color: 0xede6ff,
-      linewidth: .75,
-      transparent: true,
-      opacity: 0.25,
-      depthWrite: false,
-    });
-    innerEdgeMat.resolution.set(container.clientWidth, container.clientHeight);
-
-    const innerF_Geo = new LineSegmentsGeometry();
-    innerF_Geo.setPositions(innerF_edgesPos);
-    const innerF_Lines = new LineSegments2(innerF_Geo, innerEdgeMat);
-    innerF_Lines.renderOrder = 2;
-    prismGroup.add(innerF_Lines);
-
-    const innerB_Geo = new LineSegmentsGeometry();
-    innerB_Geo.setPositions(innerB_edgesPos);
-    const innerB_Lines = new LineSegments2(innerB_Geo, innerEdgeMat);
-    innerB_Lines.renderOrder = 2;
-    innerB_Lines.visible = false;
-    prismGroup.add(innerB_Lines);
 
     // 8. Section C.1: Physical Prism Geometry & Fixed World-Space Incoming Beam
     const beamSource = new THREE.Vector3(-5.4, 1.8, .3);
@@ -1087,8 +1054,8 @@ export default function PrismThreeScene({
     // No decorative apex flare; the incident/exit contacts are the only hot spots.
 
     // 10. Section D: Interaction & Physics State (Rotation with inertia + Translation)
-    const yawParam = typeof window !== "undefined" ? Number(new URLSearchParams(window.location.search).get("yaw")) : NaN;
-    const initialYaw = Number.isFinite(yawParam) ? yawParam : PRISM_YAW_REST_DEG;
+    const rawYawParam = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("yaw") : null;
+    const initialYaw = rawYawParam !== null && Number.isFinite(Number(rawYawParam)) ? Number(rawYawParam) : PRISM_YAW_REST_DEG;
     const rotationController = new PrismRotationController(initialYaw);
     let limitFeedbackProgress = 0.0;
     let hapticTriggered = false;
@@ -1264,7 +1231,6 @@ export default function PrismThreeScene({
           renderer.setSize(w, h, false);
           frontEdgeMat.resolution.set(w, h);
           backEdgeMat.resolution.set(w, h);
-          innerEdgeMat.resolution.set(w, h);
         }
       }
     });
@@ -1477,15 +1443,11 @@ export default function PrismThreeScene({
           triB_Lines.material = backEdgeMat;
           triF_Lines.renderOrder = 2;
           triB_Lines.renderOrder = 1;
-          innerF_Lines.visible = true;
-          innerB_Lines.visible = false;
         } else {
           triB_Lines.material = frontEdgeMat;
           triF_Lines.material = backEdgeMat;
           triB_Lines.renderOrder = 2;
           triF_Lines.renderOrder = 1;
-          innerF_Lines.visible = false;
-          innerB_Lines.visible = true;
         }
       }
 
@@ -1507,6 +1469,7 @@ export default function PrismThreeScene({
         emitter: { position: [beamSource.x,beamSource.y,beamSource.z], direction: [beamDirVec.x,beamDirVec.y,beamDirVec.z] },
         portrait: container.clientWidth < container.clientHeight });
       beamSource.y = path.entryPoint[1] + (path.entryPoint[0] - beamSource.x) * .1763;
+      beamSource.z = path.entryPoint[2];
       const solverRes = { missed: false, entryPoint: path.entryPoint,
         wavelengths: path.bands.map(b => ({ p2:b.origin, exitDir:b.direction, width:b.width, intensity:b.intensity,
           totalInternalReflection:false, floorHit:false, floorPoint:[0,0,0] })),
@@ -1734,9 +1697,6 @@ export default function PrismThreeScene({
       lateralGeo.dispose();
       frontEdgeMat.dispose();
       backEdgeMat.dispose();
-      innerF_Geo.dispose();
-      innerB_Geo.dispose();
-      innerEdgeMat.dispose();
       floorGeo.dispose();
       floorMat.dispose();
       floorPoolGeo.dispose();

@@ -12,10 +12,18 @@ function transform(p: Point3, m: ArrayLike<number>): Point3 {
   return [m[0]*p[0]+m[4]*p[1]+m[8]*p[2]+m[12], m[1]*p[0]+m[5]*p[1]+m[9]*p[2]+m[13], m[2]*p[0]+m[6]*p[1]+m[10]*p[2]+m[14]];
 }
 export function getLightPath(state: LightSceneState): LightPath {
-  // Fixed entry/exit on the front-facing cross-section. Emission is an explicit input,
-  // reserved for the future laser solver; no implicit pointer dependency in rendering.
-  const entryPoint = transform([-.57, -.121, .23], state.matrix);
-  const exitPoint = transform([.64, -.242, .23], state.matrix);
+  // Lateral face planes of equilateral prism at mid-depth (z = 0):
+  // Left face: x = y / sqrt(3) - 0.5
+  // Right face: x = 0.5 - y / sqrt(3)
+  const yEntry = -0.121;
+  const xEntry = yEntry / Math.sqrt(3) - 0.5; // ~ -0.56986
+  const yExit = -0.242;
+  const xExit = 0.5 - yExit / Math.sqrt(3);  // ~ +0.63972
+
+  // Transform mid-depth face contact points (z = 0) to world space
+  const entryPoint = transform([xEntry, yEntry, 0], state.matrix);
+  const exitPoint = transform([xExit, yExit, 0], state.matrix);
+
   const incidentAngle = Math.atan2(state.emitter.direction[1], state.emitter.direction[0]);
   const angle = Math.max(-.35, Math.min(.1, incidentAngle));
   const bands = SPECTRUM.map((color, i) => {
