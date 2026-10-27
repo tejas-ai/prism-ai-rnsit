@@ -559,27 +559,6 @@
     transform-style: preserve-3d;
     will-change: transform, box-shadow;
   }
-  .projects-preview .project-card .project-visual {
-    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .projects-preview .project-card:hover .neural-core,
-  .projects-preview .project-card:hover .code-visual,
-  .projects-preview .project-card:hover .agent-visual {
-    transform: scale(1.03);
-    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .projects-preview .project-card .project-info h3 {
-    transition: color 0.3s ease;
-  }
-  .projects-preview .project-card:hover .project-info h3 {
-    color: #ffffff;
-  }
-  .projects-preview .project-card .project-info div svg {
-    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .projects-preview .project-card:hover .project-info div svg {
-    transform: translate(3px, -3px);
-  }
 }
 @media (max-width: 1150px) {
   .desktop-nav {

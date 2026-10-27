@@ -60,6 +60,18 @@ test.describe("Featured Project Cards — 3D Motion & Pop-up", () => {
     expect(style0.boxShadow).not.toContain("168, 85, 247");
     expect(style0.boxShadow).not.toContain("192, 132, 252");
 
+    // Verify neural-core is NOT displaced and remains exactly centered
+    const coreTransform = await cards.nth(0).locator(".neural-core").evaluate((el) => {
+      const comp = window.getComputedStyle(el);
+      return {
+        left: comp.left,
+        top: comp.top,
+        transform: comp.transform,
+      };
+    });
+    console.log("Neural core position while hovered:", coreTransform);
+    expect(coreTransform.transform).toContain("-34");
+
     // Capture Card 0 popped up in 3D
     await section.screenshot({ path: "artifacts/cards-3d-motion-card0-popup.png" });
 
