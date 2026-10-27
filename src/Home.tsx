@@ -94,6 +94,105 @@ function Art({ variant = 0 }: { variant?: number }) {
   );
 }
 
+function ProjectCard3D({
+  project,
+  index,
+  children,
+}: {
+  project: any;
+  index: number;
+  children: React.ReactNode;
+}) {
+  const cardRef = useRef<HTMLAnchorElement>(null);
+  const [motionStyle, setMotionStyle] = useState<React.CSSProperties>({});
+  const [glareStyle, setGlareStyle] = useState<React.CSSProperties>({ opacity: 0 });
+  const rafId = useRef<number | null>(null);
+  const resetTimer = useRef<number | null>(null);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
+    if (typeof window !== "undefined") {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (window.matchMedia("(pointer: coarse)").matches) return;
+    }
+
+    if (resetTimer.current) {
+      window.clearTimeout(resetTimer.current);
+      resetTimer.current = null;
+    }
+
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = x / rect.width - 0.5;
+    const py = y / rect.height - 0.5;
+
+    const rotX = (-py * 14).toFixed(2);
+    const rotY = (px * 14).toFixed(2);
+    const shadowX = (-px * 20).toFixed(1);
+    const shadowY = (22 - py * 16).toFixed(1);
+    const glareX = ((px + 0.5) * 100).toFixed(1);
+    const glareY = ((py + 0.5) * 100).toFixed(1);
+
+    if (rafId.current) cancelAnimationFrame(rafId.current);
+    rafId.current = requestAnimationFrame(() => {
+      setMotionStyle({
+        transform: `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(30px) translateY(-12px) scale3d(1.028, 1.028, 1.028)`,
+        boxShadow: `${shadowX}px ${shadowY}px 48px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.22)`,
+        borderColor: "rgba(192, 132, 252, 0.8)",
+        zIndex: 10,
+        transition: "transform 0.08s ease-out, box-shadow 0.08s ease-out, border-color 0.2s ease",
+      });
+      setGlareStyle({
+        opacity: 1,
+        background: `radial-gradient(circle 320px at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.22) 0%, rgba(192, 132, 252, 0.12) 40%, transparent 75%)`,
+        transition: "opacity 0.2s ease",
+      });
+    });
+  };
+
+  const handleMouseLeave = () => {
+    if (rafId.current) cancelAnimationFrame(rafId.current);
+    setMotionStyle({
+      transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px) translateY(0px) scale3d(1, 1, 1)",
+      boxShadow: "",
+      borderColor: "",
+      zIndex: 1,
+      transition: "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.35s ease",
+    });
+    setGlareStyle({
+      opacity: 0,
+      transition: "opacity 0.35s ease",
+    });
+    resetTimer.current = window.setTimeout(() => {
+      setMotionStyle({});
+    }, 520);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (rafId.current) cancelAnimationFrame(rafId.current);
+      if (resetTimer.current) window.clearTimeout(resetTimer.current);
+    };
+  }, []);
+
+  return (
+    <Link
+      ref={cardRef}
+      to={`/projects/${project.id}`}
+      data-reveal
+      className={`project-card project-${index}`}
+      style={motionStyle}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
+      <div className="project-card-glare" style={glareStyle} aria-hidden="true" />
+      {children}
+    </Link>
+  );
+}
+
 export default function Home() {
   const { content, openAuth, user } = usePlatform();
   const root = useRef<HTMLDivElement>(null);
@@ -439,11 +538,10 @@ export default function Home() {
           aria-label="Featured projects carousel"
         >
           {projects.map((project: any, i: number) => (
-            <Link
-              to={`/projects/${project.id}`}
+            <ProjectCard3D
+              project={project}
+              index={i}
               key={project.id}
-              data-reveal
-              className={`project-card project-${i}`}
             >
               <div className="project-visual" aria-hidden="true">
                 {i === 0 ? (
@@ -516,7 +614,7 @@ export default function Home() {
                     ))}
                 </div>
               </div>
-            </Link>
+            </ProjectCard3D>
           ))}
         </div>
         {projects.length > 1 && (

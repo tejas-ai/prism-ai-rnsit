@@ -549,11 +549,40 @@
   #events-preview .event-card:not(:first-child) .event-card-body > p {
     font-size: 13px;
   }
-  .projects-preview .project-card:nth-child(2) {
-    translate: 0 25px;
-  }
   .projects-preview {
     padding-bottom: 120px;
+  }
+  .projects-preview .project-grid {
+    perspective: 1200px;
+  }
+  .projects-preview .project-card {
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
+  }
+  .projects-preview .project-card .project-visual {
+    transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .projects-preview .project-card:hover .project-visual {
+    filter: saturate(1.25) brightness(1.08);
+  }
+  .projects-preview .project-card:hover .neural-core,
+  .projects-preview .project-card:hover .code-visual,
+  .projects-preview .project-card:hover .agent-visual {
+    transform: scale(1.04);
+    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .projects-preview .project-card .project-info h3 {
+    transition: color 0.3s ease;
+  }
+  .projects-preview .project-card:hover .project-info h3 {
+    color: #ffffff;
+  }
+  .projects-preview .project-card .project-info div svg {
+    transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1), color 0.3s ease;
+  }
+  .projects-preview .project-card:hover .project-info div svg {
+    transform: translate(3px, -3px);
+    color: #c084fc;
   }
 }
 @media (max-width: 1150px) {

@@ -1051,19 +1051,43 @@ textarea.input {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  perspective: 1200px;
 }
 .project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   border: 1px solid #ffffff0d;
   border-radius: 10px;
   overflow: hidden;
   background: #14131f;
+  transform-style: preserve-3d;
+  will-change: transform, box-shadow;
   transition:
-    border-color 0.3s,
-    transform 0.3s;
+    border-color 0.3s ease,
+    transform 0.4s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .project-card:hover {
-  border-color: #8751ac70;
-  transform: translateY(-4px);
+  border-color: rgba(192, 132, 252, 0.7);
+  transform: translateY(-8px) translateZ(24px) scale3d(1.025, 1.025, 1.025);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.35);
+}
+.project-card:focus-visible {
+  transform: perspective(1000px) translateY(-10px) translateZ(28px) scale3d(1.028, 1.028, 1.028);
+  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.35);
+  border-color: rgba(192, 132, 252, 0.85);
+  outline: 2px solid #c084fc;
+  outline-offset: 4px;
+}
+.project-card-glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 5;
+  mix-blend-mode: screen;
 }
 .project-visual {
   height: 227px;
@@ -1251,6 +1275,9 @@ textarea.input {
   color: #9774ad;
 }
 .project-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
   padding: 24px;
 }
 .project-info .eyebrow {
@@ -1281,7 +1308,8 @@ textarea.input {
   display: flex;
   gap: 6px;
   flex-wrap: wrap;
-  margin-top: 18px;
+  margin-top: auto;
+  padding-top: 18px;
 }
 .tag-row > span {
   font-size: 12px;
