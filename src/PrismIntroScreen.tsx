@@ -6,7 +6,7 @@ import {
   useRef,
   useState,
 } from "react";
-import type { ReactNode } from "react";
+import type { ReactNode, PointerEvent as ReactPointerEvent } from "react";
 
 // Test bypass key for automated non-intro test suites.
 const TEST_BYPASS_KEY = "prism:intro:automated-test-bypass:v2";
@@ -282,6 +282,15 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     }, delay);
   }, [onComplete]);
 
+  // Mobile browsers can suppress the compatibility click immediately after
+  // a canvas drag. Accept a completed touch inside the button as well; the
+  // dismiss guard prevents a following click from starting a second exit.
+  const dismissOnTouch = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType !== "touch") return;
+    const hit = document.elementFromPoint(event.clientX, event.clientY);
+    if (hit && event.currentTarget.contains(hit)) dismiss();
+  };
+
   // Accessibility, scroll lock, keyboard focus & trap
   useEffect(() => {
     if (!open) return;
@@ -494,6 +503,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
           type="button"
           className="prism-intro__skip"
           onClick={dismiss}
+          onPointerUp={dismissOnTouch}
           aria-label="Skip intro"
         >
           <span>Skip intro</span>
@@ -566,6 +576,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
             type="button"
             className="prism-intro__enter"
             onClick={dismiss}
+            onPointerUp={dismissOnTouch}
             aria-label="Enter the PRISM AI"
             tabIndex={isComplete ? 0 : -1}
           >

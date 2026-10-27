@@ -20,7 +20,9 @@ try{
   if(bake && glass==='fake'){
    // Read an actual static GPU frame, not a separately illustrated substitute.
    const data=await page.evaluate(()=>new Promise(resolve=>{const r=window.__PRISM_RENDERER__,render=r.render;r.render=function(...args){const result=render.apply(this,args);this.render=render;resolve(this.domElement.toDataURL('image/png'));return result}}));
-   await sharp(Buffer.from(data.split(',')[1],'base64')).flatten({background:'#05030a'}).webp({lossless:true}).toFile(`public/art/intro/${name}.webp`);
+   // Preserve canvas alpha so the same CSS wallpaper is visible before and
+   // after WebGL readiness (flattening would briefly hide the stars).
+   await sharp(Buffer.from(data.split(',')[1],'base64')).webp({lossless:true}).toFile(`public/art/intro/${name}.webp`);
   }
   await page.close();
  }
