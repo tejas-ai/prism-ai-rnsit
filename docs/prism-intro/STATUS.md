@@ -1,5 +1,18 @@
 # PRISM Intro Status
 
+## Smartphone follow-up — 27 October 2026
+
+The phone layout changes from this chat were incorporated into the shared branch before the new torch/backdrop report arrived. Preserved the later independent work through `ecaacc5` and completed verification against that implementation. No new optics or transition phase was started.
+
+- Header uses separate brand, 44px information control and 44px Skip control; Enter is 52px tall in portrait. Mobile camera framing lifts the prism base from 69% to 60% of the screen, caps prism width at 58%, and retains a fan spanning at least 45%. Small-phone and landscape checks pass.
+- A native touch regression exposed an immediate drag-then-Skip tap with pointer events but no compatibility click. `bffba85` handles touch release inside Skip/Enter directly, retaining mouse/keyboard click handling and the idempotent dismiss guard. A release outside the button does not dismiss.
+- Updated actual GPU posters preserve transparency, and initial HTML includes the same wallpaper layers and mobile club name. The star background no longer waits for React markup or disappears behind an opaque loading poster.
+- Verification: `npm run check`, `npm run build`, 18 backend tests and 24 optics/rotation/bounds tests pass. Full browser run: 52/53 passed before the newly added touch regression was fixed (all existing tests passed). After the fix, all 11 affected intro tests pass, including native touch aiming, immediate Skip, Enter-to-mobile-menu, orientation changes, reduced motion and context loss. Existing tests were not modified.
+- Actual before/after screenshots: `artifacts/intro-phone/before/` and `artifacts/intro-phone/after/` at 390×844, 360×680, 320×568 and 844×390. The after captures also include the independently added stars and updated dispersion; not all visual differences are attributable to the phone fix. Real/fake captures are in `artifacts/intro-r1a/visuals/`.
+- Fresh local mobile-emulation benchmark: poster paint **500 ms**, live ready **1609.5 ms**, post-paint long tasks **2**, steady scene CPU p95 **1.9 ms**, GPU p95 **0.456 ms**. Raw measurements: `artifacts/intro-phone/performance/summary.json`. This is a single desktop-GPU browser run, not a physical-phone measurement; startup is slower than the earlier 801 ms result from before the independent model/backdrop work. The broader R1a performance/approval gate remains open.
+- The supplied engineering report is useful historical context, not fresh acceptance evidence. Its React 18 / TypeScript 5.8 metadata is stale (repository dependencies are React 19 / TypeScript 5.9), and its 24-browser-test subset is not the full current 53-test browser suite.
+- Replaced the expired temporary tunnel with a disposable local preview using an in-memory database; no production deployment or production database access. Current URL is recorded in `.local-preview/public.json`. Physical Android/iOS testing remains outstanding.
+
 ## Latest verification — 26 October 2026: freeze fixed, approval gate retained
 
 The user's latest scope is **finish R1a and fix the freeze; keep the approval gate**. Do not start further torch, optics or R1b work from this chat. On resuming the freeze investigation the shared branch already contained independently committed work through `67d46ec`, including later optics/torch phases. Those commits were preserved. Historical completion claims below are not fresh acceptance evidence.
