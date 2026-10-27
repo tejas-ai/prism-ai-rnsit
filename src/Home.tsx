@@ -105,7 +105,6 @@ function ProjectCard3D({
 }) {
   const cardRef = useRef<HTMLAnchorElement>(null);
   const [motionStyle, setMotionStyle] = useState<React.CSSProperties>({});
-  const [glareStyle, setGlareStyle] = useState<React.CSSProperties>({ opacity: 0 });
   const rafId = useRef<number | null>(null);
   const resetTimer = useRef<number | null>(null);
 
@@ -132,22 +131,14 @@ function ProjectCard3D({
     const rotY = (px * 14).toFixed(2);
     const shadowX = (-px * 20).toFixed(1);
     const shadowY = (22 - py * 16).toFixed(1);
-    const glareX = ((px + 0.5) * 100).toFixed(1);
-    const glareY = ((py + 0.5) * 100).toFixed(1);
 
     if (rafId.current) cancelAnimationFrame(rafId.current);
     rafId.current = requestAnimationFrame(() => {
       setMotionStyle({
         transform: `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(30px) translateY(-12px) scale3d(1.028, 1.028, 1.028)`,
-        boxShadow: `${shadowX}px ${shadowY}px 48px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.22)`,
-        borderColor: "rgba(192, 132, 252, 0.8)",
+        boxShadow: `${shadowX}px ${shadowY}px 40px rgba(0, 0, 0, 0.65)`,
         zIndex: 10,
-        transition: "transform 0.08s ease-out, box-shadow 0.08s ease-out, border-color 0.2s ease",
-      });
-      setGlareStyle({
-        opacity: 1,
-        background: `radial-gradient(circle 320px at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.22) 0%, rgba(192, 132, 252, 0.12) 40%, transparent 75%)`,
-        transition: "opacity 0.2s ease",
+        transition: "transform 0.08s ease-out, box-shadow 0.08s ease-out",
       });
     });
   };
@@ -157,13 +148,8 @@ function ProjectCard3D({
     setMotionStyle({
       transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px) translateY(0px) scale3d(1, 1, 1)",
       boxShadow: "",
-      borderColor: "",
       zIndex: 1,
-      transition: "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.35s ease",
-    });
-    setGlareStyle({
-      opacity: 0,
-      transition: "opacity 0.35s ease",
+      transition: "transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s cubic-bezier(0.23, 1, 0.32, 1)",
     });
     resetTimer.current = window.setTimeout(() => {
       setMotionStyle({});
@@ -187,7 +173,6 @@ function ProjectCard3D({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <div className="project-card-glare" style={glareStyle} aria-hidden="true" />
       {children}
     </Link>
   );

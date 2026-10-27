@@ -56,6 +56,9 @@ test.describe("Featured Project Cards — 3D Motion & Pop-up", () => {
     expect(style0.inlineTransform).toContain("translateZ(30px)");
     expect(style0.inlineTransform).toContain("translateY(-12px)");
     expect(style0.zIndex).toBe("10");
+    // Verify no colored glow
+    expect(style0.boxShadow).not.toContain("168, 85, 247");
+    expect(style0.boxShadow).not.toContain("192, 132, 252");
 
     // Capture Card 0 popped up in 3D
     await section.screenshot({ path: "artifacts/cards-3d-motion-card0-popup.png" });

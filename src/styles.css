@@ -1070,24 +1070,16 @@ textarea.input {
     box-shadow 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .project-card:hover {
-  border-color: rgba(192, 132, 252, 0.7);
+  border-color: rgba(255, 255, 255, 0.16);
   transform: translateY(-8px) translateZ(24px) scale3d(1.025, 1.025, 1.025);
-  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.35);
+  box-shadow: 0 24px 45px -10px rgba(0, 0, 0, 0.65);
 }
 .project-card:focus-visible {
   transform: perspective(1000px) translateY(-10px) translateZ(28px) scale3d(1.028, 1.028, 1.028);
-  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.75), 0 0 35px rgba(168, 85, 247, 0.35);
-  border-color: rgba(192, 132, 252, 0.85);
-  outline: 2px solid #c084fc;
+  box-shadow: 0 24px 45px -10px rgba(0, 0, 0, 0.65);
+  border-color: rgba(255, 255, 255, 0.25);
+  outline: 2px solid rgba(255, 255, 255, 0.4);
   outline-offset: 4px;
-}
-.project-card-glare {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 5;
-  mix-blend-mode: screen;
 }
 .project-visual {
   height: 227px;
