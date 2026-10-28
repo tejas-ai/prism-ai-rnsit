@@ -108,6 +108,9 @@ h4 {
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+  display: inline-block;
+  padding-right: 0.15em;
+  margin-right: -0.15em;
 }
 .serif-word {
   font-family: var(--font-heading);
@@ -246,6 +249,9 @@ h4 {
 }
 .hero h1 .sunset-text {
   font-size: 1.19em;
+  display: inline-block;
+  padding-right: 0.18em;
+  margin-right: -0.18em;
 }
 .hero-star {
   display: inline-block;

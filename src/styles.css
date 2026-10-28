@@ -134,6 +134,9 @@ main:focus {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  display: inline-block;
+  padding-right: 0.15em;
+  margin-right: -0.15em;
 }
 .serif-word {
   font-family: Georgia, "Times New Roman", serif;
