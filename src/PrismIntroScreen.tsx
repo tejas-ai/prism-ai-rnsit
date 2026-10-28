@@ -47,7 +47,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   });
   const [closing, setClosing] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(100);
   const [isInteracting, setIsInteracting] = useState(false);
   const [hasWebGL, setHasWebGL] = useState(true);
   const [sceneReady, setSceneReady] = useState(false);
@@ -90,18 +90,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     return () => window.clearTimeout(timer);
   }, [open, closing]);
 
-  // Section A.7: Direct DOM element refs to eliminate 60 Hz React re-render churn
-  const meterLineRef = useRef<HTMLDivElement>(null);
-  const meterFillRef = useRef<HTMLDivElement>(null);
-  const meterPctRef = useRef<HTMLSpanElement>(null);
-  const meterStatusRef = useRef<HTMLSpanElement>(null);
-
-  const readinessRef = useRef({
-    domReady: false,
-    fontsReady: false,
-    windowLoaded: false,
-  });
-
   // Verify URL flags on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -128,120 +116,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
       }
     };
   }, []);
-
-  const getStatusLabel = (p: number) =>
-    p < 25
-      ? "Initializing spectrum…"
-      : p < 55
-        ? "Calibrating optics…"
-        : p < 85
-          ? "Loading possibilities…"
-          : p < 100
-            ? "Preparing PRISM AI…"
-            : "Optics calibrated · System ready";
-
-  // Real browser readiness progress tracking with natural pacing floor
-  useEffect(() => {
-    if (!open || closing) return;
-
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const isTest = Boolean(
-      typeof navigator !== "undefined" &&
-        (navigator as unknown as { webdriver?: boolean }).webdriver
-    );
-
-    // Fast-path for automated test runners and reduced-motion visitors
-    if (reduceMotion || isTest) {
-      setProgress(100);
-      return;
-    }
-
-    const r = readinessRef.current;
-    r.domReady =
-      document.readyState === "interactive" ||
-      document.readyState === "complete";
-    r.windowLoaded = document.readyState === "complete";
-
-    if (document.fonts) {
-      document.fonts.ready.then(() => {
-        r.fontsReady = true;
-      });
-    } else {
-      r.fontsReady = true;
-    }
-
-    if (!r.windowLoaded) {
-      const handleLoad = () => {
-        r.windowLoaded = true;
-      };
-      window.addEventListener("load", handleLoad, { once: true });
-    }
-
-    let frameId = 0;
-    const startTime = performance.now();
-    let currentVal = 12;
-    let lastReactUpdate = 0;
-    const minDurationMs = 1800; // minimum display time ~1.8 seconds
-
-    const tick = (now: number) => {
-      if (dismissingRef.current) return;
-      const elapsed = now - startTime;
-
-      // Real milestones: base(20%) + DOM(35%) + Fonts(25%) + Window/Timeout(20%)
-      let milestoneTarget = 20;
-      if (r.domReady) milestoneTarget += 35;
-      if (r.fontsReady) milestoneTarget += 25;
-      if (r.windowLoaded || elapsed > 1400) milestoneTarget += 20;
-
-      // Enforce minimum display time of 1.8s so calibration is physical and pacing is smooth
-      const timeRatio = Math.min(1.0, elapsed / minDurationMs);
-      const easedTime = 1 - Math.pow(1 - timeRatio, 1.8);
-      const pacedCap = easedTime * 100;
-      let target = Math.min(milestoneTarget, Math.max(12, pacedCap));
-
-      // Only allow 100% when min display time has elapsed AND browser milestones are met
-      if (timeRatio >= 1.0 && milestoneTarget >= 100) {
-        target = 100;
-      }
-
-      currentVal += (target - currentVal) * 0.16;
-      if (timeRatio >= 1.0 || currentVal >= 99.0) {
-        currentVal = 100;
-      }
-
-      const displayVal = Math.min(100, currentVal);
-      const rounded = Math.round(displayVal);
-
-      // Section A.7: Direct DOM mutation at 60Hz eliminates React virtual DOM reconciliation
-      if (meterFillRef.current) {
-        meterFillRef.current.style.width = `${rounded}%`;
-      }
-      if (meterPctRef.current) {
-        meterPctRef.current.textContent = `${rounded}%`;
-      }
-      if (meterStatusRef.current) {
-        meterStatusRef.current.textContent = getStatusLabel(displayVal);
-      }
-      if (meterLineRef.current) {
-        meterLineRef.current.setAttribute("aria-valuenow", String(rounded));
-      }
-
-      // Throttle React state update to ~10-12 Hz (and guaranteed on 100% completion)
-      if (displayVal >= 100 || now - lastReactUpdate >= 90) {
-        lastReactUpdate = now;
-        setProgress(displayVal);
-      }
-
-      if (displayVal < 100) {
-        frameId = requestAnimationFrame(tick);
-      }
-    };
-
-    frameId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frameId);
-  }, [open, closing]);
 
   const dismiss = useCallback(() => {
     if (dismissingRef.current) return;
@@ -341,12 +215,10 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
 
   if (!open) return null;
 
-  const isComplete = progress >= 99.5;
+  const isComplete = true;
   const reducedMotion =
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const statusLabel = getStatusLabel(progress);
 
   return (
     <section
@@ -503,41 +375,8 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
 
       {/* Bottom Dashboard: Progress line + CTA */}
       <footer className="prism-intro__footer">
-        {/* Real Progress 0–100% Indicator */}
-        <div
-          className={`prism-intro__meter ${
-            isComplete ? "prism-intro__meter--hidden" : ""
-          }`}
-          aria-live="polite"
-        >
-          <div
-            ref={meterLineRef}
-            className="prism-intro__meter-line"
-            role="progressbar"
-            aria-valuenow={Math.round(progress)}
-            aria-valuemin={0}
-            aria-valuemax={100}
-          >
-            <div
-              ref={meterFillRef}
-              className="prism-intro__meter-fill"
-              style={{ width: `${Math.min(100, Math.round(progress))}%` }}
-            >
-              <div className="prism-intro__meter-head" />
-            </div>
-          </div>
 
-          <div className="prism-intro__meter-info">
-            <span ref={meterStatusRef} className="prism-intro__meter-status">
-              {statusLabel}
-            </span>
-            <span ref={meterPctRef} className="prism-intro__meter-pct">
-              {Math.round(progress)}%
-            </span>
-          </div>
-        </div>
-
-        {/* 100% Complete Action CTA */}
+          {/* 100% Complete Action CTA */}
         <div
           className={`prism-intro__cta ${
             isComplete ? "prism-intro__cta--ready" : ""
@@ -550,7 +389,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
             onClick={dismiss}
             onPointerUp={dismissOnTouch}
             aria-label="Enter the PRISM AI"
-            tabIndex={isComplete ? 0 : -1}
+            tabIndex={0}
           >
             <span className="prism-intro__enter-glow" />
             <span className="prism-intro__enter-text">Enter PRISM AI</span>
