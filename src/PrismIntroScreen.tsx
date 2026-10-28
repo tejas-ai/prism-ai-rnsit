@@ -40,7 +40,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   const [closing, setClosing] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
   const [progress, setProgress] = useState(100);
-  const [isInteracting, setIsInteracting] = useState(false);
   const [hasWebGL, setHasWebGL] = useState(true);
   const [sceneReady, setSceneReady] = useState(true);
   const [mountScene, setMountScene] = useState(true);
@@ -58,10 +57,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   const handleContextLost = useCallback(() => {
     setHasWebGL(false);
     setSceneReady(false);
-  }, []);
-
-  const handleFirstInteraction = useCallback(() => {
-    setIsInteracting(true);
   }, []);
 
   const handleReady = useCallback(() => {
@@ -238,7 +233,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
               reducedMotion={reducedMotion}
               showOpticsHud={showOpticsHud}
               onOpticsUpdate={setOpticsData}
-              onFirstInteraction={handleFirstInteraction}
               onContextLost={handleContextLost}
               onReady={handleReady}
             />
@@ -329,22 +323,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
       </header>
       {/* The media layer is decorative and never intercepts pointer input. */}
       <PrismVideoWallpaper enabled={sceneReady || !hasWebGL} />
-
-      {/* Tactile Guided Interaction Hint */}
-      <div
-        className={`prism-intro__hint ${
-          isInteracting ? "prism-intro__hint--fade" : ""
-        }`}
-        aria-hidden="true"
-      >
-        <span className="prism-intro__hint-dot" />
-        <span className="prism-intro__hint-title">CONTROL THE LIGHT</span>
-        <span className="prism-intro__hint-sep">·</span>
-        <span className="prism-intro__hint-desc">
-          Move your torch. Aim at the prism. Discover the spectrum.
-        </span>
-        <span className="prism-intro__hint-touch">Drag to aim the light</span>
-      </div>
 
       {/* Bottom Dashboard: Progress line + CTA */}
       <footer className="prism-intro__footer">

@@ -151,46 +151,7 @@
         .prism-intro__bottom { padding: 24px 20px; }
       }
     
-      .prism-intro__hint {
-        position: absolute;
-        top: calc(max(16px, env(safe-area-inset-top)) + 68px);
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 10;
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 6px 16px;
-        border-radius: 999px;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.08em;
-        color: rgba(235, 228, 248, 0.92);
-        background: rgba(18, 10, 28, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        pointer-events: none;
-        white-space: nowrap;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
-      }
-      .prism-intro__hint-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #7de4ee;
-        box-shadow: 0 0 8px rgba(125, 228, 238, 0.65);
-      }
-      .prism-intro__hint-title {
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        color: #f7f2ff;
-      }
-      .prism-intro__hint-sep { opacity: 0.45; margin: 0 2px; }
-      .prism-intro__hint-desc {
-        font-weight: 400;
-        color: rgba(220, 212, 238, 0.82);
-        letter-spacing: 0.04em;
-      }
-      .prism-intro__hint-touch { display: none; }
+      .prism-intro__hint { display: none !important; }
       .prism-intro__footer {
         position: absolute;
         bottom: max(26px, env(safe-area-inset-bottom));
@@ -243,9 +204,6 @@
         font-weight: 600;
       }
       @media (max-width: 650px) {
-        .prism-intro__hint-desc { display: none; }
-        .prism-intro__hint-sep { display: none; }
-        .prism-intro__hint-touch { display: inline; }
       }
 
     </style>
@@ -262,13 +220,6 @@
         <div class="prism-intro__wallpaper" aria-hidden="true"><video class="prism-intro__wallpaper-video" muted playsinline preload="none" poster="/art/intro/purple-desert.webp" tabindex="-1"></video></div>
         <div class="prism-intro__wallpaper-overlay" aria-hidden="true"></div>
         <div class="prism-intro__halo-bg" aria-hidden="true"></div>
-                <div class="prism-intro__hint" aria-hidden="true">
-          <span class="prism-intro__hint-dot"></span>
-          <span class="prism-intro__hint-title">CONTROL THE LIGHT</span>
-          <span class="prism-intro__hint-sep">·</span>
-          <span class="prism-intro__hint-desc">Move your torch. Aim at the prism. Discover the spectrum.</span>
-          <span class="prism-intro__hint-touch">Drag to aim the light</span>
-        </div>
         <header class="prism-intro__topline">
           <div class="prism-intro__brand">
             <img class="prism-intro__logo" src="/brand/prism-wordmark.webp" alt="PRISM AI" width="180" height="54" />

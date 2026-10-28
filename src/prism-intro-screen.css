@@ -428,69 +428,9 @@
   color: #f3e8ff;
 }
 
-/* --------------------------------------------------------------------------
-   Tactile Interaction Hint
-   "CONTROL THE LIGHT / Move your torch. Aim at the prism. Discover the spectrum."
-   -------------------------------------------------------------------------- */
+/* Tactile Interaction Hint removed */
 .prism-intro__hint {
-  position: absolute;
-  top: calc(max(16px, env(safe-area-inset-top)) + 68px);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: rgba(235, 228, 248, 0.92);
-  background: rgba(18, 10, 28, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  pointer-events: none;
-  white-space: nowrap;
-  transition: opacity 500ms ease, transform 500ms ease;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
-}
-
-.prism-intro__hint--fade {
-  opacity: 0 !important;
-  visibility: hidden !important;
   display: none !important;
-  transform: translateX(-50%) translateY(-6px);
-  pointer-events: none;
-}
-
-.prism-intro__hint-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #7de4ee;
-  box-shadow: 0 0 8px rgba(125, 228, 238, 0.65);
-  opacity: 0.95;
-}
-
-.prism-intro__hint-title {
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #f7f2ff;
-}
-
-.prism-intro__hint-sep {
-  opacity: 0.45;
-  margin: 0 2px;
-}
-
-.prism-intro__hint-desc {
-  font-weight: 400;
-  color: rgba(220, 212, 238, 0.82);
-  letter-spacing: 0.04em;
-}
-
-.prism-intro__hint-touch {
-  display: none;
 }
 
 /* --------------------------------------------------------------------------
