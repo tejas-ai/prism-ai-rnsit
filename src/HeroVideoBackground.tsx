@@ -4,7 +4,9 @@ export default function HeroVideoBackground() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoReady, setVideoReady] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+  // Start with the same poster on the server and client. Do not fetch video
+  // before the visitor's motion/data preferences have been read.
+  const [reducedMotion, setReducedMotion] = useState(true);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -63,8 +65,9 @@ export default function HeroVideoBackground() {
       video.load();
     }
 
+    let inView = true;
     const handleVisibility = () => {
-      if (document.hidden) {
+      if (document.hidden || !inView) {
         video.pause();
       } else {
         void video.play().catch(() => {});
@@ -72,26 +75,23 @@ export default function HeroVideoBackground() {
     };
 
     video.muted = true;
-    void video.play().catch(() => {});
+    handleVisibility();
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      handleVisibility();
+    });
+    observer.observe(video);
 
     document.addEventListener("visibilitychange", handleVisibility);
 
     return () => {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      observer.disconnect();
       document.removeEventListener("visibilitychange", handleVisibility);
     };
-  }, [reducedMotion]);
-
-  // Clean unmount: release hardware decoder pipeline
-  useEffect(() => {
-    const video = videoRef.current;
-    return () => {
-      if (video) {
-        video.pause();
-        video.removeAttribute("src");
-        video.load();
-      }
-    };
-  }, []);
+  }, [reducedMotion, isMobile]);
 
   const posterSrc = isMobile
     ? "/art/hero/metal-human-poster-mobile.webp"
@@ -119,29 +119,13 @@ export default function HeroVideoBackground() {
           ref={videoRef}
           className={`hero-media-element ${videoReady ? "hero-media-element--ready" : ""}`}
           poster={posterSrc}
-          autoPlay
           muted
           loop
           playsInline
-          preload={isMobile ? "metadata" : "auto"}
+          preload="none"
           onPlaying={() => setVideoReady(true)}
           onError={() => setVideoReady(false)}
-        >
-          <source
-            media="(max-width: 768px)"
-            src="/art/hero/metal-human-mobile.mp4"
-            type="video/mp4"
-          />
-          <source
-            media="(min-width: 1921px)"
-            src="/art/hero/metal-human-4k.mp4"
-            type="video/mp4"
-          />
-          <source
-            src="/art/hero/metal-human-desktop.mp4"
-            type="video/mp4"
-          />
-        </video>
+        />
       )}
     </div>
   );

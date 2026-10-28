@@ -12,7 +12,7 @@ export function useHeroLighting(heroRef: RefObject<HTMLElement | null>) {
     if (!hero || typeof window === "undefined") return;
 
     // Respect user's motion preferences
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     let rafId = 0;
     let ticking = false;
@@ -59,8 +59,8 @@ export function useHeroLighting(heroRef: RefObject<HTMLElement | null>) {
         hero.style.setProperty("--hero-light-intensity", intensity);
       } else {
         // Desktop: Right-anchored on 3D sculpture with subtle pointer and scroll reactivity
-        const lightX = (88 + currentPointerX * 2.5 - scrollProgress * 2.5).toFixed(2);
-        const lightY = (76 + scrollProgress * 11 + currentPointerY * 3.2).toFixed(2);
+        const lightX = (70 + currentPointerX * 2.5 - scrollProgress * 2.5).toFixed(2);
+        const lightY = (67 + scrollProgress * 11 + currentPointerY * 3.2).toFixed(2);
         const specularY = (84 + scrollProgress * 7 + currentPointerY * 2.2).toFixed(2);
         const intensity = Math.max(0.4, 1 - scrollProgress * 0.68).toFixed(3);
 
@@ -80,7 +80,7 @@ export function useHeroLighting(heroRef: RefObject<HTMLElement | null>) {
     };
 
     const requestUpdate = () => {
-      if (!ticking) {
+      if (!ticking && !motion.matches) {
         ticking = true;
         rafId = requestAnimationFrame(updateLighting);
       }
@@ -105,7 +105,18 @@ export function useHeroLighting(heroRef: RefObject<HTMLElement | null>) {
       requestUpdate();
     };
 
+    const onMotionChange = () => {
+      cancelAnimationFrame(rafId);
+      ticking = false;
+      if (motion.matches) {
+        for (const property of ["--hero-light-x", "--hero-light-y", "--hero-specular-y", "--hero-light-intensity"])
+          hero.style.removeProperty(property);
+      } else requestUpdate();
+    };
+
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", requestUpdate, { passive: true });
+    motion.addEventListener("change", onMotionChange);
     hero.addEventListener("pointermove", onPointerMove, { passive: true });
     hero.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
@@ -116,6 +127,8 @@ export function useHeroLighting(heroRef: RefObject<HTMLElement | null>) {
       cancelAnimationFrame(rafId);
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", requestUpdate);
+      motion.removeEventListener("change", onMotionChange);
       hero.removeEventListener("pointermove", onPointerMove);
       hero.removeEventListener("pointerleave", onPointerLeave);
     };

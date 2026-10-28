@@ -1,0 +1,552 @@
+
+> prism-ai-platform@1.0.0 test:e2e
+> playwright test
+
+
+Running 59 tests using 1 worker
+
+(node:1048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [chromium] › tests\intro-centered-galaxy.spec.ts:3:1 › prism stays centered with a loaded galaxy background on laptop and phone (15.2s)
+(node:35800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 [chromium] › tests\intro-dismiss-navigation.spec.ts:5:2 › website accepts real pointer navigation after Skip intro (13.0s)
+(node:28408) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium] › tests\intro-dismiss-navigation.spec.ts:5:2 › website accepts real pointer navigation after Enter the PRISM AI (5.1s)
+  ok  4 [chromium] › tests\intro-dismiss-navigation.spec.ts:5:2 › website accepts real pointer navigation after Escape (2.9s)
+  x   5 [chromium] › tests\intro-dismiss-navigation.spec.ts:18:1 › mobile menu is reachable after the visitor skips the intro (11.2s)
+(node:35500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [chromium] › tests\intro-phone.spec.ts:5:1 › phone controls fit narrow screens and rotation keeps the intro usable (4.1s)
+(node:32516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   7 [chromium] › tests\intro-phone.spec.ts:38:1 › a native touch drag aims the light without scrolling or rotating the prism (14.1s)
+(node:28108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   8 [chromium] › tests\intro-video-wallpaper.spec.ts:8:37 › video wallpaper plays, pauses and cleans up on desktop (14.4s)
+(node:34656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   9 [chromium] › tests\intro-video-wallpaper.spec.ts:8:37 › video wallpaper plays, pauses and cleans up on phone (14.0s)
+(node:34972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 [chromium] › tests\intro-video-wallpaper.spec.ts:33:1 › reduced motion uses the desert still without downloading video (3.2s)
+(node:13708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 [chromium] › tests\intro-video-wallpaper.spec.ts:46:1 › blocked autoplay retains the still and does not block entry (4.4s)
+  ok 12 [chromium] › tests\mobile-polish.spec.ts:6:3 › mobile navigation and footer › menu stays inside viewport and navigation works (1.4s)
+  ok 13 [chromium] › tests\mobile-polish.spec.ts:20:3 › mobile navigation and footer › footer keeps the important routes inside compact accordions (1.1s)
+  ok 14 [chromium] › tests\mobile-polish.spec.ts:36:1 › featured projects snap with reachable buttons and no page overflow (1.3s)
+  ok 15 [chromium] › tests\platform.spec.ts:69:1 › all public and gated routes render at nine viewport widths (1.5m)
+  ok 16 [chromium] › tests\platform.spec.ts:92:1 › member journey persists registration, mission, discussion, reply and profile (7.1s)
+  ok 17 [chromium] › tests\platform.spec.ts:204:1 › administrator can publish, update and delete an announcement (6.2s)
+  ok 18 [chromium] › tests\platform.spec.ts:287:1 › dialogs, mobile navigation, URL filters and reduced motion (3.1s)
+  ok 19 [chromium] › tests\platform.spec.ts:323:1 › spectrum follows native scrolling in both directions and cleans up across routes (2.9s)
+  ok 20 [chromium] › tests\platform.spec.ts:388:1 › discovery paths work with a keyboard and navigation returns focus (1.7s)
+  ok 21 [chromium] › tests\platform.spec.ts:434:1 › mobile spectrum highlights visible chapters and buttons scroll to their content (1.6s)
+  ok 22 [chromium] › tests\platform.spec.ts:467:1 › key surfaces have no serious or critical axe violations (10.0s)
+  ok 23 [chromium] › tests\prism-interaction-separation.spec.ts:21:3 › PRISM AI Intro — Complete Separation of Torch & Prism Controls › moving the torch left, right, up, down, or rapidly does NOT rotate the prism (4.0s)
+  ok 24 [chromium] › tests\prism-interaction-separation.spec.ts:88:3 › PRISM AI Intro — Complete Separation of Torch & Prism Controls › clicking and dragging on empty space adjusts torch aim without rotating prism (2.4s)
+  ok 25 [chromium] › tests\prism-interaction-separation.spec.ts:114:3 › PRISM AI Intro — Complete Separation of Torch & Prism Controls › dragging directly on the prism rotates glass with inertia; torch maintains orientation (3.4s)
+  ok 26 [chromium] › tests\prism-interaction-separation.spec.ts:165:3 › PRISM AI Intro — Complete Separation of Torch & Prism Controls › optical ray path dynamically recalculates when illuminating rotated prism (2.4s)
+  ok 27 [chromium] › tests\prism-intro-phase1.spec.ts:11:3 › PRISM AI Intro - Phase 1 Performance Foundation › creates exactly 1 WebGL renderer across entire intro progress lifecycle (1.9s)
+  ok 28 [chromium] › tests\prism-intro-phase1.spec.ts:36:3 › PRISM AI Intro - Phase 1 Performance Foundation › produces zero WebGL or shader errors/warnings in fake glass mode (1.9s)
+  ok 29 [chromium] › tests\prism-intro-phase1.spec.ts:64:3 › PRISM AI Intro - Phase 1 Performance Foundation › produces zero WebGL or shader errors in real glass mode (2.7s)
+  x  30 [chromium] › tests\prism-intro-phase1.spec.ts:91:3 › PRISM AI Intro - Phase 1 Performance Foundation › maintains clean lifecycle across 5 consecutive mount/unmount cycles (6.9s)
+(node:20572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 31 [chromium] › tests\prism-intro-phase1.spec.ts:106:3 › PRISM AI Intro - Phase 1 Performance Foundation › respects 60 FPS cap on normal tiers and 30 FPS cap on low tier (7.5s)
+  x  32 [chromium] › tests\prism-intro-screen.spec.ts:7:1 › every fresh website load shows entrance; Skip and Enter dismiss only this page (11.9s)
+(node:33756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 33 [chromium] › tests\prism-intro-screen.spec.ts:38:1 › mobile, keyboard escape and reduced motion remain accessible (2.7s)
+  ok 34 [chromium] › tests\prism-r1a.spec.ts:3:1 › R1a initial response contains the same responsive poster used by React (1.2s)
+  ok 35 [chromium] › tests\prism-r1a.spec.ts:14:1 › R1a mobile fan spans 45% and resize preserves the one context (2.4s)
+  x  36 [chromium] › tests\prism-r1a.spec.ts:31:1 › R1a keeps the poster on context loss and respects mobile type minimums (12.6s)
+(node:33572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 37 [chromium] › tests\prism-rotation-limits.spec.ts:10:3 › PRISM AI Intro — Prism Yaw Limits & Kinematics › drags far right and far left via mouse, verifying [MIN, MAX] bounds and immediate turnaround (6.6s)
+  x  38 [chromium] › tests\prism-rotation-limits.spec.ts:83:3 › PRISM AI Intro — Prism Yaw Limits & Kinematics › enforces limits on touch drag and verifies Skip, Enter, and Escape still dismiss (8.5s)
+(node:22008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 39 [chromium] › tests\prism-rotation-limits.spec.ts:123:3 › PRISM AI Intro — Prism Yaw Limits & Kinematics › Escape key and Enter CTA still dismiss the intro cleanly (5.5s)
+  ok 40 [chromium] › tests\prism-torch-bounds.spec.ts:4:3 › PRISM AI Intro — Torch Spatial Separation & Anti-Clipping › mouse moved onto prism center keeps torch body strictly outside the glass (3.4s)
+  ok 41 [chromium] › tests\prism-torch-bounds.spec.ts:27:3 › PRISM AI Intro — Torch Spatial Separation & Anti-Clipping › aiming close to entry face preserves visible beam and physical dispersion (2.8s)
+  ok 42 [chromium] › tests\prism-torch-bounds.spec.ts:48:3 › PRISM AI Intro — Torch Spatial Separation & Anti-Clipping › 360 degree cursor sweep around prism smoothly keeps torch outside without errors (3.6s)
+  ok 43 [chromium] › tests\prism-torch.spec.ts:12:3 › PRISM AI Intro — Virtual Flashlight & Interactive Dispersion › initializes torch on left side with physical beam intersecting prism and producing dispersion (2.2s)
+  ok 44 [chromium] › tests\prism-torch.spec.ts:44:3 › PRISM AI Intro — Virtual Flashlight & Interactive Dispersion › mouse movement repositions torch; click and drag adjusts beam aiming angle (2.6s)
+  ok 45 [chromium] › tests\prism-torch.spec.ts:79:3 › PRISM AI Intro — Virtual Flashlight & Interactive Dispersion › missed ray traverses air without rainbow; aimed ray produces physical dispersion (2.5s)
+  x  46 [chromium] › tests\prism-torch.spec.ts:105:3 › PRISM AI Intro — Virtual Flashlight & Interactive Dispersion › Optics HUD toggles via button and keyboard shortcut "O", displaying live physics data (7.7s)
+(node:3344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+Card resting positions: [
+  { y: 404.6875, h: 437.28125, w: 424 },
+  { y: 404.6875, h: 437.28125, w: 424 },
+  { y: 404.6875, h: 437.28125, w: 424 }
+]
+Card 0 hovered 3D style: {
+  inlineTransform: 'perspective(1000px) rotateX(3.5deg) rotateY(3.5deg) translateZ(30px) translateY(-12px) scale3d(1.028, 1.028, 1.028)',
+  computedTransform: 'matrix3d(1.02608, 0.00383128, -0.0626408, 6.26408e-05, 0, 1.02608, 0.0627579, -6.27579e-05, 0.0627579, -0.0626408, 1.02417, -0.00102417, 1.83146, -13.8057, 29.1556, 0.970844)',
+  boxShadow: 'rgba(0, 0, 0, 0.65) -5px 26px 40px',
+  zIndex: '10'
+}
+Neural core position while hovered: {
+  left: '212px',
+  top: '102.141px',
+  transform: 'matrix(1, 0, 0, 1, -34, -34)'
+}
+Card 1 hovered 3D style: {
+  inlineTransform: 'perspective(1000px) rotateX(-3.48deg) rotateY(-3.5deg) translateZ(30px) translateY(-12px) scale3d(1.028, 1.028, 1.028)',
+  boxShadow: 'rgba(0, 0, 0, 0.65) 5px 18px 40px',
+  zIndex: '10'
+}
+Card 2 hovered 3D style: {
+  inlineTransform: 'perspective(1000px) rotateX(0.01deg) rotateY(4.19deg) translateZ(30px) translateY(-12px) scale3d(1.028, 1.028, 1.028)',
+  boxShadow: 'rgba(0, 0, 0, 0.65) -6px 22px 40px',
+  zIndex: '10'
+}
+  ok 47 [chromium] › tests\project-card-3d-motion.spec.ts:4:3 › Featured Project Cards — 3D Motion & Pop-up › cards are equal at rest and pop up in 3D when mouse passes over them (5.3s)
+  ok 48 [chromium] › tests\stabilization.spec.ts:6:3 › interrupted module download recovers the original deep link /events (2.0s)
+  ok 49 [chromium] › tests\stabilization.spec.ts:6:3 › interrupted module download recovers the original deep link /projects (1.9s)
+  ok 50 [chromium] › tests\stabilization.spec.ts:6:3 › interrupted module download recovers the original deep link /promptverse (1.9s)
+  ok 51 [chromium] › tests\stabilization.spec.ts:20:1 › persistent module failures stop after one recovery instead of reloading forever (2.5s)
+  ok 52 [chromium] › tests\stabilization.spec.ts:53:1 › blocked stylesheets do not break lazy page loading (1.3s)
+  ok 53 [chromium] › tests\stabilization.spec.ts:62:1 › content editor saves structured event fields, dates and speakers without JSON (5.3s)
+  ok 54 [chromium] › tests\stabilization.spec.ts:161:1 › mobile prism survives resize, context loss, restored pages and reduced motion (1.5s)
+  ok 55 [chromium] › tests\stabilization.spec.ts:196:1 › prism keeps a visible fallback when a canvas context is unavailable (1.0s)
+  ok 56 [chromium] › tests\stabilization.spec.ts:209:1 › mobile project form begins inside the first screen and submits successfully (2.0s)
+  ok 57 [chromium] › tests\stabilization.spec.ts:249:1 › homepage artwork and headline arrive in HTML and hydrate without errors (2.2s)
+  ok 58 [chromium] › tests\workflows.spec.ts:4:1 › project submission, private review, publication, verified XP and reversal work across student and admin screens (8.5s)
+  ok 59 [chromium] › tests\workflows.spec.ts:142:1 › reported routes survive refresh, client navigation, history and correct missing-asset responses (17.6s)
+
+
+  1) [chromium] › tests\intro-centered-galaxy.spec.ts:3:1 › prism stays centered with a loaded galaxy background on laptop and phone 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Skip intro', exact: true })
+
+
+      17 |     expect(await page.locator('canvas.prism-intro__canvas').evaluate((c: HTMLCanvasElement) => c.getContext('webgl2')?.getError())).toBe(0);
+      18 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+    > 19 |     await page.getByRole('button', { name: 'Skip intro', exact: true }).click();
+         |                                                                         ^
+      20 |     await expect(page.locator('.prism-intro__wallpaper')).toHaveCount(0);
+      21 |   }
+      22 |   expect(errors).toEqual([]);
+        at D:\club website antigravity\tests\intro-centered-galaxy.spec.ts:19:73
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-centered-galaxy-pris-ad1eb-kground-on-laptop-and-phone-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-centered-galaxy-pris-ad1eb-kground-on-laptop-and-phone-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-centered-galaxy-pris-ad1eb-kground-on-laptop-and-phone-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-centered-galaxy-pris-ad1eb-kground-on-laptop-and-phone-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\intro-dismiss-navigation.spec.ts:5:2 › website accepts real pointer navigation after Skip intro 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Skip intro', exact: true })
+
+
+       7 |   await expect(page.getByTestId('prism-entrance')).toBeVisible();
+       8 |   if(exit==='Escape')await page.keyboard.press('Escape');
+    >  9 |   else await page.getByRole('button',{name:exit,exact:true}).click();
+         |                                                              ^
+      10 |   await expect(page.getByTestId('prism-entrance')).toBeHidden();
+      11 |   await expect(page.locator('#root')).not.toHaveAttribute('inert','');
+      12 |   await page.locator('header a[href="/events"]').first().click();
+        at D:\club website antigravity\tests\intro-dismiss-navigation.spec.ts:9:62
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-dismiss-navigation-w-bbb14-navigation-after-Skip-intro-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-dismiss-navigation-w-bbb14-navigation-after-Skip-intro-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-dismiss-navigation-w-bbb14-navigation-after-Skip-intro-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-dismiss-navigation-w-bbb14-navigation-after-Skip-intro-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\intro-dismiss-navigation.spec.ts:18:1 › mobile menu is reachable after the visitor skips the intro 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Skip intro', exact: true })
+
+
+      19 |  await page.setViewportSize({width:390,height:844});
+      20 |  await page.goto('/?prismIntro=1');
+    > 21 |  await page.getByRole('button',{name:'Skip intro',exact:true}).click();
+         |                                                                ^
+      22 |  await expect(page.getByTestId('prism-entrance')).toBeHidden();
+      23 |  await page.getByRole('button',{name:'Open menu',exact:true}).click();
+      24 |  await expect(page.getByRole('dialog',{name:'EXPLORE YOUR PRISM'})).toBeVisible();
+        at D:\club website antigravity\tests\intro-dismiss-navigation.spec.ts:21:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-dismiss-navigation-m-b5c4b-the-visitor-skips-the-intro-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-dismiss-navigation-m-b5c4b-the-visitor-skips-the-intro-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-dismiss-navigation-m-b5c4b-the-visitor-skips-the-intro-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-dismiss-navigation-m-b5c4b-the-visitor-skips-the-intro-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\intro-phone.spec.ts:5:1 › phone controls fit narrow screens and rotation keeps the intro usable 
+
+    Error: expect(received).toBeTruthy()
+
+    Received: false
+
+      22 |     const brand = await page.locator('.prism-intro__brand').boundingBox();
+      23 |     for (const rect of rects.slice(0, 2)) {
+    > 24 |       expect(brand!.x + brand!.width <= rect.left || rect.right <= brand!.x).toBeTruthy();
+         |                                                                              ^
+      25 |     }
+      26 |     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
+      27 |   }
+        at D:\club website antigravity\tests\intro-phone.spec.ts:24:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-phone-phone-controls-504bc-tion-keeps-the-intro-usable-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-phone-phone-controls-504bc-tion-keeps-the-intro-usable-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-phone-phone-controls-504bc-tion-keeps-the-intro-usable-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-phone-phone-controls-504bc-tion-keeps-the-intro-usable-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests\intro-phone.spec.ts:38:1 › a native touch drag aims the light without scrolling or rotating the prism 
+
+    TimeoutError: locator.boundingBox: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Skip intro', exact: true })
+
+
+      60 |   expect(await page.evaluate(() => scrollY)).toBe(0);
+      61 |   expect(errors).toEqual([]);
+    > 62 |   const skip = await page.getByRole('button', { name: 'Skip intro', exact: true }).boundingBox();
+         |                                                                                    ^
+      63 |   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: skip!.x + skip!.width / 2, y: skip!.y + skip!.height / 2, id: 1 }] });
+      64 |   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      65 |   await expect(page.getByTestId('prism-entrance')).toHaveCount(0);
+        at D:\club website antigravity\tests\intro-phone.spec.ts:62:84
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-phone-a-native-touch-47b8d-lling-or-rotating-the-prism-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-phone-a-native-touch-47b8d-lling-or-rotating-the-prism-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-phone-a-native-touch-47b8d-lling-or-rotating-the-prism-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-phone-a-native-touch-47b8d-lling-or-rotating-the-prism-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests\intro-video-wallpaper.spec.ts:8:37 › video wallpaper plays, pauses and cleans up on desktop 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Pause wallpaper', exact: true })
+
+
+      16 |     .toEqual({muted:true,loop:true,inline:true});
+      17 |   await expect(video).toHaveAttribute('src', mobile ? '/art/intro/purple-desert-mobile.mp4' : '/art/intro/purple-desert.mp4');
+    > 18 |   await page.getByRole('button', {name:'Pause wallpaper', exact:true}).click();
+         |                                                                        ^
+      19 |   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+      20 |   await expect(page.locator('.prism-intro__cta')).toHaveClass(/prism-intro__cta--ready/);
+      21 |   await mkdir('artifacts/intro-video', { recursive: true });
+        at D:\club website antigravity\tests\intro-video-wallpaper.spec.ts:18:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-vide-2033e-es-and-cleans-up-on-desktop-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-video-wallpaper-vide-2033e-es-and-cleans-up-on-desktop-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-vide-2033e-es-and-cleans-up-on-desktop-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-video-wallpaper-vide-2033e-es-and-cleans-up-on-desktop-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests\intro-video-wallpaper.spec.ts:8:37 › video wallpaper plays, pauses and cleans up on phone 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Pause wallpaper', exact: true })
+
+
+      16 |     .toEqual({muted:true,loop:true,inline:true});
+      17 |   await expect(video).toHaveAttribute('src', mobile ? '/art/intro/purple-desert-mobile.mp4' : '/art/intro/purple-desert.mp4');
+    > 18 |   await page.getByRole('button', {name:'Pause wallpaper', exact:true}).click();
+         |                                                                        ^
+      19 |   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+      20 |   await expect(page.locator('.prism-intro__cta')).toHaveClass(/prism-intro__cta--ready/);
+      21 |   await mkdir('artifacts/intro-video', { recursive: true });
+        at D:\club website antigravity\tests\intro-video-wallpaper.spec.ts:18:72
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-vide-831ef-uses-and-cleans-up-on-phone-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-video-wallpaper-vide-831ef-uses-and-cleans-up-on-phone-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-vide-831ef-uses-and-cleans-up-on-phone-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-video-wallpaper-vide-831ef-uses-and-cleans-up-on-phone-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › tests\intro-video-wallpaper.spec.ts:33:1 › reduced motion uses the desert still without downloading video 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "http://127.0.0.1:4180/art/hero/metal-human-desktop.mp4",
+    + ]
+
+      39 |   await expect(page.locator('.prism-intro__wallpaper-video')).toHaveAttribute('poster','/art/intro/purple-desert.webp');
+      40 |   expect(await page.locator('.prism-intro__wallpaper-video').getAttribute('src')).toBeNull();
+    > 41 |   expect(downloads).toEqual([]);
+         |                     ^
+      42 |   await page.getByRole('button', {name:'Skip intro',exact:true}).click();
+      43 |   await expect(page.getByTestId('prism-entrance')).toHaveCount(0);
+      44 | });
+        at D:\club website antigravity\tests\intro-video-wallpaper.spec.ts:41:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › tests\prism-intro-phase1.spec.ts:91:3 › PRISM AI Intro - Phase 1 Performance Foundation › maintains clean lifecycle across 5 consecutive mount/unmount cycles 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Skip intro' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Skip intro' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Skip intro' })
+
+
+       95 |       await page.goto("/?prismIntro=1&quality=medium&glass=fake");
+       96 |       const skipButton = page.getByRole("button", { name: "Skip intro" });
+    >  97 |       await expect(skipButton).toBeVisible();
+          |                                ^
+       98 |
+       99 |       await page.waitForSelector("canvas.prism-intro__canvas", { timeout: 8000 });
+      100 |
+        at D:\club website antigravity\tests\prism-intro-phase1.spec.ts:97:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\prism-intro-phase1-PRISM-A-4521a-cutive-mount-unmount-cycles-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\prism-intro-phase1-PRISM-A-4521a-cutive-mount-unmount-cycles-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\prism-intro-phase1-PRISM-A-4521a-cutive-mount-unmount-cycles-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\prism-intro-phase1-PRISM-A-4521a-cutive-mount-unmount-cycles-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › tests\prism-intro-screen.spec.ts:7:1 › every fresh website load shows entrance; Skip and Enter dismiss only this page 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'Enter PRISM AI' }).getByRole('button', { name: /Skip intro/i })
+
+
+      10 |   await expect(intro).toBeVisible();
+      11 |   await expect(intro.getByRole("button", { name: /Enter the PRISM/i })).toBeFocused();
+    > 12 |   await intro.getByRole("button", { name: /Skip intro/i }).click();
+         |                                                            ^
+      13 |   await expect(intro).toHaveCount(0);
+      14 |
+      15 |   // Refreshing the same page MUST show the cinematic entrance again.
+        at D:\club website antigravity\tests\prism-intro-screen.spec.ts:12:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\prism-intro-screen-every-f-4648e-nter-dismiss-only-this-page-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\prism-intro-screen-every-f-4648e-nter-dismiss-only-this-page-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\prism-intro-screen-every-f-4648e-nter-dismiss-only-this-page-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\prism-intro-screen-every-f-4648e-nter-dismiss-only-this-page-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium] › tests\prism-r1a.spec.ts:31:1 › R1a keeps the poster on context loss and respects mobile type minimums 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Skip intro' })
+
+
+      40 |   await page.locator('canvas.prism-intro__canvas').evaluate((c:HTMLCanvasElement)=>c.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext());
+      41 |   await expect(page.locator('.prism-intro__poster')).not.toHaveClass(/poster--hidden/);
+    > 42 |   await page.getByRole('button',{name:'Skip intro'}).click();
+         |                                                      ^
+      43 |   await expect(page.getByTestId('prism-entrance')).toBeHidden();
+      44 | });
+      45 |
+        at D:\club website antigravity\tests\prism-r1a.spec.ts:42:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\prism-r1a-R1a-keeps-the-po-da298-spects-mobile-type-minimums-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\prism-r1a-R1a-keeps-the-po-da298-spects-mobile-type-minimums-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\prism-r1a-R1a-keeps-the-po-da298-spects-mobile-type-minimums-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\prism-r1a-R1a-keeps-the-po-da298-spects-mobile-type-minimums-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium] › tests\prism-rotation-limits.spec.ts:83:3 › PRISM AI Intro — Prism Yaw Limits & Kinematics › enforces limits on touch drag and verifies Skip, Enter, and Escape still dismiss 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Skip intro' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Skip intro' }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Skip intro' })
+
+
+      114 |     // Verify Skip Intro button works
+      115 |     const skipButton = page.getByRole('button', { name: 'Skip intro' });
+    > 116 |     await expect(skipButton).toBeVisible();
+          |                              ^
+      117 |     await skipButton.click();
+      118 |     await expect(page.getByTestId('prism-entrance')).toBeHidden();
+      119 |
+        at D:\club website antigravity\tests\prism-rotation-limits.spec.ts:116:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\prism-rotation-limits-PRIS-8132f-er-and-Escape-still-dismiss-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\prism-rotation-limits-PRIS-8132f-er-and-Escape-still-dismiss-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\prism-rotation-limits-PRIS-8132f-er-and-Escape-still-dismiss-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\prism-rotation-limits-PRIS-8132f-er-and-Escape-still-dismiss-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [chromium] › tests\prism-torch.spec.ts:105:3 › PRISM AI Intro — Virtual Flashlight & Interactive Dispersion › Optics HUD toggles via button and keyboard shortcut "O", displaying live physics data 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.prism-intro__hud-btn')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.prism-intro__hud-btn') with timeout 5000ms
+      - waiting for locator('.prism-intro__hud-btn')
+
+
+      109 |
+      110 |     const hudBtn = page.locator('.prism-intro__hud-btn');
+    > 111 |     await expect(hudBtn).toBeVisible();
+          |                          ^
+      112 |
+      113 |     // Initially HUD is hidden
+      114 |     const hudPanel = page.locator('.prism-intro__optics-hud');
+        at D:\club website antigravity\tests\prism-torch.spec.ts:111:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\prism-torch-PRISM-AI-Intro-b71f2-isplaying-live-physics-data-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\prism-torch-PRISM-AI-Intro-b71f2-isplaying-live-physics-data-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\prism-torch-PRISM-AI-Intro-b71f2-isplaying-live-physics-data-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\prism-torch-PRISM-AI-Intro-b71f2-isplaying-live-physics-data-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13 failed
+    [chromium] › tests\intro-centered-galaxy.spec.ts:3:1 › prism stays centered with a loaded galaxy background on laptop and phone 
+    [chromium] › tests\intro-dismiss-navigation.spec.ts:5:2 › website accepts real pointer navigation after Skip intro 
+    [chromium] › tests\intro-dismiss-navigation.spec.ts:18:1 › mobile menu is reachable after the visitor skips the intro 
+    [chromium] › tests\intro-phone.spec.ts:5:1 › phone controls fit narrow screens and rotation keeps the intro usable 
+    [chromium] › tests\intro-phone.spec.ts:38:1 › a native touch drag aims the light without scrolling or rotating the prism 
+    [chromium] › tests\intro-video-wallpaper.spec.ts:8:37 › video wallpaper plays, pauses and cleans up on desktop 
+    [chromium] › tests\intro-video-wallpaper.spec.ts:8:37 › video wallpaper plays, pauses and cleans up on phone 
+    [chromium] › tests\intro-video-wallpaper.spec.ts:33:1 › reduced motion uses the desert still without downloading video 
+    [chromium] › tests\prism-intro-phase1.spec.ts:91:3 › PRISM AI Intro - Phase 1 Performance Foundation › maintains clean lifecycle across 5 consecutive mount/unmount cycles 
+    [chromium] › tests\prism-intro-screen.spec.ts:7:1 › every fresh website load shows entrance; Skip and Enter dismiss only this page 
+    [chromium] › tests\prism-r1a.spec.ts:31:1 › R1a keeps the poster on context loss and respects mobile type minimums 
+    [chromium] › tests\prism-rotation-limits.spec.ts:83:3 › PRISM AI Intro — Prism Yaw Limits & Kinematics › enforces limits on touch drag and verifies Skip, Enter, and Escape still dismiss 
+    [chromium] › tests\prism-torch.spec.ts:105:3 › PRISM AI Intro — Virtual Flashlight & Interactive Dispersion › Optics HUD toggles via button and keyboard shortcut "O", displaying live physics data 
+  46 passed (7.0m)

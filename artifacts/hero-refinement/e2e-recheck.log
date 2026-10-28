@@ -1,0 +1,44 @@
+
+Running 2 tests using 1 worker
+
+(node:32628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › tests\intro-video-wallpaper.spec.ts:33:1 › reduced motion uses the desert still without downloading video (14.8s)
+(node:34876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › tests\stabilization.spec.ts:249:1 › homepage artwork and headline arrive in HTML and hydrate without errors (3.8s)
+
+
+  1) [chromium] › tests\intro-video-wallpaper.spec.ts:33:1 › reduced motion uses the desert still without downloading video 
+
+    TimeoutError: locator.click: Timeout 10000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Skip intro', exact: true })
+
+
+      40 |   expect(await page.locator('.prism-intro__wallpaper-video').getAttribute('src')).toBeNull();
+      41 |   expect(downloads).toEqual([]);
+    > 42 |   await page.getByRole('button', {name:'Skip intro',exact:true}).click();
+         |                                                                  ^
+      43 |   await expect(page.getByTestId('prism-entrance')).toHaveCount(0);
+      44 | });
+      45 |
+        at D:\club website antigravity\tests\intro-video-wallpaper.spec.ts:42:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\intro-video-wallpaper-redu-30d14-l-without-downloading-video-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\intro-video-wallpaper.spec.ts:33:1 › reduced motion uses the desert still without downloading video 
+  1 passed (25.2s)

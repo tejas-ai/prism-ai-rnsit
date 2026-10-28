@@ -125,7 +125,7 @@ h4 {
 .topbar {
   display: none;
 }
-/* iOS Liquid Glass UI Navbar Glassmorphism - Refined Translucent Specular Finish */
+/* A single translucent surface lets scrolling content supply the glass colour. */
 .site-header {
   position: sticky;
   top: 0;
@@ -134,18 +134,22 @@ h4 {
   pointer-events: auto;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(20, 17, 36, 0.60) 22%,
-    rgba(10, 10, 18, 0.72) 100%
+    rgba(235, 228, 255, 0.10) 0%,
+    rgba(20, 17, 36, 0.32) 22%,
+    rgba(10, 10, 18, 0.44) 100%
   ) !important;
-  backdrop-filter: blur(30px) saturate(220%) contrast(106%) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(220%) contrast(106%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
   border: none !important;
   border-bottom: none !important;
   box-shadow:
     inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
-    0 8px 32px 0 rgba(0, 0, 0, 0.42) !important;
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.10),
+    0 5px 20px 0 rgba(0, 0, 0, 0.18) !important;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header { background: rgba(16, 14, 24, 0.94) !important; }
 }
 
 .header-inner {
@@ -391,7 +395,7 @@ h4 {
 .experience .hero {
   position: relative;
   display: block;
-  min-height: min(900px, calc(100svh - 88px));
+  min-height: min(900px, calc(100dvh - 88px));
   padding: 0;
   isolation: isolate;
   overflow: hidden;
@@ -412,31 +416,33 @@ h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 88% center;
+  object-position: center;
+  /* object-position cannot shift a width-filling video horizontally. */
+  transform: translateX(16%);
 }
 .hero-shade {
   z-index: -1;
   background:
     /* Reactive violet-blue rim reflection on 3D sculpture */
     radial-gradient(
-      ellipse 58% 50% at var(--hero-light-x, 88%) var(--hero-light-y, 76%),
-      rgba(99, 102, 241, calc(0.32 * var(--hero-light-intensity, 1))) 0%,
-      rgba(139, 92, 246, calc(0.22 * var(--hero-light-intensity, 1))) 35%,
-      rgba(59, 130, 246, calc(0.12 * var(--hero-light-intensity, 1))) 65%,
-      transparent 85%
+      ellipse 32% 48% at var(--hero-light-x, 70%) var(--hero-light-y, 67%),
+      rgba(139, 112, 226, calc(0.26 * var(--hero-light-intensity, 1))) 0%,
+      rgba(115, 72, 196, calc(0.15 * var(--hero-light-intensity, 1))) 36%,
+      rgba(59, 80, 160, calc(0.06 * var(--hero-light-intensity, 1))) 65%,
+      transparent 100%
     ),
     radial-gradient(
-      circle at 88% 60%,
-      rgba(168, 85, 247, calc(0.24 * var(--hero-light-intensity, 1))) 0%,
-      rgba(124, 58, 237, calc(0.12 * var(--hero-light-intensity, 1))) 45%,
-      transparent 72%
+      ellipse 46% 65% at 80% 52%,
+      rgba(134, 68, 210, calc(0.12 * var(--hero-light-intensity, 1))) 0%,
+      rgba(85, 44, 150, calc(0.05 * var(--hero-light-intensity, 1))) 45%,
+      transparent 100%
     ),
     /* Delicate specular edge highlight for 3D metallic contour */
     radial-gradient(
-      ellipse 45% 35% at 86% var(--hero-light-specular-y, 84%),
-      rgba(147, 197, 253, calc(0.18 * var(--hero-light-intensity, 1))) 0%,
-      rgba(99, 102, 241, calc(0.08 * var(--hero-light-intensity, 1))) 50%,
-      transparent 70%
+      ellipse 30% 25% at 70% var(--hero-specular-y, 84%),
+      rgba(147, 197, 253, calc(0.11 * var(--hero-light-intensity, 1))) 0%,
+      rgba(99, 102, 241, calc(0.04 * var(--hero-light-intensity, 1))) 50%,
+      transparent 100%
     ),
     /* Deep legibility backdrop for hero typography */
     linear-gradient(
@@ -523,7 +529,7 @@ h4 {
 }
 .hero-bottom {
   position: absolute;
-  inset: auto 0 28px;
+  inset: auto 0 max(28px, env(safe-area-inset-bottom));
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -893,6 +899,8 @@ h4 {
   border: 0;
 }
 .chat-launcher {
+  bottom: max(24px, env(safe-area-inset-bottom));
+  right: max(26px, env(safe-area-inset-right));
   background: #20162b;
   border: 1px solid #ffffff24;
   color: #eee1ff;
@@ -1168,8 +1176,9 @@ h4 {
     height: 76px;
   }
   .hero-inner {
-    min-height: 740px;
+    min-height: inherit;
   }
+  .experience .hero { min-height: calc(100dvh - 76px); }
   .brand,
   .brand-image,
   .site-header .brand,
@@ -1179,7 +1188,8 @@ h4 {
   .hero-landscape img,
   .hero-landscape video,
   .hero-media-element {
-    object-position: 72% center;
+    object-position: center;
+    transform: translateX(25%);
   }
   .hero-shade {
     background:
@@ -1193,7 +1203,13 @@ h4 {
       linear-gradient(0deg, #09090be0 0%, transparent 35%);
   }
   .hero-affiliation {
-    margin: 0 clamp(80px, 10vw, 120px) 0 0;
+    margin: 0;
+  }
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding-right: 160px;
   }
   .section-heading h2 {
     font-size: 38px;
@@ -1292,12 +1308,12 @@ h4 {
     height: 13px;
   }
   .experience .hero {
-    min-height: calc(100svh - 68px);
+    min-height: calc(100dvh - 68px);
   }
   .hero-inner {
-    min-height: 760px;
+    min-height: inherit;
     display: block;
-    padding: 58px 0 115px;
+    padding: clamp(24px, 6dvh, 58px) 0 calc(118px + env(safe-area-inset-bottom));
   }
   .hero h1 {
     font-size: clamp(48px, 10.4vw, 76px);
@@ -1321,6 +1337,7 @@ h4 {
   .hero-landscape video,
   .hero-media-element {
     object-position: center 66%;
+    transform: none;
   }
   .hero-shade {
     background:
@@ -1333,7 +1350,7 @@ h4 {
         transparent 80%
       ),
       radial-gradient(
-        circle at 50% var(--hero-light-specular-y, 88%),
+        ellipse 60% 28% at 53% var(--hero-specular-y, 88%),
         rgba(147, 197, 253, calc(0.18 * var(--hero-light-intensity, 1))) 0%,
         transparent 60%
       ),
@@ -1359,7 +1376,8 @@ h4 {
     min-height: 49px;
   }
   .hero-bottom {
-    bottom: 20px;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    padding-right: 58px;
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
@@ -1573,8 +1591,8 @@ h4 {
     flex-wrap: wrap;
   }
   .chat-launcher {
-    right: 16px;
-    bottom: 16px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
     min-width: 48px;
     min-height: 48px;
     padding: 12px;
@@ -1665,8 +1683,7 @@ h4 {
     max-width: none;
   }
   .hero-inner {
-    min-height: 760px;
-    padding-top: 46px;
+    padding-top: 24px;
   }
   .hero h1 {
     font-size: 46px;
@@ -1710,6 +1727,12 @@ h4 {
     padding: 0 8px;
     font-size: 11px;
   }
+}
+@media (min-width: 851px) and (max-height: 780px) {
+  .hero-inner { padding-block: 30px 100px; }
+  .hero h1 { font-size: clamp(60px, 6vw, 84px); }
+  .hero-description { margin-top: 20px; }
+  .hero-actions { margin-top: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -1,0 +1,26 @@
+[
+  {
+    "mobile": false,
+    "reducedMotionNoVideo": true,
+    "offscreenPause": true,
+    "viewportResize": true,
+    "search": true,
+    "menu": true,
+    "assistant": true,
+    "registrationAndProfile": true,
+    "headerFits": true,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "reducedMotionNoVideo": true,
+    "offscreenPause": true,
+    "viewportResize": true,
+    "search": true,
+    "menu": true,
+    "assistant": true,
+    "registrationAndProfile": true,
+    "headerFits": true,
+    "errors": []
+  }
+]
