@@ -252,9 +252,6 @@ export default function Home() {
         <div className="hero-shade" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow hero-eyebrow">
-              <span className="status-dot" /> PRISM AI / RNSIT, BENGALURU
-            </p>
             <h1 id="hero-title">
               Stay curious.
               <br />
