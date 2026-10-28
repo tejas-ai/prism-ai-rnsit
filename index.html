@@ -104,33 +104,15 @@
         max-height: 800px;
       }
       .prism-intro__topline {
-        position: relative;
-        z-index: 20;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 24px 32px;
-        width: 100%;
+        position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+        display: flex; align-items: center; min-height: 60px;
+        padding: max(16px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 0;
         box-sizing: border-box;
       }
-      .prism-intro__brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        font-family: Montserrat, sans-serif;
-        font-size: 14px;
-        letter-spacing: 0.22em;
-        font-weight: 700;
-        color: #f3edff;
-      }
-      .prism-intro__brand-mark { color: #ff5fd2; }
-      .prism-intro__brand-ai { color: #a855ff; }
-      .prism-intro__brand-sep { opacity: 0.3; margin: 0 4px; }
-      .prism-intro__brand-club {
-        font-size: 11px;
-        letter-spacing: 0.2em;
-        color: rgba(243, 237, 255, 0.55);
-      }
+      .prism-intro__brand { display: flex; align-items: center; justify-content: center; gap: 18px; margin-inline: auto; }
+      .prism-intro__logo { display: block; width: 180px; height: 54px; object-fit: contain; }
+      .prism-intro__institutions { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,.18); }
+      .prism-intro__institutions img { display: block; width: 40px; height: 42px; object-fit: contain; }
       .prism-intro__skip {
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(255, 255, 255, 0.12);
@@ -173,7 +155,11 @@
         color: rgba(243, 237, 255, 0.65);
       }
       @media (max-width: 650px) {
-        .prism-intro__topline { padding: 16px 20px; }
+        .prism-intro__topline { padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+        .prism-intro__brand { gap: 12px; }
+        .prism-intro__logo { width: 140px; height: 42px; }
+        .prism-intro__institutions { gap: 8px; padding-left: 12px; }
+        .prism-intro__institutions img { width: 34px; height: 36px; }
         .prism-intro__bottom { padding: 24px 20px; }
       }
     </style>
@@ -195,16 +181,11 @@
           <picture><source media="(max-width: 650px)" srcset="/art/intro/mobile.webp" /><img src="/art/intro/desktop.webp" alt="" fetchpriority="high" elementtiming="prism-poster" style="width:100%;height:100%;display:block" /></picture>
         </div>
         <header class="prism-intro__topline">
-          <div class="prism-intro__top-spacer" aria-hidden="true"></div>
           <div class="prism-intro__brand">
-            <span class="prism-intro__brand-mark" aria-hidden="true">▲</span>
-            <span class="prism-intro__brand-text">
-              <span>PRISM</span> <span class="prism-intro__brand-ai">AI</span>
-              <span class="prism-intro__brand-sep">|</span>
-              <span class="prism-intro__brand-club">
-                <span class="prism-intro__club-full">RNSIT AI CLUB</span>
-                <span class="prism-intro__club-mobile">RNSIT AI</span>
-              </span>
+            <img class="prism-intro__logo" src="/brand/prism-wordmark.webp" alt="PRISM AI" width="180" height="54" />
+            <span class="prism-intro__institutions">
+              <img src="/brand/rnsit.webp" alt="RNS Institute of Technology" width="40" height="42" />
+              <img src="/brand/rnsit-25.webp" alt="RNSIT 25 years" width="40" height="42" />
             </span>
           </div>
         </header>

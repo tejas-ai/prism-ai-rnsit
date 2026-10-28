@@ -472,19 +472,13 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
         </aside>
       )}
 
-      {/* Minimal wordmark; Enter and Escape remain available to dismiss. */}
+      {/* Original club and institution marks; Enter and Escape dismiss. */}
       <header className="prism-intro__topline">
         <div className="prism-intro__brand">
-          <span className="prism-intro__brand-mark" aria-hidden="true">
-            ▲
-          </span>
-          <span className="prism-intro__brand-text">
-            <span>PRISM</span> <span className="prism-intro__brand-ai">AI</span>
-            <span className="prism-intro__brand-sep">|</span>
-            <span className="prism-intro__brand-club">
-              <span className="prism-intro__club-full">RNSIT AI CLUB</span>
-              <span className="prism-intro__club-mobile">RNSIT AI</span>
-            </span>
+          <img className="prism-intro__logo" src="/brand/prism-wordmark.webp" alt="PRISM AI" width="180" height="54" />
+          <span className="prism-intro__institutions">
+            <img src="/brand/rnsit.webp" alt="RNS Institute of Technology" width="40" height="42" />
+            <img src="/brand/rnsit-25.webp" alt="RNSIT 25 years" width="40" height="42" />
           </span>
         </div>
       </header>

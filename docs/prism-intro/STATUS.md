@@ -1,5 +1,9 @@
 # PRISM Intro Status
 
+## Original branding — 28 October 2026
+
+Replaced the intro text wordmark with the original PRISM AI artwork and both supplied RNSIT marks (crest and 25-year image). Reused existing optimized assets, reserved image dimensions, and matched the initial HTML poster with the React header. The centred row fits 320px phones without touching the interaction hint. Production build/TypeScript pass; browser verification at 1440×900, 390×844 and 320×640 confirmed all three images decode, no overflow or page errors, and Enter dismissal works. Captures: `artifacts/intro-branding/`.
+
 ## Minimal intro controls — 28 October 2026
 
 Removed the visible Optics HUD, Skip intro and wallpaper pause buttons as requested, including Skip in the initial HTML poster. Enter retains a neutral inset keyboard focus indicator, without the purple outer ring or coloured outer glow. Enter/touch and Escape dismissal remain; the O keyboard shortcut still exposes optics diagnostics. Video still respects reduced motion, data saving, visibility and resource cleanup. The scene/physics are unchanged.

@@ -187,7 +187,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Top Navigation Header: Centered Wordmark & Skip Button (Section E.12)
+   Original club and institution branding
    -------------------------------------------------------------------------- */
 .prism-intro__topline {
   min-height: 60px;
@@ -215,60 +215,31 @@
   min-width: 90px;
 }
 
-/* Mathematically centered top wordmark */
 .prism-intro__brand {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-inline: auto;
+}
+.prism-intro__logo {
+  display: block;
+  width: 180px;
+  height: 54px;
+  object-fit: contain;
+}
+.prism-intro__institutions {
+  display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #ffffff;
-  white-space: nowrap;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, .18);
 }
-
-.prism-intro__brand-mark {
-  font-size: 11px;
-  background: linear-gradient(135deg, #ff5fd2, #a855ff, #5b7bff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  transform: translateY(-0.5px);
-}
-
-.prism-intro__brand-text {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.prism-intro__brand-ai {
-  font-weight: 800;
-  background: linear-gradient(120deg, #ff5fd2, #ffffff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.prism-intro__brand-sep {
-  color: rgba(255, 255, 255, 0.25);
-  font-weight: 300;
-  margin: 0 2px;
-}
-
-.prism-intro__brand-club {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: rgba(225, 218, 238, 0.78);
-}
-
-.prism-intro__club-mobile {
-  display: none;
+.prism-intro__institutions img {
+  display: block;
+  width: 40px;
+  height: 42px;
+  object-fit: contain;
 }
 
 .prism-intro__skip {
@@ -467,7 +438,7 @@
    -------------------------------------------------------------------------- */
 .prism-intro__hint {
   position: absolute;
-  top: calc(max(16px, env(safe-area-inset-top)) + 54px);
+  top: calc(max(16px, env(safe-area-inset-top)) + 68px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
@@ -769,45 +740,11 @@
   }
   .prism-intro__topline {
     padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
-    display: grid;
-    grid-template-columns: 1fr 44px auto;
-    gap: 8px;
-    align-items: center;
   }
-  .prism-intro__top-spacer {
-    display: none;
-  }
-  .prism-intro__brand {
-    position: static;
-    grid-column: 1;
-    grid-row: 1;
-    transform: none;
-    font-size: 12px;
-    letter-spacing: 0.12em;
-    gap: 5px;
-    white-space: nowrap;
-    max-width: none;
-  }
-  .prism-intro__brand-text {
-    flex-wrap: wrap;
-    max-width: 100px;
-    column-gap: 5px;
-    row-gap: 2px;
-  }
-  .prism-intro__brand-sep {
-    display: none;
-  }
-  .prism-intro__brand-club {
-    flex-basis: 100%;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-  }
-  .prism-intro__club-full {
-    display: none;
-  }
-  .prism-intro__club-mobile {
-    display: inline;
-  }
+  .prism-intro__brand { gap: 12px; }
+  .prism-intro__logo { width: 140px; height: 42px; }
+  .prism-intro__institutions { gap: 8px; padding-left: 12px; }
+  .prism-intro__institutions img { width: 34px; height: 36px; }
   .prism-intro__skip {
     position: relative;
     z-index: 12;
