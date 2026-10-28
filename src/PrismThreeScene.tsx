@@ -768,13 +768,6 @@ export default function PrismThreeScene({
     // 2. Scene Setup
     const scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0x05030a, 0.08);
-    // The existing poster is also the first GPU frame: same decoded image, no
-    // extra overlay/composer/context. Subsequent frames use the studio geometry.
-    const posterImage = document.querySelector<HTMLImageElement>('.prism-intro__poster img');
-    let posterFailed = false;
-    const posterTexture = new THREE.TextureLoader().load(posterImage?.currentSrc || (isMobile ? '/art/intro/mobile.webp' : '/art/intro/desktop.webp'), undefined, undefined, () => { posterFailed = true; });
-    posterTexture.colorSpace = THREE.SRGBColorSpace;
-    let firstFramePainted = false;
 
     // Section B.1: Build studio env map ONCE from emissive softbox strips
     const envScene = new THREE.Scene();
@@ -1899,7 +1892,7 @@ export default function PrismThreeScene({
       const delta = Math.min(actualRenderDeltaMs / 1000, 0.1);
       const time = (timestamp - startTime) / 1000;
 
-      if (!shadersReady || (!posterFailed && !posterTexture.image?.complete)) return;
+      if (!shadersReady) return;
 
       if (warmupFrames > 0) {
         warmupFrames--;
@@ -2363,25 +2356,13 @@ export default function PrismThreeScene({
       reflMesh.position.x = prismGroup.position.x + 0.08;
       floorPoolMesh.position.x = prismGroup.position.x;
 
-      if (!firstFramePainted && posterTexture.image?.complete) {
-        scene.background = posterTexture;
-        const visibility = scene.children.map(child => child.visible);
-        scene.children.forEach(child => { child.visible = false; });
-        renderer.toneMapping = THREE.NoToneMapping;
-        renderer.render(scene, camera);
-        scene.children.forEach((child, i) => { child.visible = visibility[i]; });
-        scene.background = null;
-        renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        firstFramePainted = true;
-      } else {
-        renderer.render(scene, camera);
-      }
+      renderer.render(scene, camera);
 
       const workTimeMs = performance.now() - renderWorkStart;
       workTimesBuffer.push(workTimeMs);
       if (!readyDispatched && shadersReady) {
-        consecutiveUnderBudgetFrames = workTimeMs <= frameDuration ? consecutiveUnderBudgetFrames + 1 : 0;
-        if (consecutiveUnderBudgetFrames >= 3) { readyDispatched = true; onReadyRef.current?.(); }
+        readyDispatched = true;
+        onReadyRef.current?.();
       }
     };
 
@@ -2446,7 +2427,6 @@ export default function PrismThreeScene({
       apexFlare.material.dispose();
       cubeRenderTarget.dispose();
       cubeTexture.dispose();
-      posterTexture.dispose();
 
       torchMesh.dispose();
       scene.remove(torchMesh.group);

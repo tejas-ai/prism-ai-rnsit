@@ -36,7 +36,7 @@
       rel="preload"
       href="/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
       as="font"
-      fetchpriority="low"
+      
       type="font/woff2"
       crossorigin
     />
@@ -44,7 +44,7 @@
       rel="preload"
       href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
       as="font"
-      fetchpriority="low"
+      
       type="font/woff2"
       crossorigin
     />
@@ -163,7 +163,6 @@
         .prism-intro__bottom { padding: 24px 20px; }
       }
     </style>
-  <link rel="preload" as="image" href="/art/intro/desktop.webp" media="(min-width:651px)" /><link rel="preload" as="image" href="/art/intro/mobile.webp" media="(max-width:650px)" />
 </head>
   <body>
     <div id="root"></div>
@@ -177,9 +176,6 @@
         <div class="prism-intro__wallpaper" aria-hidden="true"><video class="prism-intro__wallpaper-video" muted playsinline preload="none" poster="/art/intro/purple-desert.webp" tabindex="-1"></video></div>
         <div class="prism-intro__wallpaper-overlay" aria-hidden="true"></div>
         <div class="prism-intro__halo-bg" aria-hidden="true"></div>
-        <div class="prism-intro__poster" aria-hidden="true">
-          <picture><source media="(max-width: 650px)" srcset="/art/intro/mobile.webp" /><img src="/art/intro/desktop.webp" alt="" fetchpriority="high" elementtiming="prism-poster" style="width:100%;height:100%;display:block" /></picture>
-        </div>
         <header class="prism-intro__topline">
           <div class="prism-intro__brand">
             <img class="prism-intro__logo" src="/brand/prism-wordmark.webp" alt="PRISM AI" width="180" height="54" />
@@ -190,8 +186,18 @@
           </div>
         </header>
         
+              <footer class="prism-intro__footer">
+          <div class="prism-intro__cta prism-intro__cta--ready">
+            <button type="button" class="prism-intro__enter" aria-label="Enter the PRISM AI">
+              <span class="prism-intro__enter-glow"></span>
+              <span class="prism-intro__enter-text">Enter PRISM AI</span>
+              <span class="prism-intro__enter-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="prism-intro__tagline">ONE BEAM. EVERY WAVELENGTH.</p>
+          </div>
+        </footer>
       </section>
     </div>
-    <script type="module" src="/src/main.tsx" fetchpriority="low"></script>
+    <script type="module" src="/src/main.tsx" ></script>
   </body>
 </html>

@@ -1,13 +1,12 @@
 import {
-  lazy,
-  Suspense,
   useCallback,
   useEffect,
   useRef,
   useState,
 } from "react";
-import type { ReactNode, PointerEvent as ReactPointerEvent } from "react";
+import type { PointerEvent as ReactPointerEvent } from "react";
 import PrismVideoWallpaper from './PrismVideoWallpaper';
+import PrismThreeScene from './PrismThreeScene';
 
 // Test bypass key for automated non-intro test suites.
 const TEST_BYPASS_KEY = "prism:intro:automated-test-bypass:v2";
@@ -17,7 +16,7 @@ export interface PrismIntroScreenProps {
 }
 
 // Dynamic chunk-split Three.js WebGL scene
-const PrismThreeScene = lazy(() => import("./PrismThreeScene"));
+
 
 function isAutomatedTestBypass(): boolean {
   try {
@@ -27,13 +26,6 @@ function isAutomatedTestBypass(): boolean {
   }
 }
 
-// Section B: Studio Glass Look SVG Poster Fallback
-function PrismFallbackSVG() {
-  return <picture style={{display:'block',width:'100%',height:'100%'}}>
-    <source media="(max-width: 650px)" srcSet="/art/intro/mobile.webp" />
-    <img src="/art/intro/desktop.webp" alt="" fetchPriority="high" {...{elementtiming:'prism-poster'}} style={{width:'100%',height:'100%',display:'block'}} />
-  </picture>;
-}
 
 export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) {
   const [open, setOpen] = useState(() => {
@@ -50,8 +42,8 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   const [progress, setProgress] = useState(100);
   const [isInteracting, setIsInteracting] = useState(false);
   const [hasWebGL, setHasWebGL] = useState(true);
-  const [sceneReady, setSceneReady] = useState(false);
-  const [mountScene, setMountScene] = useState(false);
+  const [sceneReady, setSceneReady] = useState(true);
+  const [mountScene, setMountScene] = useState(true);
   const [showOpticsHud, setShowOpticsHud] = useState(false);
   const [opticsData, setOpticsData] = useState<{
     incidentAngleDeg: number;
@@ -81,15 +73,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   const closeTimerRef = useRef<number | undefined>(undefined);
   const dismissingRef = useRef(false);
 
-  // Section A.8: Initialize WebGL strictly after first paint so poster renders instantly
-  useEffect(() => {
-    if (!open || closing) return;
-    const timer = window.setTimeout(() => {
-      setMountScene(true);
-    }, 24);
-    return () => window.clearTimeout(timer);
-  }, [open, closing]);
-
+  
   // Verify URL flags on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -240,16 +224,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
       {/* Section A.2: Static Tiled Noise Overlay (replaces post-processing grain pass) */}
       <div className="prism-intro__grain" aria-hidden="true" />
 
-      {/* Section A.8: Instant CSS/SVG Poster with smooth cross-fade to live canvas */}
-      <div
-        className={`prism-intro__poster ${
-          sceneReady && hasWebGL ? "prism-intro__poster--hidden" : ""
-        }`}
-        aria-hidden="true"
-      >
-        <PrismFallbackSVG />
-      </div>
-
+      
       {/* 3D Three.js WebGL Scene with fallback */}
       {hasWebGL && mountScene ? (
         <div
@@ -257,8 +232,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
             sceneReady ? "prism-intro__canvas-wrap--ready" : ""
           }`}
         >
-          <Suspense fallback={null}>
-            <PrismThreeScene
+          <PrismThreeScene
               progress={progress}
               isRevealing={isRevealing}
               reducedMotion={reducedMotion}
@@ -268,7 +242,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
               onContextLost={handleContextLost}
               onReady={handleReady}
             />
-          </Suspense>
         </div>
       ) : hasWebGL ? (
         <div className="prism-intro__canvas-wrap" />
