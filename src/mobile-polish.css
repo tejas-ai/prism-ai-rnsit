@@ -49,8 +49,8 @@ html {
     min-height: 44px;
   }
   .site-header .brand {
-    flex: 0 1 115px;
-    min-width: 80px;
+    flex: 0 1 132px;
+    min-width: 90px;
   }
 
   /* A menu that fits the viewport; the document beneath stays locked by Modal. */

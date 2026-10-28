@@ -125,56 +125,214 @@ h4 {
 .topbar {
   display: none;
 }
+/* iOS Liquid Glass UI Navbar Glassmorphism - Seamless Borderless */
 .site-header {
-  background: #09090bd9;
-  border: 0;
-  backdrop-filter: blur(20px);
-  box-shadow: 0 1px 0 #ffffff09;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  pointer-events: auto;
+  background: rgba(9, 10, 18, 0.68) !important;
+  backdrop-filter: blur(28px) saturate(210%) contrast(102%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) contrast(102%) !important;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
+
 .header-inner {
   height: 88px;
   gap: 24px;
+  border: none !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
 }
+
 .desktop-nav {
   gap: 28px;
+  border: none !important;
+  box-shadow: none !important;
 }
+
 .desktop-nav a {
   font-size: 13px;
   padding-block: 27px;
-  color: #c4bfcc;
+  color: rgba(240, 235, 255, 0.75);
+  border: none !important;
+  box-shadow: none !important;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
 }
+
+.desktop-nav a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.desktop-nav a.active {
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 0 16px rgba(216, 180, 254, 0.5);
+  border: none !important;
+  box-shadow: none !important;
+}
+
 .desktop-nav a.active::after {
-  background: var(--pink);
+  background: linear-gradient(90deg, #ec4899, #a855f7);
   bottom: 15px;
   height: 3px;
   border-radius: 3px;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+  border: none !important;
 }
-.nav-join {
-  background: #f5edff;
-  color: #17101f;
-  border: 0;
-  font-size: 13px;
-  min-height: 45px;
-}
-.nav-join:hover {
-  background: #dfccff;
-}
+
 .nav-spark {
-  color: #ff86b9;
+  color: #ec4899;
+  font-size: 13px;
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+  animation: pulse-spark 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse-spark {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+
+/* Glass Search Trigger */
+.search-trigger,
+.icon-button.search-trigger {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(240, 235, 255, 0.85);
+  background: rgba(255, 255, 255, 0.05);
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-trigger:hover,
+.icon-button.search-trigger:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: none !important;
+  transform: scale(1.05);
+}
+
+/* iOS Liquid Glass CTA Button */
+.nav-join,
+.site-header .nav-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 45px;
+  padding: 10px 22px;
+  border-radius: 9999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #0d0818;
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f3e8ff 50%,
+    #e9d5ff 100%
+  ) !important;
+  border: none !important;
+  box-shadow:
+    0 4px 18px rgba(168, 85, 247, 0.28),
+    0 1px 3px rgba(0, 0, 0, 0.15) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-join:hover,
+.site-header .nav-join:hover {
+  background: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #faf5ff 40%,
+    #f3e8ff 100%
+  ) !important;
+  transform: translateY(-1px) scale(1.02);
+  border: none !important;
+  box-shadow:
+    0 6px 26px rgba(168, 85, 247, 0.42),
+    0 2px 6px rgba(0, 0, 0, 0.2) !important;
+  color: #0c0818;
+}
+
+.nav-join:active,
+.site-header .nav-join:active {
+  transform: translateY(0.5px) scale(0.98);
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2) !important;
+}
+
+/* Menu Trigger on mobile */
+.menu-trigger,
+.site-header .menu-trigger {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: none;
+  place-items: center;
+  color: rgba(240, 235, 255, 0.9);
+  background: rgba(255, 255, 255, 0.05);
+  border: none !important;
+  box-shadow: none !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.menu-trigger:hover,
+.site-header .menu-trigger:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: none !important;
+  transform: scale(1.05);
 }
 .brand {
-  width: 150px;
+  width: 176px;
 }
 .brand-image {
-  width: 150px;
+  width: 176px;
 }
-.site-header .brand-image,
+.site-header .brand {
+  width: 176px;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.site-header .brand-image {
+  width: 176px;
+  height: auto;
+  display: flex;
+  align-items: center;
+  overflow: visible;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
+}
+.site-header .brand-image img {
+  position: static;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
+}
+.site-header .brand:hover .brand-image img {
+  transform: scale(1.025);
+  filter: brightness(1.08) drop-shadow(0 0 12px rgba(168, 85, 247, 0.35));
+}
 .site-footer .brand-image {
   display: flex;
   align-items: center;
   overflow: visible;
 }
-.site-header .brand-image img,
 .site-footer .brand-image img {
   position: static;
   width: 100%;
@@ -220,13 +378,42 @@ h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 72% center;
+  object-position: 85% center;
 }
 .hero-shade {
   z-index: -1;
   background:
-    linear-gradient(90deg, #070912f2 0%, #070912d0 38%, #080a1566 60%, transparent 80%),
-    linear-gradient(0deg, #09090b 0%, transparent 22%);
+    /* Restrained violet-blue rim reflection revealing the metallic 3D sculpture's lower contours */
+    radial-gradient(
+      ellipse 60% 50% at 82% 76%,
+      rgba(99, 102, 241, 0.32) 0%,
+      rgba(139, 92, 246, 0.22) 35%,
+      rgba(59, 130, 246, 0.12) 65%,
+      transparent 85%
+    ),
+    radial-gradient(
+      circle at 86% 60%,
+      rgba(168, 85, 247, 0.24) 0%,
+      rgba(124, 58, 237, 0.12) 45%,
+      transparent 72%
+    ),
+    /* Delicate specular edge highlight for 3D metallic contour */
+    radial-gradient(
+      ellipse 45% 35% at 80% 84%,
+      rgba(147, 197, 253, 0.18) 0%,
+      rgba(99, 102, 241, 0.08) 50%,
+      transparent 70%
+    ),
+    /* Deep legibility backdrop for hero typography */
+    linear-gradient(
+      90deg,
+      #070912f6 0%,
+      #070912d8 36%,
+      #080a1577 56%,
+      transparent 80%
+    ),
+    /* Non-crushing ambient grounding */
+    linear-gradient(0deg, #09090be0 0%, rgba(9, 9, 11, 0.3) 14%, transparent 28%);
 }
 .hero-inner {
   position: relative;
@@ -319,14 +506,22 @@ h4 {
   border-color: #ffffff44;
 }
 .hero-affiliation {
-  margin: 0 150px 0 0;
-  gap: 14px;
+  margin: 0 clamp(190px, 16vw, 260px) 0 0;
+  gap: 12px;
+  padding: 6px 14px 6px 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 9999px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 .hero-affiliation > span {
   font-size: 9px;
   letter-spacing: 1px;
-  line-height: 1.6;
+  line-height: 1.5;
   color: #e0dbe9;
+  font-weight: 500;
 }
 .hero-affiliation > img:first-child {
   opacity: 1;
@@ -941,15 +1136,30 @@ h4 {
   .hero-inner {
     min-height: 740px;
   }
+  .brand,
+  .brand-image,
+  .site-header .brand,
+  .site-header .brand-image {
+    width: 154px;
+  }
   .hero-landscape img,
   .hero-landscape video,
   .hero-media-element {
-    object-position: 65% center;
+    object-position: 72% center;
   }
   .hero-shade {
     background:
+      radial-gradient(
+        ellipse 60% 45% at 75% 72%,
+        rgba(99, 102, 241, 0.22) 0%,
+        rgba(139, 92, 246, 0.14) 38%,
+        transparent 75%
+      ),
       linear-gradient(90deg, #070912dd, #080a1566 70%),
-      linear-gradient(0deg, #09090b, transparent 35%);
+      linear-gradient(0deg, #09090be0 0%, transparent 35%);
+  }
+  .hero-affiliation {
+    margin: 0 clamp(80px, 10vw, 120px) 0 0;
   }
   .section-heading h2 {
     font-size: 38px;
@@ -993,15 +1203,18 @@ h4 {
     gap: 7px;
   }
   .brand,
-  .brand-image {
-    width: 115px;
-    height: 48px;
+  .brand-image,
+  .site-header .brand,
+  .site-header .brand-image {
+    width: 132px;
+    height: 42px;
+    flex-shrink: 0;
   }
-  .brand-image img {
-    width: 150px;
-    height: 150px;
-    top: -53px;
-    left: -11px;
+  .site-header .brand-image img {
+    position: static;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
   }
   .nav-join {
     font-size: 12px;
@@ -1043,15 +1256,27 @@ h4 {
   .hero-landscape img,
   .hero-landscape video,
   .hero-media-element {
-    object-position: center 52%;
+    object-position: center 50%;
   }
   .hero-shade {
     background:
+      radial-gradient(
+        ellipse 75% 45% at 50% 68%,
+        rgba(99, 102, 241, 0.30) 0%,
+        rgba(139, 92, 246, 0.20) 38%,
+        rgba(59, 130, 246, 0.10) 65%,
+        transparent 80%
+      ),
+      radial-gradient(
+        circle at 50% 85%,
+        rgba(147, 197, 253, 0.15) 0%,
+        transparent 60%
+      ),
       linear-gradient(
         180deg,
         #070912e6 0%,
-        #070912b3 36%,
-        #07091233 68%,
+        #070912b3 34%,
+        #07091233 65%,
         #09090b 100%
       ),
       linear-gradient(90deg, #09090ba0 0%, transparent 80%);
@@ -1067,32 +1292,43 @@ h4 {
     min-height: 49px;
   }
   .hero-bottom {
-    bottom: 22px;
-    align-items: flex-end;
+    bottom: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
   .hero-bottom .scroll-link {
-    font-size: 8px;
-    max-width: 155px;
-    line-height: 1.7;
-    letter-spacing: 0.7px;
-    gap: 9px;
+    font-size: 9px;
+    max-width: 250px;
+    line-height: 1.5;
+    letter-spacing: 0.8px;
+    gap: 10px;
   }
   .hero-bottom .scroll-circle {
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: 34px;
+    height: 34px;
   }
   .hero-affiliation {
-    gap: 8px;
-    margin: 0 60px 0 0;
+    margin: 0;
+    gap: 10px;
+    padding: 4px 12px 4px 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 9999px;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
   .hero-affiliation > span {
-    display: none;
+    display: inline-block;
+    font-size: 8.5px;
+    letter-spacing: 0.8px;
+    line-height: 1.4;
+    color: #e0dbe9;
   }
   .hero-affiliation img {
     display: block;
-    width: 27px;
-    height: 30px;
+    width: 24px;
+    height: 26px;
   }
   .discipline-track {
     padding-block: 20px;
