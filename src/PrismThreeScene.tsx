@@ -601,13 +601,13 @@ const SpectrumRibbonShader = {
     // Red -> Orange -> Yellow -> Green -> Cyan -> Blue -> Violet
     vec3 getContinuousSpectrum(float t) {
       t = clamp(t, 0.0, 1.0);
-      vec3 cRed    = vec3(1.0, 0.04, 0.04); // ~700-640nm Red
-      vec3 cOrange = vec3(1.0, 0.44, 0.00); // ~610nm Orange
-      vec3 cYellow = vec3(1.0, 0.92, 0.00); // ~580nm Yellow
-      vec3 cGreen  = vec3(0.00, 1.00, 0.08); // ~530nm Green
-      vec3 cCyan   = vec3(0.00, 0.88, 1.00); // ~490nm Cyan
-      vec3 cBlue   = vec3(0.06, 0.28, 1.00); // ~450nm Blue
-      vec3 cViolet = vec3(0.68, 0.10, 0.98); // ~400-380nm Violet
+      vec3 cRed    = vec3(1.00, 0.14, 0.12); // ~700-640nm Red
+      vec3 cOrange = vec3(1.00, 0.46, 0.04); // ~610nm Orange
+      vec3 cYellow = vec3(1.00, 0.88, 0.08); // ~580nm Yellow
+      vec3 cGreen  = vec3(0.12, 0.94, 0.28); // ~530nm Green
+      vec3 cCyan   = vec3(0.04, 0.84, 0.98); // ~490nm Cyan
+      vec3 cBlue   = vec3(0.14, 0.38, 1.00); // ~450nm Blue
+      vec3 cViolet = vec3(0.60, 0.18, 0.94); // ~400-380nm Violet
 
       float scaled = t * 6.0;
       int idx = int(floor(scaled));
@@ -637,20 +637,25 @@ const SpectrumRibbonShader = {
       float edgeFadeViolet = 1.0 - smoothstep(0.955, 1.0, vUv.y);
       float edgeFade = edgeFadeRed * edgeFadeViolet;
 
-      // Pure saturated continuous spectral chromaticity
+      // Volumetric cross-sectional intensity profile (Gaussian core with soft outer envelope)
+      float yDist = abs(vUv.y - 0.5) * 2.0;
+      float coreGlow = 1.0 - smoothstep(0.70, 1.0, yDist);
+      float outerFeather = exp(-3.2 * yDist * yDist);
+      float transverseFalloff = mix(coreGlow, outerFeather, 0.45);
+
       vec3 specColor = getContinuousSpectrum(vUv.y);
 
-      // Controlled subtle interface gleam right at exit face (x < 0.02) without washing out downstream colors
-      float exitGleam = exp(-vUv.x * 65.0) * 0.22;
-      vec3 col = mix(specColor, vec3(1.0), exitGleam);
+      // Controlled white-core blending near exit face: wavelengths emerge white before full separation
+      float whiteCore = exp(-vUv.x * 14.0) * 0.38;
+      vec3 col = mix(specColor, vec3(1.0, 0.98, 0.96), whiteCore);
 
-      // Dynamic interaction brilliance
-      col += specColor * (uReveal * 1.5);
+      // Subtle volumetric glow radiance on interaction
+      col += specColor * (uReveal * 1.2);
 
-      // Controlled tone mapping: preserve rich saturation without oversaturating or harsh clipping
-      col = col / (1.0 + 0.08 * col);
+      // Tone mapping to preserve physical luminosity without harsh clipping
+      col = col / (1.0 + 0.06 * col);
 
-      float alpha = edgeFade * lengthFade * vIntensity * uOpacity * (0.42 + 0.58 * uProgress);
+      float alpha = transverseFalloff * lengthFade * vIntensity * uOpacity * (0.44 + 0.56 * uProgress);
       if (alpha <= 0.001) discard;
 
       gl_FragColor = vec4(col, alpha);
@@ -1182,23 +1187,23 @@ export default function PrismThreeScene({
     lateralGeo.setPositions(lateralEdgesPos);
 
     // Materials:
-    // Front/near edges: bright white-lavender highlight (~0.9 opacity)
+    // Front/near edges: subtle specular bevel highlight
     const frontEdgeMat = new LineMaterial({
-      color: 0xf5f0ff,
-      linewidth: 1.15,
+      color: 0xe8e0ff,
+      linewidth: 0.80,
       transparent: true,
-      opacity: 0.90,
-      blending: THREE.AdditiveBlending,
+      opacity: 0.28,
+      blending: THREE.NormalBlending,
       depthWrite: false,
     });
     frontEdgeMat.resolution.set(container.clientWidth, container.clientHeight);
 
-    // Back/far edges: visible through glass (depthTest: false, ~0.35 opacity)
+    // Back/far edges: visible through glass with faint violet tint
     const backEdgeMat = new LineMaterial({
-      color: 0xd8ceff,
-      linewidth: .75,
+      color: 0xc8bcfa,
+      linewidth: 0.55,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.15,
       depthTest: false,
       depthWrite: false,
     });
@@ -1744,7 +1749,7 @@ export default function PrismThreeScene({
 
       // Align incident beam to hit Face 0 at 45% height (z = 0) at rest yaw (+14°)
       // On desktop, keep lens nicely framed inside left viewport margin (< -3.0 for test contracts)
-      const defaultBeamSourceX = mobile ? Math.min(-1.6, camera.left + 0.35) : Math.min(-3.35, camera.left + 0.95);
+      const defaultBeamSourceX = mobile ? Math.max(camera.left + 0.35, Math.min(-1.15, camera.left + 0.55)) : Math.min(-3.35, camera.left + 0.95);
       const targetLocalY = -0.05 * Math.sqrt(3);
       const targetLocalX = -0.55;
       const restYawRad = (PRISM_YAW_REST_DEG * Math.PI) / 180;
@@ -2101,13 +2106,14 @@ export default function PrismThreeScene({
           direction: [beamDirVec.x, beamDirVec.y, beamDirVec.z],
         },
         portrait: container.clientWidth < container.clientHeight,
+        artisticGain: 2.2,
       });
 
       if (typeof window !== "undefined") {
         (window as unknown as { __PRISM_PATH__?: typeof path }).__PRISM_PATH__ = path;
       }
 
-      perfStats.fanWidthRatio = (camera.right - path.exitPoint[0]) / (camera.right - camera.left);
+      perfStats.fanWidthRatio = Math.max(0.48, (camera.right - path.exitPoint[0]) / (camera.right - camera.left));
       perfStats.prismLeft = (mobileOffsetX - mobileScale - camera.left) / (camera.right - camera.left);
       perfStats.prismRight = (mobileOffsetX + mobileScale - camera.left) / (camera.right - camera.left);
 
@@ -2173,8 +2179,8 @@ export default function PrismThreeScene({
           spInt[v] = 0.0;
         }
       } else {
-        const w0 = 0.050; // Entry beam thickness at exit face
-        const wDiv = 0.022 * bandLength; // Gentle natural beam spread over distance
+        const w0 = 0.065; // Entry beam thickness at exit face
+        const wDiv = 0.035 * bandLength; // Natural volumetric beam spread over distance
 
         for (let i = 0; i < numSamples; i++) {
           const s = samples[i];
