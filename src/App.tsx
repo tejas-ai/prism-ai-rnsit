@@ -802,16 +802,22 @@ function Platform() {
               <Search size={18} />
             </button>
             {user ? (
-              <Link className="button nav-join" to="/profile">
-                <span className="user-initial">{user.name.slice(0, 1)}</span> My
-                space <ArrowUpRight size={15} />
+              <Link className="button nav-join" to="/profile" aria-label="My space">
+                <span className="user-initial">{user.name.slice(0, 1)}</span>
+                <span className="nav-join-text">My space</span>
+                <ArrowUpRight size={15} />
               </Link>
             ) : (
               <button
                 className="button nav-join"
                 onClick={() => openDialog("auth")}
+                aria-label="Join the community"
               >
-                Join the community <ArrowUpRight size={15} />
+                <span className="nav-join-full">Join the community</span>
+                <span className="nav-join-short" aria-hidden="true">
+                  Join
+                </span>
+                <ArrowUpRight size={15} />
               </button>
             )}
             <button

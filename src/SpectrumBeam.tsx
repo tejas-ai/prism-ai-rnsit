@@ -484,9 +484,7 @@ export default function SpectrumBeam({
       previousTime = 0;
     };
     const resize = () => {
-      // The static SVG already covers offscreen scenes. Allocate and measure
-      // the canvas only as it approaches the viewport, including after a resize.
-      if (!visible || document.hidden || contextLost) return;
+      if (document.hidden || contextLost) return;
       const rect = scene.getBoundingClientRect();
       if (rect.width < 2 || rect.height < 2) return;
       width = Math.max(1, rect.width);
@@ -505,9 +503,7 @@ export default function SpectrumBeam({
       canvas.width = nextWidth;
       canvas.height = nextHeight;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // Resizing clears the bitmap. Repaint visible artwork synchronously;
-      // offscreen artwork keeps its SVG fallback until intersection resumes.
-      if (visible) paint(performance.now(), true);
+      paint(performance.now(), true);
     };
     const handleContextLost = (event: Event) => {
       event.preventDefault();
@@ -536,6 +532,14 @@ export default function SpectrumBeam({
       schedule();
     };
     const handleScroll = () => {
+      if (!visible) {
+        const rect = scene.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 100 && rect.bottom > -100) {
+          visible = true;
+          resize();
+          schedule();
+        }
+      }
       // The parent's scroll sampler may write its refs in rAF. Read on the following
       // frame when reduced motion disables the normal continuous render loop.
       if (reducedMotion.matches && !frame && visible && !document.hidden) {
@@ -587,6 +591,7 @@ export default function SpectrumBeam({
     window.addEventListener("scroll", handleScroll, { passive: true });
     scene.addEventListener("pointermove", handlePointer, { passive: true });
     scene.addEventListener("pointerleave", clearPointer);
+    resize();
     return () => {
       disposed = true;
       stop();

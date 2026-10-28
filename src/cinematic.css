@@ -125,19 +125,27 @@ h4 {
 .topbar {
   display: none;
 }
-/* iOS Liquid Glass UI Navbar Glassmorphism - Seamless Borderless */
+/* iOS Liquid Glass UI Navbar Glassmorphism - Refined Translucent Specular Finish */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   width: 100%;
   pointer-events: auto;
-  background: rgba(9, 10, 18, 0.68) !important;
-  backdrop-filter: blur(28px) saturate(210%) contrast(102%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(210%) contrast(102%) !important;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(20, 17, 36, 0.60) 22%,
+    rgba(10, 10, 18, 0.72) 100%
+  ) !important;
+  backdrop-filter: blur(30px) saturate(220%) contrast(106%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(220%) contrast(106%) !important;
   border: none !important;
   border-bottom: none !important;
-  box-shadow: none !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.03),
+    0 8px 32px 0 rgba(0, 0, 0, 0.42) !important;
 }
 
 .header-inner {
@@ -207,18 +215,25 @@ h4 {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  color: rgba(240, 235, 255, 0.85);
-  background: rgba(255, 255, 255, 0.05);
+  color: rgba(240, 235, 255, 0.9);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: none !important;
-  box-shadow: none !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 2px 8px rgba(0, 0, 0, 0.25) !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .search-trigger:hover,
 .icon-button.search-trigger:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   border: none !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(168, 85, 247, 0.3) !important;
   transform: scale(1.05);
 }
 
@@ -246,9 +261,18 @@ h4 {
   ) !important;
   border: none !important;
   box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.8),
     0 4px 18px rgba(168, 85, 247, 0.28),
     0 1px 3px rgba(0, 0, 0, 0.15) !important;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-join-full {
+  display: inline;
+}
+
+.nav-join-short {
+  display: none;
 }
 
 .nav-join:hover,
@@ -262,6 +286,7 @@ h4 {
   transform: translateY(-1px) scale(1.02);
   border: none !important;
   box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9),
     0 6px 26px rgba(168, 85, 247, 0.42),
     0 2px 6px rgba(0, 0, 0, 0.2) !important;
   color: #0c0818;
@@ -271,7 +296,9 @@ h4 {
 .site-header .nav-join:active {
   transform: translateY(0.5px) scale(0.98);
   border: none !important;
-  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2) !important;
+  box-shadow:
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.6),
+    0 2px 8px rgba(168, 85, 247, 0.2) !important;
 }
 
 /* Menu Trigger on mobile */
@@ -283,17 +310,24 @@ h4 {
   display: none;
   place-items: center;
   color: rgba(240, 235, 255, 0.9);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: none !important;
-  box-shadow: none !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    0 2px 8px rgba(0, 0, 0, 0.25) !important;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .menu-trigger:hover,
 .site-header .menu-trigger:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.14);
   color: #ffffff;
   border: none !important;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    0 4px 14px rgba(168, 85, 247, 0.3) !important;
   transform: scale(1.05);
 }
 .brand {
@@ -378,39 +412,39 @@ h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 85% center;
+  object-position: 88% center;
 }
 .hero-shade {
   z-index: -1;
   background:
-    /* Restrained violet-blue rim reflection revealing the metallic 3D sculpture's lower contours */
+    /* Reactive violet-blue rim reflection on 3D sculpture */
     radial-gradient(
-      ellipse 60% 50% at 82% 76%,
-      rgba(99, 102, 241, 0.32) 0%,
-      rgba(139, 92, 246, 0.22) 35%,
-      rgba(59, 130, 246, 0.12) 65%,
+      ellipse 58% 50% at var(--hero-light-x, 88%) var(--hero-light-y, 76%),
+      rgba(99, 102, 241, calc(0.32 * var(--hero-light-intensity, 1))) 0%,
+      rgba(139, 92, 246, calc(0.22 * var(--hero-light-intensity, 1))) 35%,
+      rgba(59, 130, 246, calc(0.12 * var(--hero-light-intensity, 1))) 65%,
       transparent 85%
     ),
     radial-gradient(
-      circle at 86% 60%,
-      rgba(168, 85, 247, 0.24) 0%,
-      rgba(124, 58, 237, 0.12) 45%,
+      circle at 88% 60%,
+      rgba(168, 85, 247, calc(0.24 * var(--hero-light-intensity, 1))) 0%,
+      rgba(124, 58, 237, calc(0.12 * var(--hero-light-intensity, 1))) 45%,
       transparent 72%
     ),
     /* Delicate specular edge highlight for 3D metallic contour */
     radial-gradient(
-      ellipse 45% 35% at 80% 84%,
-      rgba(147, 197, 253, 0.18) 0%,
-      rgba(99, 102, 241, 0.08) 50%,
+      ellipse 45% 35% at 86% var(--hero-light-specular-y, 84%),
+      rgba(147, 197, 253, calc(0.18 * var(--hero-light-intensity, 1))) 0%,
+      rgba(99, 102, 241, calc(0.08 * var(--hero-light-intensity, 1))) 50%,
       transparent 70%
     ),
     /* Deep legibility backdrop for hero typography */
     linear-gradient(
       90deg,
-      #070912f6 0%,
-      #070912d8 36%,
-      #080a1577 56%,
-      transparent 80%
+      #070912f8 0%,
+      #070912e6 36%,
+      #080a1588 56%,
+      transparent 78%
     ),
     /* Non-crushing ambient grounding */
     linear-gradient(0deg, #09090be0 0%, rgba(9, 9, 11, 0.3) 14%, transparent 28%);
@@ -1197,17 +1231,25 @@ h4 {
 }
 @media (max-width: 700px) {
   .container {
-    width: calc(100% - 40px);
+    width: calc(100% - 36px);
   }
-  .header-actions {
+  .site-header .header-inner {
+    height: 68px;
+    gap: 8px;
+  }
+  .header-actions,
+  .site-header .header-actions {
+    display: flex;
+    align-items: center;
     gap: 7px;
+    flex-shrink: 0;
   }
   .brand,
   .brand-image,
   .site-header .brand,
   .site-header .brand-image {
-    width: 132px;
-    height: 42px;
+    width: 120px;
+    height: auto;
     flex-shrink: 0;
   }
   .site-header .brand-image img {
@@ -1216,19 +1258,41 @@ h4 {
     height: auto;
     object-fit: contain;
   }
-  .nav-join {
+  .search-trigger,
+  .icon-button.search-trigger {
+    display: grid !important;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .menu-trigger,
+  .site-header .menu-trigger {
+    display: grid !important;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+  .nav-join,
+  .site-header .nav-join {
     font-size: 12px;
-    min-height: 42px;
-    padding: 11px 13px;
+    min-height: 38px;
+    height: 38px;
+    padding: 0 14px;
+    gap: 5px;
+    flex-shrink: 0;
   }
-  .nav-join svg {
-    display: none;
-  }
-  .search-trigger {
-    display: none;
+  .nav-join svg,
+  .site-header .nav-join svg {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
   }
   .experience .hero {
-    min-height: calc(100svh - 76px);
+    min-height: calc(100svh - 68px);
   }
   .hero-inner {
     min-height: 760px;
@@ -1256,27 +1320,30 @@ h4 {
   .hero-landscape img,
   .hero-landscape video,
   .hero-media-element {
-    object-position: center 50%;
+    object-position: center 66%;
   }
   .hero-shade {
     background:
+      /* Reactive optical rim lighting on lower sculpture contours */
       radial-gradient(
-        ellipse 75% 45% at 50% 68%,
-        rgba(99, 102, 241, 0.30) 0%,
-        rgba(139, 92, 246, 0.20) 38%,
-        rgba(59, 130, 246, 0.10) 65%,
+        ellipse 75% 45% at var(--hero-light-x, 50%) var(--hero-light-y, 74%),
+        rgba(99, 102, 241, calc(0.32 * var(--hero-light-intensity, 1))) 0%,
+        rgba(139, 92, 246, calc(0.20 * var(--hero-light-intensity, 1))) 38%,
+        rgba(59, 130, 246, calc(0.10 * var(--hero-light-intensity, 1))) 65%,
         transparent 80%
       ),
       radial-gradient(
-        circle at 50% 85%,
-        rgba(147, 197, 253, 0.15) 0%,
+        circle at 50% var(--hero-light-specular-y, 88%),
+        rgba(147, 197, 253, calc(0.18 * var(--hero-light-intensity, 1))) 0%,
         transparent 60%
       ),
+      /* Deep legibility protection for headline, description and buttons */
       linear-gradient(
         180deg,
-        #070912e6 0%,
-        #070912b3 34%,
-        #07091233 65%,
+        #070912f4 0%,
+        #070912ee 36%,
+        #070912cc 54%,
+        #07091244 74%,
         #09090b 100%
       ),
       linear-gradient(90deg, #09090ba0 0%, transparent 80%);
@@ -1539,16 +1606,63 @@ h4 {
     flex-wrap: wrap;
   }
 }
+@media (max-width: 480px) {
+  .nav-join-full {
+    display: none !important;
+  }
+  .nav-join-short {
+    display: inline !important;
+  }
+  .nav-join,
+  .site-header .nav-join {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 12px;
+    gap: 4px;
+    white-space: nowrap;
+    max-width: none;
+  }
+  .brand,
+  .brand-image,
+  .site-header .brand,
+  .site-header .brand-image {
+    width: 108px;
+  }
+}
 @media (max-width: 370px) {
   .container {
-    width: calc(100% - 32px);
+    width: calc(100% - 24px);
   }
-  .header-actions {
-    gap: 2px;
+  .site-header .header-inner {
+    gap: 6px;
   }
-  .nav-join {
-    font-size: 11px;
-    padding-inline: 11px;
+  .header-actions,
+  .site-header .header-actions {
+    gap: 5px;
+  }
+  .brand,
+  .brand-image,
+  .site-header .brand,
+  .site-header .brand-image {
+    width: 86px;
+  }
+  .search-trigger,
+  .icon-button.search-trigger,
+  .menu-trigger,
+  .site-header .menu-trigger {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+  }
+  .nav-join,
+  .site-header .nav-join {
+    font-size: 11.5px;
+    min-height: 34px;
+    height: 34px;
+    padding: 0 10px;
+    gap: 3px;
+    max-width: none;
   }
   .hero-inner {
     min-height: 760px;
@@ -1576,6 +1690,25 @@ h4 {
   }
   .community-section h2 {
     font-size: 29px;
+  }
+}
+@media (max-width: 330px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+  .site-header .header-actions {
+    gap: 4px;
+  }
+  .brand,
+  .brand-image,
+  .site-header .brand,
+  .site-header .brand-image {
+    width: 80px;
+  }
+  .nav-join,
+  .site-header .nav-join {
+    padding: 0 8px;
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

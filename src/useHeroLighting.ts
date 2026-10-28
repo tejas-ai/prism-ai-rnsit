@@ -47,10 +47,10 @@ export function useHeroLighting(heroRef: RefObject<HTMLElement | null>) {
       currentPointerY += (targetPointerY - currentPointerY) * 0.08;
 
       if (isPhone()) {
-        // Mobile: Centered responsive lighting following scroll
+        // Mobile: Centered responsive lighting following scroll on shifted sculpture
         const lightX = 50;
-        const lightY = (68 + scrollProgress * 12).toFixed(2);
-        const specularY = (85 + scrollProgress * 6).toFixed(2);
+        const lightY = (74 + scrollProgress * 12).toFixed(2);
+        const specularY = (88 + scrollProgress * 6).toFixed(2);
         const intensity = Math.max(0.4, 1 - scrollProgress * 0.65).toFixed(3);
 
         hero.style.setProperty("--hero-light-x", `${lightX}%`);
@@ -59,7 +59,7 @@ export function useHeroLighting(heroRef: RefObject<HTMLElement | null>) {
         hero.style.setProperty("--hero-light-intensity", intensity);
       } else {
         // Desktop: Right-anchored on 3D sculpture with subtle pointer and scroll reactivity
-        const lightX = (85 + currentPointerX * 2.8 - scrollProgress * 2.5).toFixed(2);
+        const lightX = (88 + currentPointerX * 2.5 - scrollProgress * 2.5).toFixed(2);
         const lightY = (76 + scrollProgress * 11 + currentPointerY * 3.2).toFixed(2);
         const specularY = (84 + scrollProgress * 7 + currentPointerY * 2.2).toFixed(2);
         const intensity = Math.max(0.4, 1 - scrollProgress * 0.68).toFixed(3);
