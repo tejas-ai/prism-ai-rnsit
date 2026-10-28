@@ -284,11 +284,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-          <div className="hero-caption" aria-hidden="true">
-            <span>ONE IDEA.</span>
-            <strong>Infinite directions.</strong>
-            <i>THE PRISM EFFECT / 001</i>
-          </div>
           <div className="hero-bottom">
             <a href="#discover" className="scroll-link">
               <span className="scroll-circle">
