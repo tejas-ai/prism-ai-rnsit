@@ -71,28 +71,6 @@
   pointer-events: none;
 }
 
-.prism-intro__wallpaper-toggle {
-  position: absolute;
-  z-index: 10;
-  left: 24px;
-  bottom: max(18px, env(safe-area-inset-bottom));
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 12px;
-  background: rgba(12,7,23,.8);
-  color: #e8dfef;
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.4;
-  cursor: pointer;
-}
-.prism-intro__wallpaper-toggle:focus-visible { outline: 2px solid #12d9ee; outline-offset: 3px; }
-@media (max-width:650px) {
-  .prism-intro__wallpaper-toggle { top: calc(max(16px, env(safe-area-inset-top)) + 126px); bottom: auto; left: 50%; transform: translateX(-50%); }
-}
-
 .prism-intro__halo-bg {
   position: absolute;
   inset: 0;
@@ -212,6 +190,7 @@
    Top Navigation Header: Centered Wordmark & Skip Button (Section E.12)
    -------------------------------------------------------------------------- */
 .prism-intro__topline {
+  min-height: 60px;
   position: absolute;
   top: 0;
   left: 0;
@@ -676,7 +655,7 @@
   text-transform: uppercase;
   border: none;
   cursor: pointer;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), -12px 0 36px rgba(227, 57, 206, 0.18), 12px 0 36px rgba(18, 217, 238, 0.14);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
   transition: all 200ms cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
@@ -704,7 +683,7 @@
 
 .prism-intro__enter:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.6), 0 0 40px rgba(168, 85, 255, 0.5);
+  box-shadow: 0 8px 36px rgba(0, 0, 0, 0.6);
 }
 
 .prism-intro__enter:hover .prism-intro__enter-glow {
@@ -732,8 +711,8 @@
    Accessibility Focus States
    -------------------------------------------------------------------------- */
 .prism-intro button:focus-visible {
-  outline: 2px solid #a855ff;
-  outline-offset: 4px;
+  outline: none;
+  box-shadow: inset 0 0 0 2px #6a6570, 0 4px 24px rgba(0, 0, 0, .5);
 }
 
 /* --------------------------------------------------------------------------

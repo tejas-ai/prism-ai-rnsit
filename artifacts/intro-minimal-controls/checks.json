@@ -1,0 +1,30 @@
+[
+  {
+    "name": "desktop",
+    "state": {
+      "outline": "none",
+      "border": "0px",
+      "shadow": "rgb(106, 101, 112) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0.5) 0px 4px 24px 0px"
+    },
+    "video": {
+      "time": 0.3657,
+      "paused": false
+    },
+    "errors": [],
+    "enterWorks": true
+  },
+  {
+    "name": "mobile",
+    "state": {
+      "outline": "none",
+      "border": "0px",
+      "shadow": "rgb(106, 101, 112) 0px 0px 0px 2px inset, rgba(0, 0, 0, 0.5) 0px 4px 24px 0px"
+    },
+    "video": {
+      "time": 0.9126,
+      "paused": false
+    },
+    "errors": [],
+    "enterWorks": true
+  }
+]

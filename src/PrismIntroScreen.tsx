@@ -472,20 +472,8 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
         </aside>
       )}
 
-      {/* Top Header: Centered Wordmark, Optics HUD Toggle & Skip Button */}
+      {/* Minimal wordmark; Enter and Escape remain available to dismiss. */}
       <header className="prism-intro__topline">
-        <div className="prism-intro__top-left">
-          <button
-            type="button"
-            className={`prism-intro__hud-btn ${showOpticsHud ? "prism-intro__hud-btn--active" : ""}`}
-            onClick={() => setShowOpticsHud((prev) => !prev)}
-            aria-label="Toggle optical physics data overlay"
-            aria-expanded={showOpticsHud}
-          >
-            <span className="prism-intro__hud-icon">ℹ</span>
-            <span>Optics HUD</span>
-          </button>
-        </div>
         <div className="prism-intro__brand">
           <span className="prism-intro__brand-mark" aria-hidden="true">
             ▲
@@ -499,20 +487,8 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
             </span>
           </span>
         </div>
-        <button
-          type="button"
-          className="prism-intro__skip"
-          onClick={dismiss}
-          onPointerUp={dismissOnTouch}
-          aria-label="Skip intro"
-        >
-          <span>Skip intro</span>
-          <span className="prism-intro__arrow" aria-hidden="true">
-            ↗
-          </span>
-        </button>
       </header>
-      {/* Keep header controls first in keyboard order; the media layer is absolute. */}
+      {/* The media layer is decorative and never intercepts pointer input. */}
       <PrismVideoWallpaper enabled={sceneReady || !hasWebGL} />
 
       {/* Tactile Guided Interaction Hint */}

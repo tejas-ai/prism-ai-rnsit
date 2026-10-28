@@ -1,5 +1,11 @@
 # PRISM Intro Status
 
+## Minimal intro controls — 28 October 2026
+
+Removed the visible Optics HUD, Skip intro and wallpaper pause buttons as requested, including Skip in the initial HTML poster. Enter retains a neutral inset keyboard focus indicator, without the purple outer ring or coloured outer glow. Enter/touch and Escape dismissal remain; the O keyboard shortcut still exposes optics diagnostics. Video still respects reduced motion, data saving, visibility and resource cleanup. The scene/physics are unchanged.
+
+Verified through the external preview on desktop and a 390×844 touch browser: no removed controls, no purple outline, actual wallpaper time advancement, successful Enter/tap dismissal, unlocked homepage, zero page errors. Evidence: `artifacts/intro-minimal-controls/`. Build passes. The existing suite intentionally remains unmodified: several intro assertions require the now-removed controls or assume its first two buttons are header controls; these cannot pass with the requested minimal UI. See `docs/HERO-REFINEMENT-2026-10-28.md` for the complete run and root causes. No production deployment.
+
 ## Purple-desert video wallpaper — 28 October 2026
 
 Used the supplied `purple-desert/purple-desert.mp4` as the intro-only looping wallpaper. The original remains unchanged. Created silent H.264 fast-start copies: 1444×1080 desktop (1,846,903 bytes) and 722×540 phone (365,484 bytes), plus a 55,456-byte first-frame WebP. The original was 21,714,820 bytes.
