@@ -15,6 +15,7 @@ import {
   PrismRotationController,
 } from "./prismRotation";
 import { getSafeTorchPosition } from "./torchBounds";
+import { GyroscopeController } from "./sensor/gyroscopeMotion.ts";
 
 export interface PrismThreeSceneProps {
   progress: number; // 0 to 100
@@ -33,6 +34,8 @@ export interface PrismThreeSceneProps {
     entryFace: string;
     n_d: number;
   }) => void;
+  gyroController?: GyroscopeController | null;
+  isTiltMode?: boolean;
 }
 
 export type QualityTier = "low" | "medium" | "high";
@@ -712,6 +715,8 @@ export default function PrismThreeScene({
   onReady,
   showOpticsHud,
   onOpticsUpdate,
+  gyroController,
+  isTiltMode,
 }: PrismThreeSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -736,6 +741,12 @@ export default function PrismThreeScene({
 
   const onOpticsUpdateRef = useRef(onOpticsUpdate);
   onOpticsUpdateRef.current = onOpticsUpdate;
+
+  const gyroControllerRef = useRef(gyroController);
+  gyroControllerRef.current = gyroController;
+
+  const isTiltModeRef = useRef(isTiltMode);
+  isTiltModeRef.current = isTiltMode;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -1112,6 +1123,8 @@ export default function PrismThreeScene({
 
     let mobileOffsetX = 0;
     let mobileScale = isMobile ? .70 : 1;
+    let defaultBeamSourceX = -3.35;
+    let defaultBeamSourceY = 0.056;
 
     prismGroup.position.set(mobileOffsetX, prismPivotY, 0);
     prismGroup.scale.setScalar(mobileScale);
@@ -1782,7 +1795,7 @@ export default function PrismThreeScene({
 
       // Align incident beam to hit Face 0 at 45% height (z = 0) at rest yaw (+14°)
       // On desktop, keep lens nicely framed inside left viewport margin (< -3.0 for test contracts)
-      const defaultBeamSourceX = mobile ? Math.max(camera.left + 0.35, Math.min(-1.15, camera.left + 0.55)) : Math.min(-3.35, camera.left + 0.95);
+      defaultBeamSourceX = mobile ? Math.max(camera.left + 0.35, Math.min(-1.15, camera.left + 0.55)) : Math.min(-3.35, camera.left + 0.95);
       const targetLocalY = -0.05 * Math.sqrt(3);
       const targetLocalX = -0.55;
       const restYawRad = (PRISM_YAW_REST_DEG * Math.PI) / 180;
@@ -1792,7 +1805,7 @@ export default function PrismThreeScene({
       const targetWorldY = prismPivotY * mobileScale + mobileScale * targetLocalY;
       const targetWorldZ = mobileScale * (-targetLocalX * sinY);
       const t = (targetWorldX - defaultBeamSourceX) / beamDirVec.x;
-      const defaultBeamSourceY = targetWorldY - t * beamDirVec.y;
+      defaultBeamSourceY = targetWorldY - t * beamDirVec.y;
       const defaultBeamSourceZ = targetWorldZ;
 
       if (!torch.hasUserMoved) {
@@ -2092,6 +2105,55 @@ export default function PrismThreeScene({
       const finalIntensity = baseIntensity + revealBoost;
 
       // Section C.4: Synchronous physical optics solve in the SAME frame
+      // Section F: Gyroscope Sensor & Smartphone Motion Integration
+      if (isTiltModeRef.current && gyroControllerRef.current) {
+        const gyroState = gyroControllerRef.current.update(delta);
+        const { tiltX, tiltY } = gyroState;
+
+        // 1. Subtle Camera Parallax (orthographic lookAt shifts perspective without rotating prism)
+        const camParallaxX = tiltX * (0.35 * mobileScale);
+        const camParallaxY = (prismPivotY * mobileScale) + tiltY * (0.28 * mobileScale);
+        camera.position.set(camParallaxX, camParallaxY, 8);
+        camera.lookAt(0, prismPivotY * mobileScale, 0);
+
+        // 2. Virtual Light Source Response:
+        // Left/right tilt and forward/backward tilt gently deflect torch aim & position within safe bounds
+        if (dragTarget === null) {
+          const aimModulation = (tiltY * 0.12) + (tiltX * 0.08);
+          torch.targetAngleRad = beamPitchRad + aimModulation;
+
+          const posYModulation = tiltY * 0.24 * mobileScale;
+          const posXModulation = tiltX * 0.14 * mobileScale;
+
+          torch.targetPos.y = defaultBeamSourceY + posYModulation;
+          torch.targetPos.x = defaultBeamSourceX + posXModulation;
+        }
+
+        if (typeof window !== "undefined") {
+          (window as unknown as { __PRISM_GYRO__?: unknown }).__PRISM_GYRO__ = {
+            isTiltMode: true,
+            tiltX,
+            tiltY,
+            hasMoved: gyroState.hasMovedSignificantly,
+            cameraPos: [camera.position.x, camera.position.y, camera.position.z],
+          };
+        }
+      } else {
+        // Return camera smoothly to neutral pose
+        camera.position.lerp(new THREE.Vector3(0, prismPivotY * mobileScale, 8), 0.15);
+        camera.lookAt(0, prismPivotY * mobileScale, 0);
+
+        if (typeof window !== "undefined") {
+          (window as unknown as { __PRISM_GYRO__?: unknown }).__PRISM_GYRO__ = {
+            isTiltMode: false,
+            tiltX: 0,
+            tiltY: 0,
+            hasMoved: false,
+            cameraPos: [camera.position.x, camera.position.y, camera.position.z],
+          };
+        }
+      }
+
       // Update torch damping
       torch.pos.x += (torch.targetPos.x - torch.pos.x) * 0.22;
       torch.pos.y += (torch.targetPos.y - torch.pos.y) * 0.22;
@@ -2144,6 +2206,20 @@ export default function PrismThreeScene({
 
       if (typeof window !== "undefined") {
         (window as unknown as { __PRISM_PATH__?: typeof path }).__PRISM_PATH__ = path;
+      }
+
+      // Report optical milestones to Gyroscope controller for micro-haptics
+      if (gyroControllerRef.current) {
+        const isAligned = !path.missed;
+        gyroControllerRef.current.reportLightAlignment(isAligned);
+
+        const isDispersing = isAligned && Boolean(
+          path.spectralSamples &&
+          path.spectralSamples.some(
+            (s) => !s.totalInternalReflection && s.intensity > 0.05
+          )
+        );
+        gyroControllerRef.current.reportRainbowDispersion(isDispersing);
       }
 
       perfStats.fanWidthRatio = Math.max(0.48, (camera.right - path.exitPoint[0]) / (camera.right - camera.left));
@@ -2482,6 +2558,9 @@ export default function PrismThreeScene({
       }
       if ((window as unknown as { __PRISM_STATE__?: unknown }).__PRISM_STATE__) {
         (window as unknown as { __PRISM_STATE__?: unknown }).__PRISM_STATE__ = null;
+      }
+      if ((window as unknown as { __PRISM_GYRO__?: unknown }).__PRISM_GYRO__) {
+        (window as unknown as { __PRISM_GYRO__?: unknown }).__PRISM_GYRO__ = null;
       }
     };
   }, []);

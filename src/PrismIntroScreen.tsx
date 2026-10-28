@@ -5,8 +5,9 @@ import {
   useState,
 } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import PrismVideoWallpaper from './PrismVideoWallpaper';
-import PrismThreeScene from './PrismThreeScene';
+import PrismVideoWallpaper from "./PrismVideoWallpaper";
+import PrismThreeScene from "./PrismThreeScene";
+import { GyroscopeController } from "./sensor/gyroscopeMotion.ts";
 
 // Test bypass key for automated non-intro test suites.
 const TEST_BYPASS_KEY = "prism:intro:automated-test-bypass:v2";
@@ -15,9 +16,6 @@ export interface PrismIntroScreenProps {
   onComplete?: () => void;
 }
 
-// Dynamic chunk-split Three.js WebGL scene
-
-
 function isAutomatedTestBypass(): boolean {
   try {
     return window.localStorage.getItem(TEST_BYPASS_KEY) === "1";
@@ -25,7 +23,6 @@ function isAutomatedTestBypass(): boolean {
     return false;
   }
 }
-
 
 export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) {
   const [open, setOpen] = useState(() => {
@@ -37,12 +34,13 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     }
     return true;
   });
+
   const [closing, setClosing] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
-  const [progress, setProgress] = useState(100);
+  const [progress] = useState(100);
   const [hasWebGL, setHasWebGL] = useState(true);
   const [sceneReady, setSceneReady] = useState(true);
-  const [mountScene, setMountScene] = useState(true);
+  const [mountScene] = useState(true);
   const [showOpticsHud, setShowOpticsHud] = useState(false);
   const [opticsData, setOpticsData] = useState<{
     incidentAngleDeg: number;
@@ -53,6 +51,45 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     entryFace: string;
     n_d: number;
   } | null>(null);
+
+  // Gyroscope Motion Controller instance
+  const gyroControllerRef = useRef<GyroscopeController | null>(null);
+  if (!gyroControllerRef.current && typeof window !== "undefined") {
+    gyroControllerRef.current = new GyroscopeController();
+  }
+  if (typeof window !== "undefined" && gyroControllerRef.current) {
+    (window as unknown as { __PRISM_GYRO_CONTROLLER__?: GyroscopeController }).__PRISM_GYRO_CONTROLLER__ =
+      gyroControllerRef.current;
+  }
+
+  // Device & Smartphone Sensor State
+  const [isMobileDevice] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return (
+      window.matchMedia("(max-width: 820px)").matches ||
+      "ontouchstart" in window ||
+      (navigator.maxTouchPoints != null && navigator.maxTouchPoints > 0)
+    );
+  });
+
+  const [activeInputMode, setActiveInputMode] = useState<"tilt" | "touch">(() => {
+    if (typeof window === "undefined") return "touch";
+    const params = new URLSearchParams(window.location.search);
+    return params.get("tilt") === "1" ? "tilt" : "touch";
+  });
+
+  const [showOnboarding, setShowOnboarding] = useState(() => {
+    if (typeof window === "undefined") return false;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tilt") === "1" || params.get("test") === "1") return false;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile =
+      window.matchMedia("(max-width: 820px)").matches || "ontouchstart" in window;
+    return isMobile && !reduced && GyroscopeController.isSupported();
+  });
+
+  const [motionHintVisible, setMotionHintVisible] = useState(false);
+  const [toastNotice, setToastNotice] = useState<string | null>(null);
 
   const handleContextLost = useCallback(() => {
     setHasWebGL(false);
@@ -68,7 +105,43 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   const closeTimerRef = useRef<number | undefined>(undefined);
   const dismissingRef = useRef(false);
 
-  
+  // Monitor motion to automatically fade out tutorial hint once movement is detected
+  useEffect(() => {
+    if (activeInputMode !== "tilt" || !motionHintVisible) return;
+    let animId: number;
+    const checkMotion = () => {
+      if (gyroControllerRef.current?.getState().hasMovedSignificantly) {
+        setMotionHintVisible(false);
+      } else {
+        animId = requestAnimationFrame(checkMotion);
+      }
+    };
+    animId = requestAnimationFrame(checkMotion);
+    return () => cancelAnimationFrame(animId);
+  }, [activeInputMode, motionHintVisible]);
+
+  // Handle tab visibility changes: pause sensors when hidden, resume when visible
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.hidden) {
+        gyroControllerRef.current?.stop();
+      } else if (activeInputMode === "tilt") {
+        gyroControllerRef.current?.start();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+    return () => {
+      document.removeEventListener("visibilitychange", handleVisibility);
+    };
+  }, [activeInputMode]);
+
+  // Auto-dismiss toast notice after 3.2 seconds
+  useEffect(() => {
+    if (!toastNotice) return;
+    const t = window.setTimeout(() => setToastNotice(null), 3200);
+    return () => window.clearTimeout(t);
+  }, [toastNotice]);
+
   // Verify URL flags on mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -80,6 +153,12 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     setOpen(true);
     if (typeof document !== "undefined") {
       document.documentElement.dataset.prismIntroActive = "true";
+    }
+
+    if (params.get("tilt") === "1" && gyroControllerRef.current) {
+      gyroControllerRef.current.start();
+      gyroControllerRef.current.calibrate();
+      setActiveInputMode("tilt");
     }
   }, [onComplete]);
 
@@ -93,6 +172,7 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
         delete document.documentElement.dataset.prismIntroActive;
         window.dispatchEvent(new CustomEvent("prism-intro-dismissed"));
       }
+      gyroControllerRef.current?.stop();
     };
   }, []);
 
@@ -107,14 +187,13 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
       window.dispatchEvent(new CustomEvent("prism-intro-dismissed"));
     }
 
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    gyroControllerRef.current?.stop();
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isTest = Boolean(
       typeof navigator !== "undefined" &&
         (navigator as unknown as { webdriver?: boolean }).webdriver
     );
-    // 900ms reveal wipe in normal flow; 100ms for test runners; 0ms for reduced motion
     const delay = reduced ? 0 : isTest ? 100 : 900;
 
     closeTimerRef.current = window.setTimeout(() => {
@@ -136,14 +215,79 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     }, delay);
   }, [onComplete]);
 
-  // Mobile browsers can suppress the compatibility click immediately after
-  // a canvas drag. Accept a completed touch inside the button as well; the
-  // dismiss guard prevents a following click from starting a second exit.
   const dismissOnTouch = (event: ReactPointerEvent<HTMLButtonElement>) => {
     if (event.pointerType !== "touch") return;
     const hit = document.elementFromPoint(event.clientX, event.clientY);
     if (hit && event.currentTarget.contains(hit)) dismiss();
   };
+
+  // Smartphone Onboarding & Mode Switch Handlers
+  const handleTryTiltMode = async () => {
+    if (!gyroControllerRef.current) return;
+    try {
+      const permission = await gyroControllerRef.current.requestPermission();
+      if (permission === "granted") {
+        const started = gyroControllerRef.current.start(() => {
+          setToastNotice("Motion sensors unavailable on this device — using Touch Mode");
+          setActiveInputMode("touch");
+          setMotionHintVisible(false);
+        });
+        if (started) {
+          gyroControllerRef.current.calibrate();
+          setActiveInputMode("tilt");
+          setShowOnboarding(false);
+          setMotionHintVisible(true);
+          return;
+        }
+      }
+      setToastNotice("Motion sensor unavailable — using Touch Mode");
+      setActiveInputMode("touch");
+      setShowOnboarding(false);
+      setMotionHintVisible(false);
+    } catch {
+      setActiveInputMode("touch");
+      setShowOnboarding(false);
+      setMotionHintVisible(false);
+    }
+  };
+
+  const handleUseTouch = () => {
+    gyroControllerRef.current?.stop();
+    setActiveInputMode("touch");
+    setShowOnboarding(false);
+    setMotionHintVisible(false);
+  };
+
+  const handleSwitchMode = (mode: "tilt" | "touch") => {
+    if (mode === "tilt") {
+      handleTryTiltMode();
+    } else {
+      handleUseTouch();
+    }
+  };
+
+  const handleRecenter = () => {
+    gyroControllerRef.current?.calibrate();
+  };
+
+  // Expose test controls on window for automation suites
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      (window as unknown as {
+        __PRISM_SET_INPUT_MODE__?: (m: "tilt" | "touch") => void;
+        __PRISM_INPUT_MODE__?: "tilt" | "touch";
+      }).__PRISM_SET_INPUT_MODE__ = handleSwitchMode;
+      (window as unknown as {
+        __PRISM_INPUT_MODE__?: "tilt" | "touch";
+      }).__PRISM_INPUT_MODE__ = activeInputMode;
+    }
+    return () => {
+      if (typeof window !== "undefined") {
+        delete (window as unknown as { __PRISM_SET_INPUT_MODE__?: unknown }).__PRISM_SET_INPUT_MODE__;
+        delete (window as unknown as { __PRISM_INPUT_MODE__?: unknown }).__PRISM_INPUT_MODE__;
+      }
+    };
+  }, [activeInputMode]);
 
   // Accessibility, scroll lock, keyboard focus & trap
   useEffect(() => {
@@ -154,7 +298,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     if (app) app.inert = true;
     document.body.style.overflow = "hidden";
 
-    // Focus enter button as soon as ready
     if (progress >= 100) {
       enterButtonRef.current?.focus();
     }
@@ -212,14 +355,9 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     >
       {/* Intro-only cinematic backdrop overlays */}
       <div className="prism-intro__wallpaper-overlay" aria-hidden="true" />
-
-      {/* Section A.5: CSS Radial Halo behind transparent WebGL canvas */}
       <div className="prism-intro__halo-bg" aria-hidden="true" />
-
-      {/* Section A.2: Static Tiled Noise Overlay (replaces post-processing grain pass) */}
       <div className="prism-intro__grain" aria-hidden="true" />
 
-      
       {/* 3D Three.js WebGL Scene with fallback */}
       {hasWebGL && mountScene ? (
         <div
@@ -228,23 +366,23 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
           }`}
         >
           <PrismThreeScene
-              progress={progress}
-              isRevealing={isRevealing}
-              reducedMotion={reducedMotion}
-              showOpticsHud={showOpticsHud}
-              onOpticsUpdate={setOpticsData}
-              onContextLost={handleContextLost}
-              onReady={handleReady}
-            />
+            progress={progress}
+            isRevealing={isRevealing}
+            reducedMotion={reducedMotion}
+            showOpticsHud={showOpticsHud}
+            onOpticsUpdate={setOpticsData}
+            onContextLost={handleContextLost}
+            onReady={handleReady}
+            gyroController={gyroControllerRef.current}
+            isTiltMode={activeInputMode === "tilt"}
+          />
         </div>
       ) : hasWebGL ? (
         <div className="prism-intro__canvas-wrap" />
       ) : null}
 
-      {/* Atmospheric Vignette */}
+      {/* Atmospheric Vignette & Flash */}
       <div className="prism-intro__vignette" aria-hidden="true" />
-
-      {/* Optical Flash Overlay */}
       <div className="prism-intro__flash" aria-hidden="true" />
 
       {/* Optional Optical Information Overlay (HUD) */}
@@ -296,38 +434,146 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
               </strong>
             </div>
           </div>
-          <div className="prism-intro__hud-credit">
-            <span>3D Torch: </span>
-            <a
-              href="https://sketchfab.com/3d-models/small-plastic-torch-ef0f2ea9ba7c49a6a479ee8e35f9765e"
-              target="_blank"
-              rel="noopener noreferrer"
-              tabIndex={showOpticsHud ? 0 : -1}
-            >
-              Small Plastic Torch
-            </a>
-            <span> by Console Art Cybernetic (CC BY 4.0)</span>
-          </div>
         </aside>
       )}
 
-      {/* Original club and institution marks; Enter and Escape dismiss. */}
+      {/* Brand Topline */}
       <header className="prism-intro__topline">
         <div className="prism-intro__brand">
-          <img className="prism-intro__logo" src="/brand/prism-wordmark.webp" alt="PRISM AI" width="180" height="54" />
+          <img
+            className="prism-intro__logo"
+            src="/brand/prism-wordmark.webp"
+            alt="PRISM AI"
+            width="180"
+            height="54"
+          />
           <span className="prism-intro__institutions">
-            <img src="/brand/rnsit.webp" alt="RNS Institute of Technology" width="40" height="42" />
-            <img src="/brand/rnsit-25.webp" alt="RNSIT 25 years" width="40" height="42" />
+            <img
+              src="/brand/rnsit.webp"
+              alt="RNS Institute of Technology"
+              width="40"
+              height="42"
+            />
+            <img
+              src="/brand/rnsit-25.webp"
+              alt="RNSIT 25 years"
+              width="40"
+              height="42"
+            />
           </span>
         </div>
       </header>
-      {/* The media layer is decorative and never intercepts pointer input. */}
+
+      {/* Decorative Video Wallpaper */}
       <PrismVideoWallpaper enabled={sceneReady || !hasWebGL} />
 
-      {/* Bottom Dashboard: Progress line + CTA */}
-      <footer className="prism-intro__footer">
+      {/* Gentle Motion Tutorial Hint when Tilt Mode is active */}
+      {activeInputMode === "tilt" && motionHintVisible && (
+        <div className="prism-intro__motion-pill" role="status" aria-live="polite">
+          <span className="prism-intro__motion-pill-icon" aria-hidden="true">↔</span>
+          <span>Tilt phone gently to explore the prism</span>
+        </div>
+      )}
 
-          {/* 100% Complete Action CTA */}
+      {/* Status Toast Notice */}
+      {toastNotice && (
+        <div className="prism-intro__toast" role="status">
+          <span>{toastNotice}</span>
+        </div>
+      )}
+
+      {/* Smartphone Onboarding Invitation Card */}
+      {isMobileDevice && showOnboarding && (
+        <div
+          className="prism-intro__onboarding"
+          role="region"
+          aria-label="Smartphone Motion Invitation"
+        >
+          <div className="prism-intro__onboarding-glow" aria-hidden="true" />
+          <div className="prism-intro__onboarding-badge" aria-hidden="true">
+            <span className="prism-intro__onboarding-sparkle">✦</span>
+            <span>MOBILE OPTICAL SENSORS</span>
+          </div>
+          <h2 className="prism-intro__onboarding-title">
+            Tilt your phone. Bend the light.
+          </h2>
+          <p className="prism-intro__onboarding-desc">
+            Move your phone gently to explore the prism.
+          </p>
+          <div className="prism-intro__onboarding-actions">
+            <button
+              type="button"
+              className="prism-intro__btn-tilt-primary"
+              onClick={handleTryTiltMode}
+              aria-label="Try Tilt Mode"
+            >
+              <span>Try Tilt Mode</span>
+              <span className="prism-intro__btn-arrow" aria-hidden="true">→</span>
+            </button>
+            <button
+              type="button"
+              className="prism-intro__btn-touch-secondary"
+              onClick={handleUseTouch}
+              aria-label="Use Touch Instead"
+            >
+              Use Touch Instead
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Dashboard: Controls Bar + CTA */}
+      <footer className="prism-intro__footer">
+        {/* Mobile Interaction Mode Bar (Visible once onboarded or in touch mode) */}
+        {isMobileDevice && !showOnboarding && (
+          <div
+            className="prism-intro__controls-bar"
+            role="toolbar"
+            aria-label="Intro interaction mode"
+          >
+            <div className="prism-intro__mode-toggle">
+              <button
+                type="button"
+                className={`prism-intro__mode-btn ${
+                  activeInputMode === "tilt" ? "prism-intro__mode-btn--active" : ""
+                }`}
+                onClick={() => handleSwitchMode("tilt")}
+                aria-pressed={activeInputMode === "tilt"}
+                aria-label="Tilt Mode"
+              >
+                <span className="prism-intro__mode-icon" aria-hidden="true">📱</span>
+                <span>Tilt Mode</span>
+              </button>
+              <button
+                type="button"
+                className={`prism-intro__mode-btn ${
+                  activeInputMode === "touch" ? "prism-intro__mode-btn--active" : ""
+                }`}
+                onClick={() => handleSwitchMode("touch")}
+                aria-pressed={activeInputMode === "touch"}
+                aria-label="Touch Mode"
+              >
+                <span className="prism-intro__mode-icon" aria-hidden="true">👆</span>
+                <span>Touch Mode</span>
+              </button>
+            </div>
+
+            {activeInputMode === "tilt" && (
+              <button
+                type="button"
+                className="prism-intro__recenter-btn"
+                onClick={handleRecenter}
+                title="Reset neutral holding angle"
+                aria-label="Recenter holding angle"
+              >
+                <span className="prism-intro__recenter-icon" aria-hidden="true">↺</span>
+                <span>Recenter</span>
+              </button>
+            )}
+          </div>
+        )}
+
+        {/* 100% Complete Action CTA */}
         <div
           className={`prism-intro__cta ${
             isComplete ? "prism-intro__cta--ready" : ""

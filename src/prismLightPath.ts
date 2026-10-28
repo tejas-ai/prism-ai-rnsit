@@ -9,7 +9,7 @@ import {
   DEFAULT_WAVELENGTHS,
   FULL_SPECTRUM_WAVELENGTHS,
   DEFAULT_ARTISTIC_GAIN,
-} from "./prismOptics";
+} from "./prismOptics.ts";
 
 export type Point3 = [number, number, number];
 
