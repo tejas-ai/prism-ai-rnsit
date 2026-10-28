@@ -230,6 +230,32 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
   modelHolder.name = "torchModelHolder";
   pivotGroup.add(modelHolder);
 
+  // Immediate frame-0 procedural torch geometry while the 4MB GLB streams
+  const placeholderTorch = new THREE.Group();
+  placeholderTorch.name = "placeholderTorch";
+  const torchBodyGeo = new THREE.CylinderGeometry(0.06, 0.065, 0.42, 16);
+  torchBodyGeo.rotateX(Math.PI / 2);
+  torchBodyGeo.translate(0, 0, -0.25);
+  const torchBodyMat = new THREE.MeshStandardMaterial({
+    color: 0x181420,
+    roughness: 0.35,
+    metalness: 0.2,
+  });
+  const torchBodyMesh = new THREE.Mesh(torchBodyGeo, torchBodyMat);
+  placeholderTorch.add(torchBodyMesh);
+
+  const torchHeadGeo = new THREE.CylinderGeometry(0.10, 0.065, 0.14, 16);
+  torchHeadGeo.rotateX(Math.PI / 2);
+  torchHeadGeo.translate(0, 0, -0.06);
+  const torchHeadMat = new THREE.MeshStandardMaterial({
+    color: 0xd47517,
+    roughness: 0.3,
+    metalness: 0.1,
+  });
+  const torchHeadMesh = new THREE.Mesh(torchHeadGeo, torchHeadMat);
+  placeholderTorch.add(torchHeadMesh);
+  pivotGroup.add(placeholderTorch);
+
   let isDisposed = false;
   let loadedScene: THREE.Group | null = null;
 
@@ -298,6 +324,13 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
         -lensCenter.z * TORCH_SCALE
       );
 
+      if (placeholderTorch.parent) {
+        pivotGroup.remove(placeholderTorch);
+        torchBodyGeo.dispose();
+        torchBodyMat.dispose();
+        torchHeadGeo.dispose();
+        torchHeadMat.dispose();
+      }
       modelHolder.add(gltf.scene);
     },
     undefined,
@@ -333,6 +366,13 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
       isDisposed = true;
       glowTex.dispose();
       glowMat.dispose();
+      if (placeholderTorch.parent) {
+        pivotGroup.remove(placeholderTorch);
+        torchBodyGeo.dispose();
+        torchBodyMat.dispose();
+        torchHeadGeo.dispose();
+        torchHeadMat.dispose();
+      }
       if (loadedScene) {
         loadedScene.traverse((obj) => {
           if ((obj as THREE.Mesh).isMesh) {
@@ -1791,7 +1831,7 @@ export default function PrismThreeScene({
     let disposed = false;
     let consecutiveUnderBudgetFrames = 0;
     let readyDispatched = false;
-    let shadersReady = false;
+    let shadersReady = true;
     let lastIsFNearer: boolean | null = null;
 
     renderer.compileAsync(scene, camera).then(() => {

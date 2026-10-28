@@ -20,22 +20,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
-      as="image"
-      href="/art/prism-world.webp"
-      media="(min-width: 701px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
-      as="image"
-      href="/art/prism-world-mobile.webp"
-      media="(max-width: 700px)"
-      fetchpriority="high"
-    />
-    <link
-      rel="preload"
       href="/node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
       as="font"
+      
       type="font/woff2"
       crossorigin
     />
@@ -43,13 +30,267 @@
       rel="preload"
       href="/node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
       as="font"
+      
       type="font/woff2"
       crossorigin
     />
+        <link rel="preload" href="/models/small_plastic_torch.glb" as="fetch" crossorigin fetchpriority="high" />
+    <link rel="preload" href="/art/intro/purple-desert.webp" as="image" fetchpriority="high" />
     <title>PRISM AI — Explore. Innovate. Impact.</title>
-  </head>
+    <style id="prism-intro-critical-css">
+      #prism-intro-root {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        pointer-events: none;
+      }
+      #prism-intro-root:empty { display: none; }
+      .prism-intro {
+        pointer-events: auto;
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        background-color: #05030a;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        user-select: none;
+        -webkit-user-select: none;
+        font-family: Inter, system-ui, sans-serif;
+        color: #f3edff;
+      }
+      .prism-intro__halo-bg {
+        position: absolute;
+        inset: -10%;
+        pointer-events: none;
+        z-index: 1;
+        background: radial-gradient(
+          ellipse 60% 50% at 50% 46%,
+          rgba(168, 85, 255, 0.28) 0%,
+          rgba(255, 95, 210, 0.16) 35%,
+          rgba(91, 123, 255, 0.08) 60%,
+          rgba(5, 3, 10, 0) 80%
+        );
+      }
+      .prism-intro__poster {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        transition: opacity 0.4s ease-out;
+      }
+      .prism-intro__poster-svg {
+        width: 100%;
+        height: 100%;
+        max-width: 1200px;
+        max-height: 800px;
+      }
+      .prism-intro__topline {
+        position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+        display: flex; align-items: center; min-height: 60px;
+        padding: max(16px, env(safe-area-inset-top)) clamp(16px, 4vw, 48px) 0;
+        box-sizing: border-box;
+      }
+      .prism-intro__brand { display: flex; align-items: center; justify-content: center; gap: 18px; margin-inline: auto; }
+      .prism-intro__logo { display: block; width: 180px; height: 54px; object-fit: contain; }
+      .prism-intro__institutions { display: flex; align-items: center; gap: 10px; padding-left: 18px; border-left: 1px solid rgba(255,255,255,.18); }
+      .prism-intro__institutions img { display: block; width: 40px; height: 42px; object-fit: contain; }
+      .prism-intro__skip {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: rgba(243, 237, 255, 0.85);
+        padding: 8px 16px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        cursor: pointer;
+      }
+      .prism-intro__bottom {
+        position: relative;
+        z-index: 20;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .prism-intro__meter {
+        width: 100%;
+        max-width: 380px;
+      }
+      .prism-intro__meter-track {
+        height: 3px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .prism-intro__meter-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #a855ff, #ff5fd2, #5b7bff);
+      }
+      .prism-intro__meter-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        color: rgba(243, 237, 255, 0.65);
+      }
+      @media (max-width: 650px) {
+        .prism-intro__topline { padding: max(14px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left)); }
+        .prism-intro__brand { gap: 12px; }
+        .prism-intro__logo { width: 140px; height: 42px; }
+        .prism-intro__institutions { gap: 8px; padding-left: 12px; }
+        .prism-intro__institutions img { width: 34px; height: 36px; }
+        .prism-intro__bottom { padding: 24px 20px; }
+      }
+    
+      .prism-intro__hint {
+        position: absolute;
+        top: calc(max(16px, env(safe-area-inset-top)) + 68px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 10;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        color: rgba(235, 228, 248, 0.92);
+        background: rgba(18, 10, 28, 0.88);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        pointer-events: none;
+        white-space: nowrap;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+      }
+      .prism-intro__hint-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #7de4ee;
+        box-shadow: 0 0 8px rgba(125, 228, 238, 0.65);
+      }
+      .prism-intro__hint-title {
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #f7f2ff;
+      }
+      .prism-intro__hint-sep { opacity: 0.45; margin: 0 2px; }
+      .prism-intro__hint-desc {
+        font-weight: 400;
+        color: rgba(220, 212, 238, 0.82);
+        letter-spacing: 0.04em;
+      }
+      .prism-intro__hint-touch { display: none; }
+      .prism-intro__footer {
+        position: absolute;
+        bottom: max(26px, env(safe-area-inset-bottom));
+        left: 0;
+        right: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        padding: 0 20px;
+        pointer-events: auto;
+      }
+      .prism-intro__cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+      .prism-intro__enter {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-width: 210px;
+        min-height: 48px;
+        padding: 12px 32px;
+        border-radius: 14px;
+        background: #ffffff;
+        color: #08040f;
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+      }
+      .prism-intro__tagline {
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(220, 212, 238, 0.7);
+        margin: 0;
+        font-weight: 600;
+      }
+      @media (max-width: 650px) {
+        .prism-intro__hint-desc { display: none; }
+        .prism-intro__hint-sep { display: none; }
+        .prism-intro__hint-touch { display: inline; }
+      }
+
+    </style>
+</head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="prism-intro-root">
+      <section
+        class="prism-intro prism-intro--active"
+        role="dialog"
+        aria-modal="true"
+        aria-label="PRISM AI introduction"
+      >
+        <div class="prism-intro__wallpaper" aria-hidden="true"><video class="prism-intro__wallpaper-video" muted playsinline preload="none" poster="/art/intro/purple-desert.webp" tabindex="-1"></video></div>
+        <div class="prism-intro__wallpaper-overlay" aria-hidden="true"></div>
+        <div class="prism-intro__halo-bg" aria-hidden="true"></div>
+                <div class="prism-intro__hint" aria-hidden="true">
+          <span class="prism-intro__hint-dot"></span>
+          <span class="prism-intro__hint-title">CONTROL THE LIGHT</span>
+          <span class="prism-intro__hint-sep">·</span>
+          <span class="prism-intro__hint-desc">Move your torch. Aim at the prism. Discover the spectrum.</span>
+          <span class="prism-intro__hint-touch">Drag to aim the light</span>
+        </div>
+        <header class="prism-intro__topline">
+          <div class="prism-intro__brand">
+            <img class="prism-intro__logo" src="/brand/prism-wordmark.webp" alt="PRISM AI" width="180" height="54" />
+            <span class="prism-intro__institutions">
+              <img src="/brand/rnsit.webp" alt="RNS Institute of Technology" width="40" height="42" />
+              <img src="/brand/rnsit-25.webp" alt="RNSIT 25 years" width="40" height="42" />
+            </span>
+          </div>
+        </header>
+        
+              <footer class="prism-intro__footer">
+          <div class="prism-intro__cta prism-intro__cta--ready">
+            <button type="button" class="prism-intro__enter" aria-label="Enter the PRISM AI">
+              <span class="prism-intro__enter-glow"></span>
+              <span class="prism-intro__enter-text">Enter PRISM AI</span>
+              <span class="prism-intro__enter-arrow" aria-hidden="true">↗</span>
+            </button>
+            <p class="prism-intro__tagline">ONE BEAM. EVERY WAVELENGTH.</p>
+          </div>
+        </footer>
+      </section>
+    </div>
+    <script type="module" src="/src/main.tsx" ></script>
   </body>
 </html>
