@@ -21,6 +21,7 @@ import SpectrumJourney from "./SpectrumJourney";
 import CommunityScene from "./CommunityScene";
 import HeroVideoBackground from "./HeroVideoBackground";
 import { useCinematicMotion } from "./useCinematicMotion";
+import { useHeroLighting } from "./useHeroLighting";
 import { useServerNow } from "./useServerNow";
 
 export function Countdown({ date }: { date?: string }) {
@@ -182,6 +183,7 @@ function ProjectCard3D({
 export default function Home() {
   const { content, openAuth, user } = usePlatform();
   const root = useRef<HTMLDivElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const projectCarouselRef = useRef<HTMLDivElement>(null);
   const [activeProject, setActiveProject] = useState(0);
   const moveProject = (direction: number) => {
@@ -197,6 +199,7 @@ export default function Home() {
     setActiveProject(next);
   };
   useCinematicMotion(root);
+  useHeroLighting(heroRef);
   const events = (content.events || [])
     .filter((event: any) => ["upcoming", "ongoing"].includes(event.status))
     .sort((a: any, b: any) => Date.parse(a.startsAt) - Date.parse(b.startsAt))
@@ -236,7 +239,7 @@ export default function Home() {
   ];
   return (
     <div ref={root} className="experience">
-      <section className="hero" aria-labelledby="hero-title">
+      <section ref={heroRef} className="hero" aria-labelledby="hero-title">
         <HeroVideoBackground />
         <div className="hero-shade" aria-hidden="true" />
         <div className="container hero-inner">
