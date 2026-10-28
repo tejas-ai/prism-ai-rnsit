@@ -8,34 +8,20 @@ import "./experience.css";
 import "./spectrum.css";
 import "./workflows.css";
 import "./mobile-polish.css";
-import PrismIntroScreen from "./PrismIntroScreen";
-import "./prism-intro-screen.css";
 
-// Section A.8: Eagerly initiate the network fetch / module preload for the heavy 3D scene chunk
-if (typeof window !== "undefined") {
-  import("./PrismThreeScene").catch(() => {});
-}
-
-// Section A.8: Check if intro will be active to coordinate Home's animations
-const TEST_BYPASS_KEY = "prism:intro:automated-test-bypass:v2";
+// Check if intro is explicitly requested via query param (e.g. ?prismIntro=1)
 function checkIntroActive(): boolean {
   try {
     const params = new URLSearchParams(window.location.search);
-    const mode = params.get("prismIntro");
-    if (mode === "0") return false;
-    if (mode === "1") return true;
-    if (window.localStorage.getItem(TEST_BYPASS_KEY) === "1") return false;
-    return true;
+    return params.get("prismIntro") === "1";
   } catch {
-    return true;
+    return false;
   }
 }
 
 const isIntroActive = typeof document !== "undefined" && checkIntroActive();
 if (isIntroActive) {
   document.documentElement.dataset.prismIntroActive = "true";
-} else {
-  document.getElementById("prism-intro-root")?.remove();
 }
 
 const root = document.getElementById("root")!;
@@ -58,26 +44,20 @@ function hydrateApp() {
 }
 
 if (isIntroActive) {
-  // Defer Home hydration until intro unmounts to keep main-thread clean for 60fps 3D intro
   window.addEventListener("prism-intro-dismissed", hydrateApp, { once: true });
-  if (typeof window.requestIdleCallback === "function") {
-    window.requestIdleCallback(() => hydrateApp(), { timeout: 6000 });
-  }
+  import("./PrismIntroScreen").then(({ default: PrismIntroScreen }) => {
+    let prismIntroHost = document.getElementById("prism-intro-root");
+    if (!prismIntroHost) {
+      prismIntroHost = document.createElement("div");
+      prismIntroHost.id = "prism-intro-root";
+      document.body.appendChild(prismIntroHost);
+    }
+    ReactDOM.createRoot(prismIntroHost).render(<PrismIntroScreen onComplete={hydrateApp} />);
+  });
 } else {
   if (root.dataset.prerendered === "true")
     requestAnimationFrame(() =>
       requestAnimationFrame(() => hydrateApp()),
     );
   else hydrateApp();
-}
-
-// 2026-10-25-v1: separate, opt-in first-visit brand entrance.
-if (isIntroActive) {
-  let prismIntroHost = document.getElementById("prism-intro-root");
-  if (!prismIntroHost) {
-    prismIntroHost = document.createElement("div");
-    prismIntroHost.id = "prism-intro-root";
-    document.body.appendChild(prismIntroHost);
-  }
-  ReactDOM.createRoot(prismIntroHost).render(<PrismIntroScreen />);
 }
