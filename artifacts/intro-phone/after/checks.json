@@ -7,16 +7,16 @@
     "glError": 0,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.82,
+      "mainThreadWorkMs": 3.87,
       "fps": 60,
       "tier": "medium",
       "glass": "fake",
-      "pixelRatio": 0.85,
-      "drawCalls": 18,
-      "triangles": 206,
-      "fanWidthRatio": 0.46666324733669534,
-      "prismLeft": 0.05499999999999999,
-      "prismRight": 0.635
+      "pixelRatio": 1.5,
+      "drawCalls": 19,
+      "triangles": 208,
+      "fanWidthRatio": 0.3074892421686519,
+      "prismLeft": 0.21000000000000002,
+      "prismRight": 0.79
     },
     "controls": [
       {
@@ -62,16 +62,16 @@
     "glError": 0,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 1.75,
+      "mainThreadWorkMs": 3.35,
       "fps": 60,
       "tier": "medium",
       "glass": "fake",
-      "pixelRatio": 0.85,
-      "drawCalls": 18,
-      "triangles": 206,
-      "fanWidthRatio": 0.4867556186631892,
-      "prismLeft": 0.08595238095238095,
-      "prismRight": 0.604047619047619
+      "pixelRatio": 1.5,
+      "drawCalls": 19,
+      "triangles": 208,
+      "fanWidthRatio": 0.32803636738874653,
+      "prismLeft": 0.24095238095238092,
+      "prismRight": 0.7590476190476191
     },
     "controls": [
       {
@@ -117,16 +117,16 @@
     "glError": 0,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.99,
+      "mainThreadWorkMs": 3.45,
       "fps": 60,
       "tier": "medium",
       "glass": "fake",
-      "pixelRatio": 0.85,
-      "drawCalls": 18,
-      "triangles": 206,
-      "fanWidthRatio": 0.49687633149246724,
-      "prismLeft": 0.10157142857142855,
-      "prismRight": 0.5884285714285714
+      "pixelRatio": 1.5,
+      "drawCalls": 19,
+      "triangles": 208,
+      "fanWidthRatio": 0.33840476288442506,
+      "prismLeft": 0.25657142857142856,
+      "prismRight": 0.7434285714285714
     },
     "controls": [
       {
@@ -171,17 +171,17 @@
     "overflow": false,
     "glError": 0,
     "performance": {
-      "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 28.65,
-      "fps": 60,
+      "avgFrameTime": 87.6,
+      "mainThreadWorkMs": 53.49,
+      "fps": 11,
       "tier": "medium",
       "glass": "fake",
       "pixelRatio": 1.25,
-      "drawCalls": 21,
-      "triangles": 13554,
-      "fanWidthRatio": 0.4715044831814757,
-      "prismLeft": 0.3543805010155721,
-      "prismRight": 0.5656194989844279
+      "drawCalls": 22,
+      "triangles": 13556,
+      "fanWidthRatio": 0.42994319227557687,
+      "prismLeft": 0.3943805010155721,
+      "prismRight": 0.6056194989844279
     },
     "controls": [
       {

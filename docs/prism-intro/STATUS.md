@@ -1,5 +1,27 @@
 # PRISM Intro Status
 
+## Centered galaxy / neon-noir refinement — 28 October 2026
+
+Scene implementation: `7a93206`. Preserved the independent homepage/card work through `ef16718`. This follow-up applies the user's newer centered laptop/phone composition and star-galaxy direction, with cyan/magenta reflected lighting, visible glass bevels and restrained cinematic interface styling. See `GALAXY-UPDATE.md` for asset provenance, physics scope, files and verification details.
+
+- Camera centers the prism in both axes. Native touch aiming, separate prism dragging, mobile-safe controls, reduced motion, context-loss fallback and the freeze fix are preserved. No production deployment, database change or backend/auth changes.
+- Spectral solver remains N-BK7/Snell/TIR with unit gain. Changed initial incidence from 8.5° to 6.6° for greater natural angular separation. Glass shading and background depth are real-time visual approximations, not a fully path-traced or laboratory-calibrated simulation.
+- `npm run check`, `npm run build`, backend 18/18 and optics/rotation/bounds 24/24 pass. Full E2E: **54/55**. The remaining unchanged R1a test expects the earlier left-offset composition's 45% horizontal fan travel; centered geometry gives 30.75%. New centering coverage passes at 1440×900, 390×844, 320×568 and 844×390. No test was weakened or skipped. Following the final default-mode torch environment optimization, the 12 affected browser tests pass again.
+- Fixed the audit harness's nested GPU timer queries. Removed asynchronous torch PMREM work from default glass mode. Fresh default mode records zero console warnings and zero GL errors on all three viewports. Explicit real mode records zero GL errors but a cold desktop ANGLE precision warning remains.
+- Updated actual screenshots in `artifacts/intro-r1a/visuals/` and `artifacts/intro-phone/after/`. Before-phone evidence remains in `artifacts/intro-phone/before/`. External intro → Skip → Events check passes without failed requests/errors; evidence is in `artifacts/intro-galaxy/external/`.
+
+Fresh `npm run intro:report` results, headless Chrome on the desktop GPU, unthrottled CPU, DPR-1 viewport emulation:
+
+| Default mode | Poster paint | Live ready | Post-paint long tasks | Scene CPU p95 | GPU p95 |
+|---|---:|---:|---:|---:|---:|
+| Desktop | 520 ms | 1324 ms | 4 | 1.9 ms | 1.3 ms |
+| Tablet | 300 ms | 705 ms | 2 | 1.6 ms | 2.8 ms |
+| Phone viewport | 240 ms | 732 ms | 1 | 1.7 ms | 3.3 ms |
+
+**Performance acceptance remains open:** default desktop startup is below saved Phase 1b's 1568 ms and has the same 4 post-paint long tasks, but phone GPU p95 exceeds the historical 1.4 ms, tablet GPU exceeds 2.6 ms, and explicit real-mode cold desktop startup is 3572 ms. Higher phone resolution improves visible edge quality at greater pixel cost; adaptive resolution remains enabled. No physical-phone or Radeon 660M performance claim is made. Full saved-baseline/after table and diagnostics: `artifacts/intro-r1a/after-performance.md`. These limits and the superseded composition assertion must not be represented as a fully green R1a approval gate.
+
+No R1b transition redesign or production deployment was performed. The current build is ready for visual inspection; the older broad performance acceptance gate is not declared passed.
+
 ## Smartphone follow-up — 27 October 2026
 
 The phone layout changes from this chat were incorporated into the shared branch before the new torch/backdrop report arrived. Preserved the later independent work through `ecaacc5` and completed verification against that implementation. No new optics or transition phase was started.

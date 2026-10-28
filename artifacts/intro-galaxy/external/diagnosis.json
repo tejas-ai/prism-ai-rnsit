@@ -1,0 +1,63 @@
+{
+  "url": "https://codes-liquid-oliver-planners.trycloudflare.com/?prismIntro=1",
+  "intro": {
+    "url": "https://codes-liquid-oliver-planners.trycloudflare.com/?prismIntro=1",
+    "dialog": true,
+    "rootInert": true,
+    "bodyOverflow": "hidden",
+    "introFlag": "true",
+    "host": "<div id=\"prism-intro-root\"><section class=\"prism-intro\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Enter PRISM AI\" data-testid=\"prism-entrance\"><div class=\"prism-intro__wallpaper\" aria-hidden=\"true\"></div><div class=\"prism-intro__wallpaper-overlay\" ",
+    "centerStack": [
+      "CANVAS.prism-intro__canvas",
+      "DIV.prism-intro__three-container",
+      "DIV.prism-intro__canvas-wrap prism-intro__canvas-wrap--ready",
+      "SECTION.prism-intro",
+      "BODY."
+    ],
+    "perf": {
+      "avgFrameTime": 16.7,
+      "mainThreadWorkMs": 0.92,
+      "fps": 60,
+      "tier": "medium",
+      "glass": "fake",
+      "pixelRatio": 1,
+      "drawCalls": 19,
+      "triangles": 208,
+      "fanWidthRatio": 0.40521133420422195,
+      "prismLeft": 0.35714285714285715,
+      "prismRight": 0.6428571428571429
+    }
+  },
+  "afterSkip": {
+    "url": "https://codes-liquid-oliver-planners.trycloudflare.com/",
+    "dialog": false,
+    "rootInert": false,
+    "bodyOverflow": "",
+    "host": "<div id=\"prism-intro-root\"></div>",
+    "centerStack": [
+      "DIV.container hero-inner",
+      "SECTION.hero",
+      "DIV.experience",
+      "MAIN.",
+      "DIV."
+    ],
+    "perf": null
+  },
+  "navigation": {
+    "url": "https://codes-liquid-oliver-planners.trycloudflare.com/events",
+    "dialog": false,
+    "rootInert": false,
+    "bodyOverflow": "",
+    "host": "<div id=\"prism-intro-root\"></div>",
+    "centerStack": [
+      "DIV.container hero-inner",
+      "SECTION.hero",
+      "DIV.experience",
+      "MAIN.",
+      "DIV."
+    ],
+    "perf": null
+  },
+  "errors": [],
+  "failed": []
+}
