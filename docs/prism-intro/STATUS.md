@@ -1,5 +1,13 @@
 # PRISM Intro Status
 
+## Purple-desert video wallpaper — 28 October 2026
+
+Used the supplied `purple-desert/purple-desert.mp4` as the intro-only looping wallpaper. The original remains unchanged. Created silent H.264 fast-start copies: 1444×1080 desktop (1,846,903 bytes) and 722×540 phone (365,484 bytes), plus a 55,456-byte first-frame WebP. The original was 21,714,820 bytes.
+
+One muted inline video element supplies both the DOM background and the WebGL backplate/refraction through a shared VideoTexture. Video sampling is converted to linear color in the custom glass shader. Playback begins after scene readiness, pauses when the tab is hidden, has a 44px pause/resume control, and releases its source on dismissal. Reduced motion and data-saving preferences retain the still without fetching the MP4; blocked autoplay also retains the still. Existing galaxy CSS is only the last fallback beneath the video's poster.
+
+TypeScript/build pass; all 12 targeted intro, phone, video and WebGL tests pass. New tests cover real playback/time advancement, responsive source selection, pause/resume, resource cleanup, reduced motion without video download, and blocked autoplay with successful entry. Fixed the wallpaper button's DOM order to preserve header-first keyboard navigation. Existing tests are unchanged. Actual desktop/phone captures are in `artifacts/intro-video/`; transparent loading posters were rebaked with the desert scene. Earlier performance numbers below apply to the galaxy build, not this video revision. No production deployment.
+
 ## Centered galaxy / neon-noir refinement — 28 October 2026
 
 Scene implementation: `7a93206`. Preserved the independent homepage/card work through `ef16718`. This follow-up applies the user's newer centered laptop/phone composition and star-galaxy direction, with cyan/magenta reflected lighting, visible glass bevels and restrained cinematic interface styling. See `GALAXY-UPDATE.md` for asset provenance, physics scope, files and verification details.

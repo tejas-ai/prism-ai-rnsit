@@ -37,6 +37,7 @@ export interface PrismThreeSceneProps {
 
 export type QualityTier = "low" | "medium" | "high";
 export type GlassMode = "real" | "fake";
+const INTRO_BACKDROP_ASPECT = 1444 / 1080;
 
 // Section A.9: Quality tier determination from hardware capabilities & query overrides
 export function detectQualitySettings(): { tier: QualityTier; glass: GlassMode } {
@@ -479,6 +480,7 @@ const FakeGlassFrontShader = {
   uniforms: {
     uEnvMap: { value: null as THREE.Texture | null },
     uBackdropTexture: { value: null as THREE.Texture | null },
+    uBackdropIsVideo: { value: 0 },
     uViewport: { value: new THREE.Vector2(1, 1) },
     uTint: { value: new THREE.Color(0xf6f2ff) },
     uOpacity: { value: 1.0 },
@@ -501,6 +503,7 @@ const FakeGlassFrontShader = {
   fragmentShader: `
     uniform samplerCube uEnvMap;
     uniform sampler2D uBackdropTexture;
+    uniform float uBackdropIsVideo;
     uniform vec2 uViewport;
     uniform vec3 uTint;
     uniform float uOpacity;
@@ -523,7 +526,7 @@ const FakeGlassFrontShader = {
       // Normalized screen space coords for background refraction
       vec2 screenUv = (vScreenPos.xy / vScreenPos.w) * 0.5 + 0.5;
       float aspect = uViewport.x / max(uViewport.y, 1.0);
-      vec2 cover = vec2(min(aspect / 1.5, 1.0), min(1.5 / aspect, 1.0));
+      vec2 cover = vec2(min(aspect / ${INTRO_BACKDROP_ASPECT}, 1.0), min(${INTRO_BACKDROP_ASPECT} / aspect, 1.0));
       screenUv = (screenUv - 0.5) * cover + 0.5;
       // Finite-thickness background approximation with a Snell-derived ray.
       // Actual outgoing spectral directions still come from the 3D solver.
@@ -535,6 +538,7 @@ const FakeGlassFrontShader = {
       float b = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.006, 0.0, 1.0)).b;
       float bgAlpha = texture2D(uBackdropTexture, clamp(screenUv + offset, 0.0, 1.0)).a;
       vec3 refracted = vec3(r, g, b) * bgAlpha;
+      if (uBackdropIsVideo > 0.5) refracted = sRGBTransferEOTF(vec4(refracted, 1.0)).rgb;
 
       // Transparent solid with subtle interior vertical gradient (not hollow, no flat grey fill)
       float interiorGrad = clamp(vUv.y, 0.0, 1.0);
@@ -838,9 +842,11 @@ export default function PrismThreeScene({
     camera.position.set(0, 0, 8);
     camera.lookAt(0, 0, 0);
 
-    const galaxyTexture = new THREE.TextureLoader().load(isMobile
-      ? '/art/intro/galaxy-mobile.webp' : '/art/intro/galaxy.webp');
+    const galaxyTexture = new THREE.TextureLoader().load('/art/intro/purple-desert.webp');
     galaxyTexture.colorSpace = THREE.SRGBColorSpace;
+    const wallpaperVideo = container.closest('.prism-intro')?.querySelector<HTMLVideoElement>('.prism-intro__wallpaper-video');
+    const wallpaperVideoTexture = wallpaperVideo ? new THREE.VideoTexture(wallpaperVideo) : null;
+    if (wallpaperVideoTexture) wallpaperVideoTexture.colorSpace = THREE.SRGBColorSpace;
     const galaxyGeo = new THREE.PlaneGeometry(1, 1);
     const galaxyMat = new THREE.MeshBasicMaterial({ map: galaxyTexture, color: 0x93939e, toneMapped: false, depthWrite: false });
     const galaxyMesh = new THREE.Mesh(galaxyGeo, galaxyMat);
@@ -1121,6 +1127,7 @@ export default function PrismThreeScene({
         uniforms: {
           uEnvMap: { value: cubeTexture },
           uBackdropTexture: { value: galaxyTexture },
+          uBackdropIsVideo: { value: 0 },
           uViewport: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
           uTint: { value: new THREE.Color(0xf6f2ff) },
           uOpacity: { value: 1.0 },
@@ -1723,9 +1730,11 @@ export default function PrismThreeScene({
       mobileOffsetX=0;
       galaxyMesh.scale.set(width, height, 1);
       galaxyMesh.position.y=(camera.top+camera.bottom)/2;
-      const coverX=Math.min((w/h)/1.5,1), coverY=Math.min(1.5/(w/h),1);
+      const coverX=Math.min((w/h)/INTRO_BACKDROP_ASPECT,1), coverY=Math.min(INTRO_BACKDROP_ASPECT/(w/h),1);
       galaxyTexture.repeat.set(coverX,coverY);
       galaxyTexture.offset.set((1-coverX)/2,(1-coverY)/2);
+      wallpaperVideoTexture?.repeat.copy(galaxyTexture.repeat);
+      wallpaperVideoTexture?.offset.copy(galaxyTexture.offset);
       fakeGlassFrontMat?.uniforms.uViewport.value.set(w,h);
       prismGroup.scale.setScalar(mobileScale);
       reflMesh.scale.set(mobileScale,mobileScale,1);
@@ -1835,6 +1844,19 @@ export default function PrismThreeScene({
     const render = (timestamp: number) => {
       if (disposed) return;
 
+      // Use the one DOM decoder for both the backdrop and glass refraction.
+      // Keep the still until a decoded frame exists, including blocked autoplay.
+      const backdrop = wallpaperVideoTexture && wallpaperVideo && wallpaperVideo.readyState >= 2 && !wallpaperVideo.error
+        ? wallpaperVideoTexture : galaxyTexture;
+      if (galaxyMat.map !== backdrop) {
+        galaxyMat.map = backdrop;
+        galaxyMat.needsUpdate = true;
+      }
+      if (fakeGlassFrontMat) {
+        fakeGlassFrontMat.uniforms.uBackdropTexture.value = backdrop;
+        fakeGlassFrontMat.uniforms.uBackdropIsVideo.value = backdrop === wallpaperVideoTexture ? 1 : 0;
+      }
+
       if (!isTabVisible || !isCanvasVisible) {
         lastTime = 0;
         accumulator = 0;
@@ -1909,6 +1931,7 @@ export default function PrismThreeScene({
                   uniforms: {
                     uEnvMap: { value: cubeTexture },
                     uBackdropTexture: { value: galaxyTexture },
+                    uBackdropIsVideo: { value: 0 },
                     uViewport: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
                     uTint: { value: new THREE.Color(0xf6f2ff) },
                     uOpacity: { value: 1.0 },
@@ -2400,6 +2423,7 @@ export default function PrismThreeScene({
       horizonMat.dispose();
       horizonTexture.dispose();
       galaxyTexture.dispose();
+      wallpaperVideoTexture?.dispose();
       galaxyGeo.dispose();
       galaxyMat.dispose();
       incidentBeamGeo.dispose();

@@ -9,7 +9,7 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.5,
-      "mainThreadWorkMs": 1.06,
+      "mainThreadWorkMs": 0.9,
       "fps": 61,
       "tier": "medium",
       "glass": "fake",
@@ -32,7 +32,7 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 1.35,
+      "mainThreadWorkMs": 1.59,
       "fps": 60,
       "tier": "high",
       "glass": "real",
@@ -55,7 +55,7 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 0.86,
+      "mainThreadWorkMs": 1.05,
       "fps": 60,
       "tier": "medium",
       "glass": "fake",
@@ -78,7 +78,7 @@
     "renderers": 1,
     "performance": {
       "avgFrameTime": 16.7,
-      "mainThreadWorkMs": 1.12,
+      "mainThreadWorkMs": 1.24,
       "fps": 60,
       "tier": "high",
       "glass": "real",
