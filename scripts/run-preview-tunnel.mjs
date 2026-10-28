@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import { join } from "node:path";
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, writeFileSync, mkdirSync } from "node:fs";
 
-const port = 4312;
+const port = Number(process.env.PORT || 4321);
 const tunnelExe = join(process.env.LOCALAPPDATA || "", "PRISM/tools/cloudflared.exe");
 
 if (!existsSync(tunnelExe)) {
@@ -10,7 +10,9 @@ if (!existsSync(tunnelExe)) {
   process.exit(1);
 }
 
-console.log("Starting cloudflared tunnel to http://127.0.0.1:" + port + "...");
+mkdirSync(".local-preview", { recursive: true });
+
+console.log(`Starting cloudflared tunnel to http://127.0.0.1:${port}...`);
 
 const tunnel = spawn(tunnelExe, ["tunnel", "--no-autoupdate", "--url", `http://127.0.0.1:${port}`], {
   stdio: ["ignore", "pipe", "pipe"],
@@ -20,8 +22,12 @@ let publicUrl = null;
 let server = null;
 
 function cleanup() {
-  if (server) server.kill();
-  if (tunnel) tunnel.kill();
+  if (server) {
+    try { server.kill(); } catch {}
+  }
+  if (tunnel) {
+    try { tunnel.kill(); } catch {}
+  }
 }
 process.on("SIGINT", () => { cleanup(); process.exit(); });
 process.on("SIGTERM", () => { cleanup(); process.exit(); });
@@ -58,6 +64,10 @@ function handleLog(data) {
         stdio: "inherit"
       });
 
+      server.on("error", (err) => {
+        console.error("Failed to start server:", err);
+      });
+
       server.on("exit", (code) => {
         console.error("Server exited with code", code);
         cleanup();
@@ -69,6 +79,10 @@ function handleLog(data) {
 
 tunnel.stderr.on("data", handleLog);
 tunnel.stdout.on("data", handleLog);
+
+tunnel.on("error", (err) => {
+  console.error("Failed to start tunnel:", err);
+});
 
 tunnel.on("exit", (code) => {
   console.error("Tunnel exited with code", code);
