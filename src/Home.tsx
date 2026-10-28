@@ -19,6 +19,7 @@ import {
 import { usePlatform } from "./context";
 import SpectrumJourney from "./SpectrumJourney";
 import CommunityScene from "./CommunityScene";
+import HeroVideoBackground from "./HeroVideoBackground";
 import { useCinematicMotion } from "./useCinematicMotion";
 import { useServerNow } from "./useServerNow";
 
@@ -236,19 +237,7 @@ export default function Home() {
   return (
     <div ref={root} className="experience">
       <section className="hero" aria-labelledby="hero-title">
-        <picture className="hero-landscape">
-          <source
-            media="(max-width: 700px)"
-            srcSet="/art/prism-world-mobile.webp"
-          />
-          <img
-            src="/art/prism-world.webp"
-            alt=""
-            width="1672"
-            height="941"
-            fetchPriority="high"
-          />
-        </picture>
+        <HeroVideoBackground />
         <div className="hero-shade" aria-hidden="true" />
         <div className="container hero-inner">
           <div className="hero-copy">

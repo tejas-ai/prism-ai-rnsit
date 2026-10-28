@@ -214,17 +214,19 @@ h4 {
   z-index: -2;
   pointer-events: none;
 }
-.hero-landscape img {
+.hero-landscape img,
+.hero-landscape video,
+.hero-media-element {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 72% center;
 }
 .hero-shade {
   z-index: -1;
   background:
-    linear-gradient(90deg, #070912da 0%, #080a1566 40%, transparent 72%),
-    linear-gradient(0deg, #09090b 0%, transparent 25%);
+    linear-gradient(90deg, #070912f2 0%, #070912d0 38%, #080a1566 60%, transparent 80%),
+    linear-gradient(0deg, #09090b 0%, transparent 22%);
 }
 .hero-inner {
   position: relative;
@@ -939,7 +941,9 @@ h4 {
   .hero-inner {
     min-height: 740px;
   }
-  .hero-landscape img {
+  .hero-landscape img,
+  .hero-landscape video,
+  .hero-media-element {
     object-position: 65% center;
   }
   .hero-shade {
@@ -1036,19 +1040,21 @@ h4 {
     max-width: 300px;
     margin-top: 23px;
   }
-  .hero-landscape img {
-    object-position: center;
+  .hero-landscape img,
+  .hero-landscape video,
+  .hero-media-element {
+    object-position: center 52%;
   }
   .hero-shade {
     background:
       linear-gradient(
         180deg,
-        #070912b5 0%,
-        #07091299 35%,
-        #07091200 75%,
+        #070912e6 0%,
+        #070912b3 36%,
+        #07091233 68%,
         #09090b 100%
       ),
-      linear-gradient(90deg, #09090b80, transparent);
+      linear-gradient(90deg, #09090ba0 0%, transparent 80%);
   }
   .hero-actions {
     flex-wrap: wrap;
