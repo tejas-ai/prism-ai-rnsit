@@ -479,6 +479,7 @@ const FakeGlassFrontShader = {
   uniforms: {
     uEnvMap: { value: null as THREE.Texture | null },
     uBackdropTexture: { value: null as THREE.Texture | null },
+    uViewport: { value: new THREE.Vector2(1, 1) },
     uTint: { value: new THREE.Color(0xf6f2ff) },
     uOpacity: { value: 1.0 },
   },
@@ -500,6 +501,7 @@ const FakeGlassFrontShader = {
   fragmentShader: `
     uniform samplerCube uEnvMap;
     uniform sampler2D uBackdropTexture;
+    uniform vec2 uViewport;
     uniform vec3 uTint;
     uniform float uOpacity;
     varying vec3 vNormal;
@@ -508,22 +510,29 @@ const FakeGlassFrontShader = {
     varying vec4 vScreenPos;
 
     void main() {
-      float NdotV = max(0.0, dot(vNormal, vViewDir));
+      vec3 N = normalize(vNormal);
+      vec3 V = normalize(vViewDir);
+      float NdotV = max(0.0, dot(N, V));
       // Crisp glass Fresnel
-      float fresnel = 0.04 + pow(1.0 - NdotV, 3.5) * 0.96;
+      float fresnel = 0.04216 + pow(1.0 - NdotV, 5.0) * 0.95784;
 
       // Studio softbox streak reflections from env map
-      vec3 reflVec = reflect(-vViewDir, vNormal);
+      vec3 reflVec = reflect(-V, N);
       vec4 envCol = textureCube(uEnvMap, reflVec);
 
       // Normalized screen space coords for background refraction
       vec2 screenUv = (vScreenPos.xy / vScreenPos.w) * 0.5 + 0.5;
-      vec2 offset = vNormal.xy * 0.045;
+      float aspect = uViewport.x / max(uViewport.y, 1.0);
+      vec2 cover = vec2(min(aspect / 1.5, 1.0), min(1.5 / aspect, 1.0));
+      screenUv = (screenUv - 0.5) * cover + 0.5;
+      // Finite-thickness background approximation with a Snell-derived ray.
+      // Actual outgoing spectral directions still come from the 3D solver.
+      vec2 offset = refract(-V, N, 1.0 / 1.5168).xy * 0.07 * cover;
 
       // Chromatic fringe (different R/G/B offsets)
-      float r = texture2D(uBackdropTexture, clamp(screenUv + offset * 0.88, 0.0, 1.0)).r;
+      float r = texture2D(uBackdropTexture, clamp(screenUv + offset * 0.997, 0.0, 1.0)).r;
       float g = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.00, 0.0, 1.0)).g;
-      float b = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.12, 0.0, 1.0)).b;
+      float b = texture2D(uBackdropTexture, clamp(screenUv + offset * 1.006, 0.0, 1.0)).b;
       float bgAlpha = texture2D(uBackdropTexture, clamp(screenUv + offset, 0.0, 1.0)).a;
       vec3 refracted = vec3(r, g, b) * bgAlpha;
 
@@ -538,16 +547,18 @@ const FakeGlassFrontShader = {
       // Soft top-face specular highlight
       float topSpec = smoothstep(0.65, 0.98, vNormal.y) * max(0.0, dot(vNormal, vec3(0.0, 1.0, 0.3))) * 0.30;
 
-      // Front-face sleek studio streak reflection
-      float streak = exp(-pow((vUv.x + vUv.y * 0.38 - 0.10) * 12.0, 2.0)) * 0.32;
-
-      vec3 finalCol = solidTint + refracted * 0.35;
-      finalCol = mix(finalCol, envCol.rgb * 0.90, fresnel * 0.55 + 0.08);
-      finalCol += uTint * streak + vec3(topSpec + bevelSpec);
+      // One transmitted image, rather than a faint copy over the unrefracted
+      // stars. Fresnel allocates energy between transmission and reflection.
+      vec3 transmitted = refracted * vec3(0.285, 0.292, 0.335);
+      vec3 finalCol = mix(transmitted, envCol.rgb, fresnel);
+      finalCol += solidTint * 0.04;
+      finalCol += vec3(topSpec + bevelSpec) * 0.35;
 
       // Pristine transparency: back edges clearly visible through glass
-      float alpha = clamp(0.12 + fresnel * 0.52 + streak * 0.18 + bevelSpec * 0.30, 0.12, 0.82) * uOpacity;
+      float alpha = 0.94 * uOpacity;
       gl_FragColor = vec4(finalCol, alpha);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
     }
   `,
 };
@@ -721,7 +732,7 @@ export default function PrismThreeScene({
     const isMobile = window.innerWidth <= 650;
     const isTablet = window.innerWidth > 650 && window.innerWidth <= 900;
 
-    const baseDpr = isMobile ? .85 : Math.min(window.devicePixelRatio || 1, 1.25);
+    const baseDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.25);
     let currentDpr = baseDpr;
 
     const renderer = new THREE.WebGLRenderer({
@@ -762,7 +773,7 @@ export default function PrismThreeScene({
 
     // Left softbox strip: large, white/lavender
     const stripLGeo = new THREE.PlaneGeometry(5, 12);
-    const stripLMat = new THREE.MeshBasicMaterial({ color: 0xf0ebff });
+    const stripLMat = new THREE.MeshBasicMaterial({ color: 0xf5b4e6 });
     const stripL = new THREE.Mesh(stripLGeo, stripLMat);
     stripL.position.set(-6, 5, -5);
     stripL.lookAt(0, 1, 0);
@@ -778,24 +789,24 @@ export default function PrismThreeScene({
 
     // Right softbox strip: cool blue
     const stripRGeo = new THREE.PlaneGeometry(5, 12);
-    const stripRMat = new THREE.MeshBasicMaterial({ color: 0x7ba1ff });
+    const stripRMat = new THREE.MeshBasicMaterial({ color: 0x85dbea });
     const stripR = new THREE.Mesh(stripRGeo, stripRMat);
     stripR.position.set(6, 5, -5);
     stripR.lookAt(0, 1, 0);
     envScene.add(stripR);
 
     // Front vertical softbox strips facing -z (produces long streak reflections on front face)
-    const frontVioletGeo = new THREE.PlaneGeometry(1.2, 10);
-    const frontVioletMat = new THREE.MeshBasicMaterial({ color: 0xe0d4ff });
+    const frontVioletGeo = new THREE.PlaneGeometry(1.8, 10);
+    const frontVioletMat = new THREE.MeshBasicMaterial({ color: 0xe4bbfa });
     const frontVioletStrip = new THREE.Mesh(frontVioletGeo, frontVioletMat);
     frontVioletStrip.position.set(-2.0, 2.5, 5.5);
     frontVioletStrip.lookAt(0, 0.8, 0);
     envScene.add(frontVioletStrip);
 
-    const frontBlueGeo = new THREE.PlaneGeometry(0.8, 10);
-    const frontBlueMat = new THREE.MeshBasicMaterial({ color: 0x9bc0ff });
+    const frontBlueGeo = new THREE.PlaneGeometry(1.4, 10);
+    const frontBlueMat = new THREE.MeshBasicMaterial({ color: 0xa0ecff });
     const frontBlueStrip = new THREE.Mesh(frontBlueGeo, frontBlueMat);
-    frontBlueStrip.position.set(2.0, 2.5, 5.5);
+    frontBlueStrip.position.set(2.6, 2.5, 5.5);
     frontBlueStrip.lookAt(0, 0.8, 0);
     envScene.add(frontBlueStrip);
 
@@ -826,6 +837,17 @@ export default function PrismThreeScene({
     const camera = new THREE.OrthographicCamera(-4, 4, 3, -1, .1, 100);
     camera.position.set(0, 0, 8);
     camera.lookAt(0, 0, 0);
+
+    const galaxyTexture = new THREE.TextureLoader().load(isMobile
+      ? '/art/intro/galaxy-mobile.webp' : '/art/intro/galaxy.webp');
+    galaxyTexture.colorSpace = THREE.SRGBColorSpace;
+    const galaxyGeo = new THREE.PlaneGeometry(1, 1);
+    const galaxyMat = new THREE.MeshBasicMaterial({ map: galaxyTexture, color: 0x93939e, toneMapped: false, depthWrite: false });
+    const galaxyMesh = new THREE.Mesh(galaxyGeo, galaxyMat);
+    galaxyMesh.name = 'prism-galaxy-backplate';
+    galaxyMesh.position.z = -6;
+    galaxyMesh.renderOrder = -10;
+    scene.add(galaxyMesh);
 
     // 4. Scene Lighting
     const ambientLight = new THREE.AmbientLight(0x181226, 0.75);
@@ -1034,8 +1056,8 @@ export default function PrismThreeScene({
       bevelEnabled: true,
       bevelSegments: 2,
       steps: 1,
-      bevelSize: 0.008,
-      bevelThickness: 0.008,
+      bevelSize: 0.018,
+      bevelThickness: 0.018,
     };
     const prismGeo = new THREE.ExtrudeGeometry(triangleShape, extrudeSettings);
     prismGeo.center();
@@ -1098,7 +1120,8 @@ export default function PrismThreeScene({
         ...FakeGlassFrontShader,
         uniforms: {
           uEnvMap: { value: cubeTexture },
-          uBackdropTexture: { value: horizonTexture },
+          uBackdropTexture: { value: galaxyTexture },
+          uViewport: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
           uTint: { value: new THREE.Color(0xf6f2ff) },
           uOpacity: { value: 1.0 },
         },
@@ -1114,7 +1137,7 @@ export default function PrismThreeScene({
     const yCenter = (yTop + yBase) / 2; // ~0.288675
     const yC_top = yTop - yCenter; // ~0.866025
     const yC_base = yBase - yCenter; // ~-0.866025
-    const zF = extrudeDepth / 2 + .009;
+    const zF = extrudeDepth / 2 + .019;
     const zB = -extrudeDepth / 2; // -0.60
 
     const pTopF = [0, yC_top, zF];
@@ -1188,10 +1211,12 @@ export default function PrismThreeScene({
     prismGroup.add(lateralLines);
 
     // 8. Section C.1: Physical Prism Geometry & Interactive Realistic 3D Flashlight (Torch)
-    const torchMesh = createTorchMesh(cubeTexture);
+    // Keep the default mobile-friendly path free of PMREM generation when
+    // the asynchronous torch model arrives; its PBR maps still use scene lights.
+    const torchMesh = createTorchMesh(currentGlass === "real" ? cubeTexture : null);
     scene.add(torchMesh.group);
 
-    const beamPitchDeg = 8.5; // initial rising ~8.5° slope into prism entry face at 45% height
+    const beamPitchDeg = 6.6; // Wider natural N-BK7 angular dispersion, without multiplying Snell angles.
     const beamPitchRad = (beamPitchDeg * Math.PI) / 180;
     const beamDirVec = new THREE.Vector3(Math.cos(beamPitchRad), Math.sin(beamPitchRad), 0).normalize();
     const beamSource = new THREE.Vector3(-5.4, 0.056, 0.133);
@@ -1684,7 +1709,6 @@ export default function PrismThreeScene({
 
     const layout = (w: number,h: number) => {
       const mobile=w<=650; const portrait=h>w;
-      const phoneLandscape=w<=950 && h<=500;
       mobileScale=mobile ? .70 : 1;
       // Keep the complete prism in narrow/tall viewports and leave room for
       // the fan. Framing is independent of browser chrome / dynamic height.
@@ -1693,9 +1717,16 @@ export default function PrismThreeScene({
         : 1.75*mobileScale/(portrait ? .34 : .40);
       const width=height*w/h;
       camera.left=-width/2; camera.right=width/2;
-      camera.top=height*(mobile ? .60 : phoneLandscape ? .64 : .72); camera.bottom=camera.top-height;
+      camera.top=height/2 + prismPivotY*mobileScale; camera.bottom=camera.top-height;
       camera.updateProjectionMatrix();
-      mobileOffsetX=width*(mobile ? -.155 : portrait ? -.14 : -.04);
+      // Center the prism itself in both axes, regardless of viewport shape.
+      mobileOffsetX=0;
+      galaxyMesh.scale.set(width, height, 1);
+      galaxyMesh.position.y=(camera.top+camera.bottom)/2;
+      const coverX=Math.min((w/h)/1.5,1), coverY=Math.min(1.5/(w/h),1);
+      galaxyTexture.repeat.set(coverX,coverY);
+      galaxyTexture.offset.set((1-coverX)/2,(1-coverY)/2);
+      fakeGlassFrontMat?.uniforms.uViewport.value.set(w,h);
       prismGroup.scale.setScalar(mobileScale);
       reflMesh.scale.set(mobileScale,mobileScale,1);
       reflMesh.position.y=-triReflectionHeight()*mobileScale/2;
@@ -1877,7 +1908,8 @@ export default function PrismThreeScene({
                   ...FakeGlassFrontShader,
                   uniforms: {
                     uEnvMap: { value: cubeTexture },
-                    uBackdropTexture: { value: horizonTexture },
+                    uBackdropTexture: { value: galaxyTexture },
+                    uViewport: { value: new THREE.Vector2(container.clientWidth, container.clientHeight) },
                     uTint: { value: new THREE.Color(0xf6f2ff) },
                     uOpacity: { value: 1.0 },
                   },
@@ -1985,8 +2017,8 @@ export default function PrismThreeScene({
         ? Math.max(0.0, 1.0 - physics.revealScale * 2.2) // fully faded out by ~250ms
         : 1.0;
 
-      frontEdgeMat.opacity = 0.90 * (1.0 + 0.10 * limitFeedbackProgress) * prismExitFade;
-      backEdgeMat.opacity = 0.35 * prismExitFade;
+      frontEdgeMat.opacity = 0.55 * (1.0 + 0.10 * limitFeedbackProgress) * prismExitFade;
+      backEdgeMat.opacity = 0.20 * prismExitFade;
       if (fakeGlassFrontMat?.uniforms?.uOpacity) fakeGlassFrontMat.uniforms.uOpacity.value = 1.0 * prismExitFade;
       if (fakeGlassBackMat?.uniforms?.uOpacity) fakeGlassBackMat.uniforms.uOpacity.value = 0.12 * prismExitFade;
       if (realGlassMat) realGlassMat.opacity = prismExitFade;
@@ -2367,6 +2399,9 @@ export default function PrismThreeScene({
       horizonGeo.dispose();
       horizonMat.dispose();
       horizonTexture.dispose();
+      galaxyTexture.dispose();
+      galaxyGeo.dispose();
+      galaxyMat.dispose();
       incidentBeamGeo.dispose();
       incidentBeamMat.dispose();
       internalPathGeo.dispose();
