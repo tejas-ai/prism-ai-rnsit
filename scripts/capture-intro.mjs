@@ -79,7 +79,11 @@ function installAudit({ freezeProgress }) {
       const id = audit.renderers.push(record) - 1;
       const render = renderer.render;
       const dispose = renderer.dispose;
+      let insideRender = false;
       renderer.render = function (...params) {
+        // Three's environment preparation can re-enter renderer.render.
+        // GPU time-elapsed queries cannot nest; the outer query includes this work.
+        if (insideRender) return render.apply(this, params);
         if (record.disposedAt !== null) record.drawsAfterDispose++;
         for (let i = record.pendingQueries.length - 1; i >= 0; i--) {
           const pending = record.pendingQueries[i];
@@ -92,10 +96,15 @@ function installAudit({ freezeProgress }) {
         const query = ext && record.pendingQueries.length < 8 ? gl.createQuery() : null;
         if (query) gl.beginQuery(ext.TIME_ELAPSED_EXT, query);
         const start = performance.now();
-        const result = render.apply(this, params);
+        let result;
+        insideRender = true;
+        try { result = render.apply(this, params); }
+        finally {
+          insideRender = false;
+          if (query) gl.endQuery(ext.TIME_ELAPSED_EXT);
+        }
         const duration = performance.now() - start;
         if (query) {
-          gl.endQuery(ext.TIME_ELAPSED_EXT);
           record.pendingQueries.push({ query, start });
         }
         const error = gl.getError();
@@ -194,7 +203,7 @@ try {
       longTasksAfterFirstPaint: beforeExit.longTasks.filter(t => t.start > (paint.find(entry => entry.name === 'first-paint')?.start || 0)),
       measuredSteadyRendersPerSecond: steadyFrames.length > 1 ? 1000 * (steadyFrames.length - 1) / (steadyFrames.at(-1).start - steadyFrames[0].start) : null,
       rendererInfoLast: beforeExit.frames.at(-1), gpuProcessesCpuTime: gpuProcesses,
-      consoleErrorCount, errors, afterExit,
+      consoleErrorCount, errors, webglErrors: beforeExit.errors, afterExit,
     };
     await writeFile(resolve(output, `${viewport.name}-raw.json`), JSON.stringify({ beforeExit, summary }, null, 2));
     results.runs.push(summary);
