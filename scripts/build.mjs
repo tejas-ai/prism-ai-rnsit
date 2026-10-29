@@ -94,6 +94,18 @@ async function main() {
       await renderer.close();
     }
     await publishBuild(staging, join(project, "dist"));
+    try {
+      const { seedContent } = await import("../server/seed.mjs");
+      const { publicContent } = await import("../server/domain.mjs");
+      const content = publicContent(seedContent);
+      content.serverTime = new Date().toISOString();
+      const distApiDir = join(project, "dist", "api");
+      await mkdir(distApiDir, { recursive: true });
+      await writeFile(join(distApiDir, "content"), JSON.stringify(content));
+      await writeFile(join(distApiDir, "session"), JSON.stringify({ user: null }));
+    } catch (e) {
+      console.warn("Could not write static api fallbacks:", e.message);
+    }
     console.log(
       "Published complete build. Previously issued module URLs remain available.",
     );
