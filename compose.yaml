@@ -1,0 +1,21 @@
+services:
+  prism:
+    build: .
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:3001:3001"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "3001"
+      DATABASE_PATH: /app/data/prism.sqlite
+      APP_ORIGIN: ${APP_ORIGIN:?Set the public HTTPS origin}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:?Set the administrator email}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set a unique administrator password}
+      DEMO_CONTENT: "0"
+      TRUST_PROXY: "1"
+    volumes:
+      - prism-data:/app/data
+volumes:
+  prism-data:

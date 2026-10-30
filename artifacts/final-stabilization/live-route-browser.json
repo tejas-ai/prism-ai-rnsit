@@ -1,0 +1,154 @@
+{
+  "at": "2026-10-30T16:47:01.887Z",
+  "results": [
+    {
+      "path": "/events",
+      "directStatus": 200,
+      "refreshStatus": 200,
+      "introShown": true,
+      "heading": [],
+      "body": "Skip to content\nDISCOVER\nEVENTS\nPROJECTS\nLEARN\nPROMPTVERSE\n✧\nWORK WITH US\n\nOpening a world of possibilities…\n\nConnecting intelligence.\nIlluminating innovation.\n\nRNS Institute of Technology\nBengaluru, India\nEXPLORE\nAbout PRISM AI\nEvents & workshops\nThe project lab\nPromptVerse\nDigital gallery\nKEEP GROWING\nKnowledge hub\nCareer roadmaps\nAI tools\nNews & research\nAI playground\nFIND YOUR PEOPLE\nCommunity\nLeaderboard\nJoin the team\nAnnouncements\nStay in the loop\n\n© 2026 PRISM AI · RNSIT. Built with curiosity.\n\nRNSIT\nEXPLORE. INNOVATE. IMPACT.\nAsk PRISM",
+      "errors": [],
+      "network": [
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/analytics",
+          "status": 405
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/session",
+          "status": 200,
+          "type": "application/octet-stream"
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/content",
+          "status": 200,
+          "type": "application/octet-stream"
+        }
+      ]
+    },
+    {
+      "path": "/projects",
+      "directStatus": 200,
+      "refreshStatus": 200,
+      "introShown": true,
+      "heading": [],
+      "body": "Skip to content\nDISCOVER\nEVENTS\nPROJECTS\nLEARN\nPROMPTVERSE\n✧\nWORK WITH US\n\nTHE BUILD LAB / PROJECTS\n\nLess hypothetical. More built.\n\nStudent ideas, brought into the real world. Explore the experiments, tools, and research taking shape at PRISM AI.\n\nShare your project\nAll projects\nAgentic AI\nComputer Vision\nGenerative AI\nMachine Learning\nprism / build-001\n\nconst possibility = await\n\nintelligence.understand({\n\n  human: true,\n\n  limits: null\n\n});\n\nAgentic AI\nCampus Copilot\n\nA retrieval-based assistant that makes campus information easier to find.\n\nPython\nRAG\nFastAPI\nVector search\nExplore the project\nprism / build-002\n\nconst possibility = await\n\nintelligence.imagine({\n\n  human: true,\n\n  limits: ",
+      "errors": [],
+      "network": [
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/analytics",
+          "status": 405
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/session",
+          "status": 200,
+          "type": "application/octet-stream"
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/content",
+          "status": 200,
+          "type": "application/octet-stream"
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/analytics",
+          "status": 405
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/session",
+          "status": 200,
+          "type": "application/octet-stream"
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/content",
+          "status": 200,
+          "type": "application/octet-stream"
+        }
+      ]
+    },
+    {
+      "path": "/learn",
+      "directStatus": 200,
+      "refreshStatus": 200,
+      "introShown": true,
+      "heading": [
+        "Your curiosity. A clear direction."
+      ],
+      "body": "Skip to content\nDISCOVER\nEVENTS\nPROJECTS\nLEARN\nPROMPTVERSE\n✧\nWORK WITH US\n\nOpening a world of possibilities…\n\nConnecting intelligence.\nIlluminating innovation.\n\nRNS Institute of Technology\nBengaluru, India\nEXPLORE\nAbout PRISM AI\nEvents & workshops\nThe project lab\nPromptVerse\nDigital gallery\nKEEP GROWING\nKnowledge hub\nCareer roadmaps\nAI tools\nNews & research\nAI playground\nFIND YOUR PEOPLE\nCommunity\nLeaderboard\nJoin the team\nAnnouncements\nStay in the loop\n\n© 2026 PRISM AI · RNSIT. Built with curiosity.\n\nRNSIT\nEXPLORE. INNOVATE. IMPACT.\nAsk PRISM",
+      "errors": [],
+      "network": [
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/content",
+          "status": 200,
+          "type": "application/octet-stream"
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/analytics",
+          "status": 405
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/session",
+          "status": 200,
+          "type": "application/octet-stream"
+        }
+      ]
+    },
+    {
+      "path": "/promptverse",
+      "directStatus": 200,
+      "refreshStatus": 200,
+      "introShown": true,
+      "heading": [
+        "One mission. Infinite approaches."
+      ],
+      "body": "Skip to content\nDISCOVER\nEVENTS\nPROJECTS\nLEARN\nPROMPTVERSE\n✧\nWORK WITH US\n\nOpening a world of possibilities…\n\nConnecting intelligence.\nIlluminating innovation.\n\nRNS Institute of Technology\nBengaluru, India\nEXPLORE\nAbout PRISM AI\nEvents & workshops\nThe project lab\nPromptVerse\nDigital gallery\nKEEP GROWING\nKnowledge hub\nCareer roadmaps\nAI tools\nNews & research\nAI playground\nFIND YOUR PEOPLE\nCommunity\nLeaderboard\nJoin the team\nAnnouncements\nStay in the loop\n\n© 2026 PRISM AI · RNSIT. Built with curiosity.\n\nRNSIT\nEXPLORE. INNOVATE. IMPACT.\nAsk PRISM",
+      "errors": [],
+      "network": [
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/analytics",
+          "status": 405
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/content",
+          "status": 200,
+          "type": "application/octet-stream"
+        },
+        {
+          "url": "https://prism-ai-rnsit.vercel.app/api/session",
+          "status": 200,
+          "type": "application/octet-stream"
+        }
+      ]
+    },
+    {
+      "path": "/api/session",
+      "status": 200,
+      "type": "application/octet-stream",
+      "bytes": 13,
+      "keys": [
+        "user"
+      ],
+      "cache": "HIT"
+    },
+    {
+      "path": "/api/content",
+      "status": 200,
+      "type": "application/octet-stream",
+      "bytes": 15687,
+      "keys": [
+        "events",
+        "projects",
+        "announcements",
+        "missions",
+        "resources",
+        "tools",
+        "news",
+        "gallery",
+        "impact",
+        "socials",
+        "team",
+        "serverTime"
+      ],
+      "cache": "HIT"
+    }
+  ]
+}

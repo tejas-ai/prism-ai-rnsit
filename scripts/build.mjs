@@ -28,6 +28,11 @@ export async function publishBuild(staging, destination) {
       throw new Error("Unsafe build output path.");
     await cp(join(staging, entry.name), path, { recursive: true, force: true });
   }
+  // Older builds wrote fake API responses here. Retain hashed client assets,
+  // but never carry these obsolete fixtures into a future deployment artifact.
+  for (const name of ['content', 'session']) {
+    await rm(join(target, 'api', name), { force: true });
+  }
   const nextIndex = join(target, `.index-${process.pid}.html`);
   await copyFile(join(staging, "index.html"), nextIndex);
   await rename(nextIndex, join(target, "index.html"));
@@ -68,11 +73,6 @@ async function main() {
         'rel="modulepreload"',
         'rel="modulepreload" fetchpriority="low"',
       );
-      const assetFiles = await readdir(join(staging, "assets"));
-      const prismChunk = assetFiles.find(name => name.startsWith("PrismThreeScene-") && name.endsWith(".js"));
-      if (prismChunk) {
-        html = html.replace('</head>', `  <link rel="modulepreload" href="/assets/${prismChunk}" />\n  </head>`);
-      }
       const stylesheet =
         /<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"[^>]*>/.exec(html);
       const criticalCss = stylesheet
@@ -90,22 +90,30 @@ async function main() {
             `<template id="prism-home-shell">${renderHome()}</template><template id="prism-home-css">${criticalCss}</template></body>`,
         ),
       );
+
+      // Pre-render static entrypoints for public deep routes to guarantee direct 200 OK
+      const { pageInfo } = await import("../server/public-site.mjs");
+      for (const [route, [title, description]] of Object.entries(pageInfo)) {
+        if (route === "/" || route.slice(1).includes("/")) continue;
+        const routeHtml = html
+          .replace(/<title>.*?<\/title>/, `<title>${title} | PRISM AI</title>`)
+          .replace(
+            /<meta\s+name="description"\s+content="[^"]*"/,
+            `<meta name="description" content="${description.slice(0, 240)}"`,
+          );
+        const relPath = route.replace(/^\//, "");
+        const targetHtml = join(staging, `${relPath}.html`);
+        await writeFile(targetHtml, routeHtml);
+      }
+      const notFoundHtml = html.replace(
+        /<title>.*?<\/title>/,
+        `<title>Page Not Found | PRISM AI</title>`,
+      );
+      await writeFile(join(staging, "404.html"), notFoundHtml);
     } finally {
       await renderer.close();
     }
     await publishBuild(staging, join(project, "dist"));
-    try {
-      const { seedContent } = await import("../server/seed.mjs");
-      const { publicContent } = await import("../server/domain.mjs");
-      const content = publicContent(seedContent);
-      content.serverTime = new Date().toISOString();
-      const distApiDir = join(project, "dist", "api");
-      await mkdir(distApiDir, { recursive: true });
-      await writeFile(join(distApiDir, "content"), JSON.stringify(content));
-      await writeFile(join(distApiDir, "session"), JSON.stringify({ user: null }));
-    } catch (e) {
-      console.warn("Could not write static api fallbacks:", e.message);
-    }
     console.log(
       "Published complete build. Previously issued module URLs remain available.",
     );

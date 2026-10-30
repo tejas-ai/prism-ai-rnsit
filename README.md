@@ -60,7 +60,7 @@ Keep the computer online, the D: drive attached, and both helper processes runni
 pwsh -File scripts/public-preview.ps1 -Action Stop
 ```
 
-Vercel CLI access to the existing `tejas-ai-6791s-projects/prism-ai-rnsit` project was verified. The MCP connection still returns 403. The existing production domain has not been replaced: this SQLite-backed app requires persistent Node hosting or a shared database adaptation before a permanent serverless deployment.
+Access to the existing `tejas-ai-6791s-projects/prism-ai-rnsit` Vercel project was verified, including the MCP connection on 29 October 2026. The existing production domain has not been replaced. This SQLite-backed app requires persistent Node hosting or a shared database adaptation before a permanent serverless deployment. See [persistent hosting preparation](docs/PERMANENT-HOSTING.md) and the [30 October verification report](docs/FINAL-STABILIZATION-2026-10-30.md). The Vercel build guard intentionally prevents publishing static API fixtures as a working backend.
 
 ## Verification
 

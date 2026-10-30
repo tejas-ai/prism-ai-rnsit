@@ -1,5 +1,26 @@
 # PRISM Intro Status
 
+## Final stabilization — 30 October 2026
+
+Kept the approved minimal controls and original three logos. Restored a real-render
+poster for the initial frame and WebGL failure; split the GPU scene from the
+critical entry; Enter works even when the main module or GPU chunk fails. Torch
+texture compression reduces the model from 4.07 MB to 1.73 MB without changing
+geometry or optics. Phones start on the existing 30 FPS tier with capped DPR;
+desktop retains its 60 FPS target. Hidden HUD updates stop; video and GPU resources
+are cleaned up on exit. Optional real-glass shader compilation is fixed and its
+unchanged zero-error test passes.
+
+Measured local Lighthouse LCP: desktop 4.09 → 0.96 seconds; mobile 22.76 → 5.33
+seconds. Mobile remains above the 2.5-second goal. These are lab samples, not
+physical-phone frame timings. Full legacy tests still assert intentionally
+removed Skip/Pause/HUD controls and old poster filenames; existing tests remain
+unchanged. New checks cover the current approved interaction contract.
+
+See [the final stabilization report](../FINAL-STABILIZATION-2026-10-30.md) for
+screenshots, detailed test results, limitations and persistent hosting preparation.
+No production deployment was performed. User approval is required before deployment.
+
 ## Original branding — 28 October 2026
 
 Replaced the intro text wordmark with the original PRISM AI artwork and both supplied RNSIT marks (crest and 25-year image). Reused existing optimized assets, reserved image dimensions, and matched the initial HTML poster with the React header. The centred row fits 320px phones without touching the interaction hint. Production build/TypeScript pass; browser verification at 1440×900, 390×844 and 320×640 confirmed all three images decode, no overflow or page errors, and Enter dismissal works. Captures: `artifacts/intro-branding/`.

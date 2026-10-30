@@ -1,22 +1,8 @@
 {
-  "buildCommand": "npm run build",
+  "buildCommand": "node scripts/check-hosting.mjs && npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
   "headers": [
-    {
-      "source": "/api/content",
-      "headers": [
-        { "key": "Content-Type", "value": "application/json" },
-        { "key": "Cache-Control", "value": "public, max-age=60, s-maxage=300" }
-      ]
-    },
-    {
-      "source": "/api/session",
-      "headers": [
-        { "key": "Content-Type", "value": "application/json" },
-        { "key": "Cache-Control", "value": "no-store" }
-      ]
-    },
     {
       "source": "/assets/(.*)",
       "headers": [
@@ -37,6 +23,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/" }
   ]
 }
