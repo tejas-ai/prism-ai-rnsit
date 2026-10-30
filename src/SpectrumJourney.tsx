@@ -77,6 +77,17 @@ export default function SpectrumJourney() {
   useEffect(() => {
     const section = root.current;
     if (!section) return;
+    const header = document.querySelector<HTMLElement>(".site-header");
+    function syncHeaderHeight() {
+      if (!header) return;
+      // Follow the actual responsive header, including font loading and zoom.
+      // Fixed desktop/mobile offsets leave a visible strip above the sticky tabs.
+      section!.style.setProperty(
+        "--spectrum-header-height",
+        `${header.getBoundingClientRect().height}px`,
+      );
+    }
+    syncHeaderHeight();
     let frame = 0;
     let inView = false;
     let previousScroll = window.scrollY;
@@ -142,8 +153,12 @@ export default function SpectrumJourney() {
       { rootMargin: "100px 0px" },
     );
     observer.observe(section);
-    const resize = new ResizeObserver(schedule);
+    const resize = new ResizeObserver(() => {
+      syncHeaderHeight();
+      schedule();
+    });
     resize.observe(section);
+    if (header) resize.observe(header);
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
     return () => {
