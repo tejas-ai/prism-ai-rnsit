@@ -41,8 +41,10 @@
 }
 .discipline-strip {
   overflow-x: auto;
-  scrollbar-width: thin;
-  scrollbar-color: #514164 transparent;
+  scrollbar-width: none;
+}
+.discipline-strip::-webkit-scrollbar {
+  display: none;
 }
 .discipline-track {
   min-width: 100%;

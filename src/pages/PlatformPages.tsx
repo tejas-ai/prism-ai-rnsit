@@ -1350,7 +1350,7 @@ function ToolsPage() {
   );
 }
 function PromptversePage() {
-  const { content, user, openAuth, notify, refreshUser } = usePlatform();
+  const { content, user, openAuth, openSignIn, notify, refreshUser } = usePlatform();
   const missions = list(content.missions);
   const [selectedId, setSelectedId] = useState("");
   const current =
@@ -1367,7 +1367,7 @@ function PromptversePage() {
   );
   async function join() {
     if (!user) {
-      openAuth();
+      openSignIn();
       return;
     }
     setPending(true);

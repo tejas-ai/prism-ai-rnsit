@@ -5,6 +5,7 @@ export type PlatformContextValue = {
   refreshUser: () => Promise<void>;
   refreshContent: () => Promise<void>;
   openAuth: () => void;
+  openSignIn: () => void;
   notify: (message: string) => void;
 };
 export const PlatformContext = createContext<PlatformContextValue | null>(null);

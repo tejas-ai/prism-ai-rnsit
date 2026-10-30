@@ -125,85 +125,189 @@ h4 {
 .topbar {
   display: none;
 }
-/* A single translucent surface lets scrolling content supply the glass colour. */
+/* ==========================================================================
+   Apple-Inspired Dark Liquid Glass Navbar (PRISM AI Cinematic Edition)
+   ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
   width: 100%;
   pointer-events: auto;
+  padding: 16px 24px;
   background: linear-gradient(
     180deg,
-    rgba(235, 228, 255, 0.10) 0%,
-    rgba(20, 17, 36, 0.32) 22%,
-    rgba(10, 10, 18, 0.44) 100%
+    rgba(10, 8, 18, 0.75) 0%,
+    rgba(10, 8, 18, 0.35) 50%,
+    rgba(10, 8, 18, 0) 100%
   ) !important;
-  backdrop-filter: blur(20px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
-  border: none !important;
-  border-bottom: none !important;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 0 rgba(255, 255, 255, 0.10),
-    0 5px 20px 0 rgba(0, 0, 0, 0.18) !important;
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .site-header { background: rgba(16, 14, 24, 0.94) !important; }
-}
-
-.header-inner {
-  height: 88px;
-  gap: 24px;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
   border: none !important;
   border-bottom: none !important;
   box-shadow: none !important;
+  transition: padding 0.3s ease, background 0.3s ease;
 }
 
+@supports not (backdrop-filter: blur(1px)) {
+  .site-header { background: rgba(14, 11, 22, 0.94) !important; }
+}
+
+.header-inner {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  max-width: 1280px !important;
+  margin: 0 auto !important;
+  height: 52px !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Brand Capsule - IntegratedBio/Apple Pill Style */
+.brand {
+  width: auto;
+}
+.brand-image {
+  width: auto;
+}
+.site-header .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 46px !important;
+  padding: 8px 18px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(
+    135deg,
+    rgba(26, 21, 40, 0.68) 0%,
+    rgba(15, 12, 24, 0.74) 100%
+  ) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.35),
+    0 0 12px rgba(168, 85, 247, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.3) !important;
+  text-decoration: none !important;
+  flex-shrink: 0 !important;
+  width: auto !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.site-header .brand:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(34, 27, 52, 0.75) 0%,
+    rgba(18, 14, 30, 0.82) 100%
+  ) !important;
+  border-color: rgba(216, 180, 254, 0.28) !important;
+  box-shadow:
+    0 6px 24px rgba(168, 85, 247, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.24) !important;
+  transform: translateY(-1px);
+}
+
+.site-header .brand-image {
+  display: flex !important;
+  align-items: center !important;
+  width: auto !important;
+  height: 22px !important;
+  filter: drop-shadow(0 0 8px rgba(216, 180, 254, 0.25)) !important;
+  overflow: visible !important;
+}
+
+.site-header .brand-image img {
+  position: static !important;
+  height: 22px !important;
+  width: auto !important;
+  max-width: 130px !important;
+  object-fit: contain !important;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease !important;
+}
+
+.site-header .brand:hover .brand-image img {
+  transform: scale(1.025);
+  filter: brightness(1.08) drop-shadow(0 0 12px rgba(168, 85, 247, 0.35));
+}
+
+/* Master Pill Island - Translucent Charcoal Liquid Glass */
+.header-pill-island {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 4px 6px 4px 14px !important;
+  min-height: 48px !important;
+  border-radius: 9999px !important;
+  background: linear-gradient(
+    135deg,
+    rgba(24, 19, 38, 0.72) 0%,
+    rgba(14, 11, 23, 0.78) 100%
+  ) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(168, 85, 247, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* Desktop Navigation Links */
 .desktop-nav {
-  gap: 28px;
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
   border: none !important;
   box-shadow: none !important;
 }
 
 .desktop-nav a {
-  font-size: 13px;
-  padding-block: 27px;
-  color: rgba(240, 235, 255, 0.75);
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  padding: 7px 13px !important;
+  border-radius: 9999px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1px !important;
+  color: rgba(235, 230, 248, 0.72) !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
   border: none !important;
   box-shadow: none !important;
-  transition: color 0.2s ease, text-shadow 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .desktop-nav a:hover {
-  color: #ffffff;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
-  border: none !important;
-  box-shadow: none !important;
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.35) !important;
 }
 
 .desktop-nav a.active {
-  color: #ffffff;
-  font-weight: 600;
-  text-shadow: 0 0 16px rgba(216, 180, 254, 0.5);
-  border: none !important;
-  box-shadow: none !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 2px 8px rgba(0, 0, 0, 0.22) !important;
 }
 
 .desktop-nav a.active::after {
-  background: linear-gradient(90deg, #ec4899, #a855f7);
-  bottom: 15px;
-  height: 3px;
-  border-radius: 3px;
-  box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
-  border: none !important;
+  display: none !important;
 }
 
 .nav-spark {
-  color: #ec4899;
-  font-size: 13px;
-  text-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
-  animation: pulse-spark 2.4s ease-in-out infinite;
+  color: #ec4899 !important;
+  font-size: 12px !important;
+  margin-left: 2px !important;
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.6) !important;
+  animation: pulse-spark 2.4s ease-in-out infinite !important;
 }
 
 @keyframes pulse-spark {
@@ -211,161 +315,195 @@ h4 {
   50% { opacity: 1; transform: scale(1.18); }
 }
 
+/* Header Actions Cluster */
+.header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
 /* Glass Search Trigger */
 .search-trigger,
 .icon-button.search-trigger {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: rgba(240, 235, 255, 0.9);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  color: rgba(235, 230, 248, 0.85) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 2px 8px rgba(0, 0, 0, 0.25) !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .search-trigger:hover,
 .icon-button.search-trigger:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  border: none !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(216, 180, 254, 0.28) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(168, 85, 247, 0.3) !important;
-  transform: scale(1.05);
+    0 0 14px rgba(168, 85, 247, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  transform: scale(1.05) !important;
 }
 
-/* iOS Liquid Glass CTA Button */
+/* Apple Liquid Glass CTA Pill Button (IntegratedBio-inspired) */
 .nav-join,
 .site-header .nav-join {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 45px;
-  padding: 10px 22px;
-  border-radius: 9999px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.1px;
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-  color: #0d0818;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 36px !important;
+  height: 36px !important;
+  padding: 6px 16px !important;
+  border-radius: 9999px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.1px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  color: #ffffff !important;
   background: linear-gradient(
     135deg,
-    #ffffff 0%,
-    #f3e8ff 50%,
-    #e9d5ff 100%
-  ) !important;
-  border: none !important;
+    rgba(168, 85, 247, 0.28) 0%,
+    rgba(236, 72, 153, 0.22) 100%
+  ), rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(216, 180, 254, 0.32) !important;
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.8),
-    0 4px 18px rgba(168, 85, 247, 0.28),
-    0 1px 3px rgba(0, 0, 0, 0.15) !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    0 4px 16px rgba(168, 85, 247, 0.22),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  flex-shrink: 0 !important;
 }
 
 .nav-join-full {
-  display: inline;
+  display: inline !important;
 }
 
 .nav-join-short {
-  display: none;
+  display: none !important;
 }
 
 .nav-join:hover,
 .site-header .nav-join:hover {
   background: linear-gradient(
     135deg,
-    #ffffff 0%,
-    #faf5ff 40%,
-    #f3e8ff 100%
-  ) !important;
-  transform: translateY(-1px) scale(1.02);
-  border: none !important;
+    rgba(168, 85, 247, 0.42) 0%,
+    rgba(236, 72, 153, 0.34) 100%
+  ), rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(236, 72, 153, 0.5) !important;
   box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.9),
-    0 6px 26px rgba(168, 85, 247, 0.42),
-    0 2px 6px rgba(0, 0, 0, 0.2) !important;
-  color: #0c0818;
+    0 6px 24px rgba(168, 85, 247, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35) !important;
+  transform: translateY(-1px) scale(1.02) !important;
+  color: #ffffff !important;
 }
 
 .nav-join:active,
 .site-header .nav-join:active {
-  transform: translateY(0.5px) scale(0.98);
-  border: none !important;
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.6),
-    0 2px 8px rgba(168, 85, 247, 0.2) !important;
+  transform: translateY(0.5px) scale(0.98) !important;
+  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.2) !important;
 }
 
-/* Menu Trigger on mobile */
+/* Menu Trigger on Desktop and Mobile */
 .menu-trigger,
 .site-header .menu-trigger {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: none;
-  place-items: center;
-  color: rgba(240, 235, 255, 0.9);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: none !important;
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  color: rgba(235, 230, 248, 0.85) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
     0 2px 8px rgba(0, 0, 0, 0.25) !important;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 .menu-trigger:hover,
 .site-header .menu-trigger:hover {
-  background: rgba(255, 255, 255, 0.14);
-  color: #ffffff;
-  border: none !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #ffffff !important;
+  border-color: rgba(216, 180, 254, 0.28) !important;
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
-    0 4px 14px rgba(168, 85, 247, 0.3) !important;
-  transform: scale(1.05);
+    0 0 14px rgba(168, 85, 247, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+  transform: scale(1.05) !important;
 }
-.brand {
-  width: 176px;
+
+@media (max-width: 900px) {
+  .site-header {
+    padding: 12px 16px !important;
+  }
+  .desktop-nav {
+    display: none !important;
+  }
+  .header-pill-island {
+    padding: 4px 6px !important;
+    gap: 8px !important;
+  }
 }
-.brand-image {
-  width: 176px;
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 10px 12px !important;
+  }
+  .site-header .brand {
+    height: 38px !important;
+    padding: 6px 12px !important;
+  }
+  .site-header .brand-image img {
+    height: 18px !important;
+    max-width: 90px !important;
+  }
+  .header-pill-island {
+    padding: 3px 5px !important;
+    min-height: 38px !important;
+    gap: 5px !important;
+  }
+  .search-trigger,
+  .icon-button.search-trigger,
+  .menu-trigger,
+  .site-header .menu-trigger {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+  }
+  .nav-join,
+  .site-header .nav-join {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding: 4px 10px !important;
+    font-size: 12px !important;
+  }
+  .nav-join-full {
+    display: none !important;
+  }
+  .nav-join-short {
+    display: inline !important;
+  }
 }
-.site-header .brand {
-  width: 176px;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-.site-header .brand-image {
-  width: 176px;
-  height: auto;
-  display: flex;
-  align-items: center;
-  overflow: visible;
-  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
-}
-.site-header .brand-image img {
-  position: static;
-  width: 100%;
-  height: auto;
-  max-width: 100%;
-  object-fit: contain;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
-}
-.site-header .brand:hover .brand-image img {
-  transform: scale(1.025);
-  filter: brightness(1.08) drop-shadow(0 0 12px rgba(168, 85, 247, 0.35));
-}
+
 .site-footer .brand-image {
   display: flex;
   align-items: center;
@@ -531,9 +669,9 @@ h4 {
   position: absolute;
   inset: auto 0 max(28px, env(safe-area-inset-bottom));
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
-  gap: 20px;
+  gap: clamp(24px, 4vw, 48px);
 }
 .scroll-link {
   font-size: 10px;
@@ -546,7 +684,7 @@ h4 {
   border-color: #ffffff44;
 }
 .hero-affiliation {
-  margin: 0 clamp(190px, 16vw, 260px) 0 0;
+  margin: 0;
   gap: 12px;
   padding: 6px 14px 6px 10px;
   background: rgba(255, 255, 255, 0.035);
@@ -572,9 +710,16 @@ h4 {
   padding: 2px;
 }
 .discipline-strip {
-  border: 0;
-  background: #151219;
-  overflow: hidden;
+  border: 0 !important;
+  background: #151219 !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.discipline-strip::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 .discipline-track {
   padding: 24px 0;

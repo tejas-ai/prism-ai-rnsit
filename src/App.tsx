@@ -201,11 +201,13 @@ function Modal({
 function AuthModal({
   onClose,
   onSuccess,
+  initialMode,
 }: {
   onClose: () => void;
   onSuccess: () => Promise<void>;
+  initialMode: "register" | "login";
 }) {
-  const [mode, setMode] = useState<"register" | "login">("register");
+  const [mode, setMode] = useState<"register" | "login">(initialMode);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -495,6 +497,40 @@ function SubscribeModal({
   );
 }
 function Chat({ close }: { close: () => void }) {
+  const panelRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => inputRef.current?.focus());
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        close();
+        return;
+      }
+      if (e.key === "Tab" && panelRef.current) {
+        const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown, true);
+      cancelAnimationFrame(frame);
+      requestAnimationFrame(() =>
+        document.querySelector<HTMLButtonElement>('.chat-launcher')?.focus());
+    };
+  }, [close]);
   const [messages, setMessages] = useState([
     {
       role: "guide",
@@ -525,7 +561,7 @@ function Chat({ close }: { close: () => void }) {
     }
   }
   return (
-    <section className="chat-panel" role="dialog" aria-label="PRISM club guide">
+    <section ref={panelRef} className="chat-panel" role="dialog" aria-label="PRISM club guide">
       <div className="chat-heading">
         <div className="chat-icon">
           <Sparkles size={18} />
@@ -582,6 +618,7 @@ function Chat({ close }: { close: () => void }) {
         }}
       >
         <input
+          ref={inputRef}
           aria-label="Message the club guide"
           placeholder="Where should we begin?"
           value={value}
@@ -636,6 +673,7 @@ function Platform() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
   const [auth, setAuth] = useState(false);
+  const [authMode, setAuthMode] = useState<"register" | "login">("register");
   const [search, setSearch] = useState(false);
   const [subscribe, setSubscribe] = useState(false);
   const [chat, setChat] = useState(false);
@@ -643,6 +681,7 @@ function Platform() {
   const [toast, setToast] = useState("");
   const location = useLocation();
   const openDialog = useCallback((type: "auth" | "search" | "subscribe") => {
+    if (type === "auth") setAuthMode("register");
     setAuth(type === "auth");
     setSearch(type === "search");
     setSubscribe(type === "subscribe");
@@ -764,6 +803,7 @@ function Platform() {
         refreshUser,
         refreshContent,
         openAuth: () => openDialog("auth"),
+        openSignIn: () => { openDialog("auth"); setAuthMode("login"); },
         notify,
       }}
     >
@@ -783,54 +823,59 @@ function Platform() {
       <header className="site-header">
         <div className="container header-inner">
           <Brand />
-          <nav className="desktop-nav" aria-label="Main navigation">
-            {nav.map(([title, to]) => (
-              <NavLink key={to} to={to}>
-                {title}
-                {title === "PromptVerse" && (
-                  <span className="nav-spark">✧</span>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-          <div className="header-actions">
-            <button
-              className="icon-button search-trigger"
-              onClick={() => openDialog("search")}
-              aria-label="Search PRISM AI"
-            >
-              <Search size={18} />
-            </button>
-            {user ? (
-              <Link className="button nav-join" to="/profile" aria-label="My space">
-                <span className="user-initial">{user.name.slice(0, 1)}</span>
-                <span className="nav-join-text">My space</span>
-                <ArrowUpRight size={15} />
-              </Link>
-            ) : (
+          <div className="header-pill-island">
+            <nav className="desktop-nav" aria-label="Main navigation">
+              {nav.map(([title, to]) => (
+                <NavLink key={to} to={to}>
+                  {title}
+                  {title === "PromptVerse" && (
+                    <span className="nav-spark">✧</span>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+            <div className="header-actions">
               <button
-                className="button nav-join"
-                onClick={() => openDialog("auth")}
-                aria-label="Join the community"
+                className="icon-button search-trigger"
+                onClick={() => openDialog("search")}
+                aria-label="Search PRISM AI"
               >
-                <span className="nav-join-full">Join the community</span>
-                <span className="nav-join-short" aria-hidden="true">
-                  Join
-                </span>
-                <ArrowUpRight size={15} />
+                <Search size={16} />
               </button>
-            )}
-            <button
-              className="icon-button menu-trigger"
-              aria-label={menu ? "Close menu" : "Open menu"}
-              aria-expanded={menu}
-              onClick={() => {
-                setChat(false);
-                setMenu(!menu);
-              }}
-            >
-              {menu ? <X /> : <Menu />}
-            </button>
+              {user ? (
+                <Link className="button nav-join" to="/profile" aria-label="My space">
+                  <span className="user-initial">{user.name.slice(0, 1)}</span>
+                  <span className="nav-join-full">My space</span>
+                  <span className="nav-join-short" aria-hidden="true">
+                    Space
+                  </span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+              ) : (
+                <button
+                  className="button nav-join"
+                  onClick={() => openDialog("auth")}
+                  aria-label="Join the community"
+                >
+                  <span className="nav-join-full">Join the community</span>
+                  <span className="nav-join-short" aria-hidden="true">
+                    Join
+                  </span>
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </button>
+              )}
+              <button
+                className="icon-button menu-trigger"
+                aria-label={menu ? "Close menu" : "Open menu"}
+                aria-expanded={menu}
+                onClick={() => {
+                  setChat(false);
+                  setMenu(!menu);
+                }}
+              >
+                {menu ? <X size={18} /> : <Menu size={18} />}
+              </button>
+            </div>
           </div>
         </div>
         {menu && (
@@ -1064,7 +1109,7 @@ function Platform() {
       )}
       {chat && <Chat close={() => setChat(false)} />}
       {auth && (
-        <AuthModal onClose={() => setAuth(false)} onSuccess={refreshUser} />
+        <AuthModal initialMode={authMode} onClose={() => setAuth(false)} onSuccess={refreshUser} />
       )}
       {search && (
         <SearchModal onClose={() => setSearch(false)} content={content} />
