@@ -11,20 +11,17 @@ import "./mobile-polish.css";
 import PrismIntroScreen from "./PrismIntroScreen";
 import "./prism-intro-screen.css";
 
-// Section A.8: Eagerly initiate the network fetch / module preload for the heavy 3D scene chunk
-if (typeof window !== "undefined") {
-  import("./PrismThreeScene").catch(() => {});
-}
-
 // Section A.8: Check if intro will be active to coordinate Home's animations
 const TEST_BYPASS_KEY = "prism:intro:automated-test-bypass:v2";
 function checkIntroActive(): boolean {
   try {
+    if (document.documentElement.dataset.prismIntroDismissed === "true") return false;
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("prismIntro");
     if (mode === "0") return false;
     if (mode === "1") return true;
     if (window.localStorage.getItem(TEST_BYPASS_KEY) === "1") return false;
+    if (typeof window !== "undefined" && window.location.pathname !== "/") return false;
     return true;
   } catch {
     return true;
@@ -60,9 +57,6 @@ function hydrateApp() {
 if (isIntroActive) {
   // Defer Home hydration until intro unmounts to keep main-thread clean for 60fps 3D intro
   window.addEventListener("prism-intro-dismissed", hydrateApp, { once: true });
-  if (typeof window.requestIdleCallback === "function") {
-    window.requestIdleCallback(() => hydrateApp(), { timeout: 6000 });
-  }
 } else {
   if (root.dataset.prerendered === "true")
     requestAnimationFrame(() =>

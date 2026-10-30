@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /** One media element shared by the DOM fallback and the Three.js video texture. */
-export default function PrismVideoWallpaper({ enabled }: { enabled: boolean }) {
+export default function PrismVideoWallpaper({ enabled, hiddenByCanvas = false }: { enabled: boolean; hiddenByCanvas?: boolean }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [restricted, setRestricted] = useState(() =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
@@ -42,6 +42,7 @@ export default function PrismVideoWallpaper({ enabled }: { enabled: boolean }) {
   return <>
     <div className="prism-intro__wallpaper" aria-hidden="true">
       <video ref={videoRef} className="prism-intro__wallpaper-video" muted loop playsInline
+        style={{ opacity: hiddenByCanvas ? 0 : 1 }}
         preload="none" poster="/art/intro/purple-desert.webp" tabIndex={-1} />
     </div>
   </>;

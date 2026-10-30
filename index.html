@@ -34,8 +34,9 @@
       type="font/woff2"
       crossorigin
     />
-        <link rel="preload" href="/models/small_plastic_torch.glb" as="fetch" crossorigin fetchpriority="high" />
     <link rel="preload" href="/art/intro/purple-desert.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="/art/intro/scene-mobile.webp" as="image" media="(max-width: 650px)" fetchpriority="high" />
+    <link rel="preload" href="/art/intro/scene-desktop.webp" as="image" media="(min-width: 651px)" fetchpriority="high" />
     <title>PRISM AI — Explore. Innovate. Impact.</title>
     <style id="prism-intro-critical-css">
       #prism-intro-root {
@@ -90,6 +91,9 @@
         height: 100%;
         max-width: 1200px;
         max-height: 800px;
+      }
+      .prism-intro__poster picture, .prism-intro__poster img {
+        display: block; width: 100%; height: 100%; object-fit: cover;
       }
       .prism-intro__topline {
         position: absolute; top: 0; left: 0; right: 0; z-index: 20;
@@ -220,6 +224,7 @@
         <div class="prism-intro__wallpaper" aria-hidden="true"><video class="prism-intro__wallpaper-video" muted playsinline preload="none" poster="/art/intro/purple-desert.webp" tabindex="-1"></video></div>
         <div class="prism-intro__wallpaper-overlay" aria-hidden="true"></div>
         <div class="prism-intro__halo-bg" aria-hidden="true"></div>
+        <div class="prism-intro__poster" aria-hidden="true"><picture><source media="(max-width: 650px)" srcset="/art/intro/scene-mobile.webp" /><img src="/art/intro/scene-desktop.webp" width="1440" height="900" alt="" fetchpriority="high" elementtiming="prism-poster" /></picture></div>
         <header class="prism-intro__topline">
           <div class="prism-intro__brand">
             <img class="prism-intro__logo" src="/brand/prism-wordmark.webp" alt="PRISM AI" width="180" height="54" />
@@ -242,6 +247,7 @@
         </footer>
       </section>
     </div>
+    <script src="/intro-entry.js" defer></script>
     <script type="module" src="/src/main.tsx" ></script>
   </body>
 </html>

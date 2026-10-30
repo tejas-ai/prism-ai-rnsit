@@ -97,10 +97,19 @@
 }
 
 .prism-intro__poster {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 200ms ease-out;
+}
+.prism-intro__poster picture,
+.prism-intro__poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .prism-intro__poster--hidden {

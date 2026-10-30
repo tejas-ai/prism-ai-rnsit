@@ -64,6 +64,9 @@ export function detectQualitySettings(): { tier: QualityTier; glass: GlassMode }
     tier = "low";
   } else if (qParam && ["low", "medium", "high"].includes(qParam)) {
     tier = qParam;
+  } else if (window.matchMedia('(max-width: 650px), (pointer: coarse)').matches) {
+    // Start phones at a stable 30fps instead of waiting for sustained overload.
+    tier = "low";
   }
 
   // Ship ONE glass look: fake-glass shader for HIGH/MEDIUM/LOW.
@@ -258,21 +261,31 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
 
   let isDisposed = false;
   let loadedScene: THREE.Group | null = null;
+  const disposeModel = (root: THREE.Object3D) => {
+    const textures = new Set<THREE.Texture>();
+    const materials = new Set<THREE.Material>();
+    root.traverse(obj => {
+      if (!(obj as THREE.Mesh).isMesh) return;
+      const mesh = obj as THREE.Mesh;
+      mesh.geometry?.dispose();
+      for (const material of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        materials.add(material);
+        for (const value of Object.values(material)) {
+          if (value instanceof THREE.Texture && value !== cubeTexture) textures.add(value);
+        }
+      }
+    });
+    textures.forEach(texture => texture.dispose());
+    materials.forEach(material => material.dispose());
+  };
 
   // Load the realistic 3D torch model (Console Art Cybernetic, CC BY 4.0)
   const gltfLoader = new GLTFLoader();
   gltfLoader.load(
-    "/models/small_plastic_torch.glb",
+    "/models/small_plastic_torch-compact.glb",
     (gltf) => {
       if (isDisposed) {
-        gltf.scene.traverse((obj) => {
-          if ((obj as THREE.Mesh).isMesh) {
-            const m = obj as THREE.Mesh;
-            m.geometry?.dispose();
-            if (Array.isArray(m.material)) m.material.forEach((mat) => mat.dispose());
-            else m.material?.dispose();
-          }
-        });
+        disposeModel(gltf.scene);
         return;
       }
 
@@ -335,7 +348,7 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
     },
     undefined,
     (err) => {
-      console.warn("Could not load /models/small_plastic_torch.glb:", err);
+      console.warn("Could not load the compact torch model:", err);
     }
   );
 
@@ -374,14 +387,7 @@ function createTorchMesh(cubeTexture?: THREE.CubeTexture | null) {
         torchHeadMat.dispose();
       }
       if (loadedScene) {
-        loadedScene.traverse((obj) => {
-          if ((obj as THREE.Mesh).isMesh) {
-            const m = obj as THREE.Mesh;
-            m.geometry?.dispose();
-            if (Array.isArray(m.material)) m.material.forEach((mat) => mat.dispose());
-            else m.material?.dispose();
-          }
-        });
+        disposeModel(loadedScene);
       }
     },
   };
@@ -781,7 +787,7 @@ export default function PrismThreeScene({
     const isMobile = window.innerWidth <= 650;
     const isTablet = window.innerWidth > 650 && window.innerWidth <= 900;
 
-    const baseDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 1.25);
+    const baseDpr = Math.min(window.devicePixelRatio || 1, 1.25);
     let currentDpr = baseDpr;
 
     const renderer = new THREE.WebGLRenderer({
@@ -1831,14 +1837,22 @@ export default function PrismThreeScene({
     let disposed = false;
     let consecutiveUnderBudgetFrames = 0;
     let readyDispatched = false;
-    let shadersReady = true;
+    let lastHudUpdate = 0;
+    let shadersReady = false;
     let lastIsFNearer: boolean | null = null;
 
-    renderer.compileAsync(scene, camera).then(() => {
-      if (!disposed) shadersReady = true;
-    }).catch(() => {
+    if (currentGlass === "real") {
+      // Transmission performs extra render-target passes. Compile these before
+      // the first draw rather than overlapping asynchronous program queries.
+      renderer.compile(scene, camera);
       shadersReady = true;
-    });
+    } else {
+      renderer.compileAsync(scene, camera).then(() => {
+        if (!disposed) shadersReady = true;
+      }).catch(() => {
+        if (!disposed) shadersReady = true;
+      });
+    }
 
     const intersectionObserver = new IntersectionObserver(([entry]) => {
       isCanvasVisible = entry.isIntersecting;
@@ -2318,7 +2332,8 @@ export default function PrismThreeScene({
       }
 
       // Send real-time physical optics data to HUD
-      if (onOpticsUpdateRef.current) {
+      if (onOpticsUpdateRef.current && timestamp - lastHudUpdate >= 200) {
+        lastHudUpdate = timestamp;
         const spread = Math.abs((path.bands[6]?.deviationDeg ?? 0) - (path.bands[0]?.deviationDeg ?? 0));
         const allTir = path.bands.every((b) => b.totalInternalReflection);
         const incDeg = Math.abs(torch.angleRad * (180 / Math.PI) - (displayedYawDeg - 30.0));

@@ -6,7 +6,8 @@ import {
 } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
 import PrismVideoWallpaper from './PrismVideoWallpaper';
-import PrismThreeScene from './PrismThreeScene';
+import type { PrismThreeSceneProps } from './PrismThreeScene';
+import type { ComponentType } from 'react';
 
 // Test bypass key for automated non-intro test suites.
 const TEST_BYPASS_KEY = "prism:intro:automated-test-bypass:v2";
@@ -39,11 +40,19 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   });
   const [closing, setClosing] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
-  const [progress, setProgress] = useState(100);
+  const progress = 100;
   const [hasWebGL, setHasWebGL] = useState(true);
-  const [sceneReady, setSceneReady] = useState(true);
-  const [mountScene, setMountScene] = useState(true);
+  const [sceneReady, setSceneReady] = useState(false);
+  const [Scene, setScene] = useState<ComponentType<PrismThreeSceneProps> | null>(null);
   const [showOpticsHud, setShowOpticsHud] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(query.matches);
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const [opticsData, setOpticsData] = useState<{
     incidentAngleDeg: number;
     refractedAngleDeg: number;
@@ -63,6 +72,17 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
     setSceneReady(true);
   }, []);
 
+  // Keep Enter responsive while the optional GPU module loads. A failed chunk
+  // or unavailable WebGL must never trap a visitor in the introduction.
+  useEffect(() => {
+    if (!open) return;
+    let active = true;
+    import('./PrismThreeScene').then(module => {
+      if (active) setScene(() => module.default);
+    }).catch(() => { if (active) setHasWebGL(false); });
+    return () => { active = false; };
+  }, [open]);
+
   const dialogRef = useRef<HTMLElement>(null);
   const enterButtonRef = useRef<HTMLButtonElement>(null);
   const closeTimerRef = useRef<number | undefined>(undefined);
@@ -71,6 +91,8 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   
   // Verify URL flags on mount
   useEffect(() => {
+    const host = document.getElementById('prism-intro-root');
+    if (host) host.dataset.live = 'true';
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("prismIntro");
     if (mode === "0" || (mode !== "1" && isAutomatedTestBypass())) {
@@ -169,10 +191,10 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
       }
       if (e.key !== "Tab" || !dialogRef.current) return;
       const buttons = Array.from(
-        dialogRef.current.querySelectorAll<HTMLButtonElement>(
-          "button:not([disabled])"
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), a[href]:not([tabindex="-1"])'
         )
-      );
+      ).filter(element => element.getClientRects().length > 0);
       const first = buttons[0];
       const last = buttons[buttons.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -195,9 +217,6 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
   if (!open) return null;
 
   const isComplete = true;
-  const reducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
     <section
@@ -218,21 +237,27 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
 
       {/* Section A.2: Static Tiled Noise Overlay (replaces post-processing grain pass) */}
       <div className="prism-intro__grain" aria-hidden="true" />
+      <div className={`prism-intro__poster${sceneReady && hasWebGL ? ' prism-intro__poster--hidden' : ''}`} aria-hidden="true">
+        <picture>
+          <source media="(max-width: 650px)" srcSet="/art/intro/scene-mobile.webp" />
+          <img src="/art/intro/scene-desktop.webp" width="1440" height="900" alt="" fetchPriority="high" {...{elementtiming: 'prism-poster'}} />
+        </picture>
+      </div>
 
       
       {/* 3D Three.js WebGL Scene with fallback */}
-      {hasWebGL && mountScene ? (
+      {hasWebGL && Scene ? (
         <div
           className={`prism-intro__canvas-wrap ${
             sceneReady ? "prism-intro__canvas-wrap--ready" : ""
           }`}
         >
-          <PrismThreeScene
+          <Scene
               progress={progress}
               isRevealing={isRevealing}
               reducedMotion={reducedMotion}
               showOpticsHud={showOpticsHud}
-              onOpticsUpdate={setOpticsData}
+              onOpticsUpdate={showOpticsHud ? setOpticsData : undefined}
               onContextLost={handleContextLost}
               onReady={handleReady}
             />
@@ -322,7 +347,9 @@ export default function PrismIntroScreen({ onComplete }: PrismIntroScreenProps) 
         </div>
       </header>
       {/* The media layer is decorative and never intercepts pointer input. */}
-      <PrismVideoWallpaper enabled={sceneReady || !hasWebGL} />
+      {/* The live canvas already paints the same decoded video as its backplate.
+          Avoid compositing a second full-screen video beneath it. */}
+      <PrismVideoWallpaper enabled={sceneReady || !hasWebGL} hiddenByCanvas={sceneReady && hasWebGL} />
 
       {/* Bottom Dashboard: Progress line + CTA */}
       <footer className="prism-intro__footer">
