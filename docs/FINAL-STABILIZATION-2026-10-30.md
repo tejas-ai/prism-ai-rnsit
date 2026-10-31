@@ -64,9 +64,9 @@ mockups. The hero image checks the desktop audit layout under reduced motion.
 
 | Capture | Before | After |
 |---|---|---|
-| Mobile | [Baseline browser capture](../artifacts/final-stabilization/before/mobile.jpg) | [390 × 844 intro](../artifacts/final-stabilization/after/intro-mobile.png) |
-| Desktop | [Baseline browser capture](../artifacts/final-stabilization/before/desktop.jpg) | [1440 × 900 intro](../artifacts/final-stabilization/after/intro-desktop.png) |
-| Audit layout | Supplied external audit | [1363 × 936 homepage](../artifacts/final-stabilization/after/home-desktop-audit.png) |
+| Mobile | [Baseline browser capture](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/final-stabilization/before/mobile.jpg) | [390 × 844 intro](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/final-stabilization/after/intro-mobile.png) |
+| Desktop | [Baseline browser capture](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/final-stabilization/before/desktop.jpg) | [1440 × 900 intro](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/final-stabilization/after/intro-desktop.png) |
+| Audit layout | Supplied external audit | [1363 × 936 homepage](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/final-stabilization/after/home-desktop-audit.png) |
 
 ## Verification
 
@@ -115,7 +115,7 @@ were cached static responses with `application/octet-stream` content type.
 This is an incomplete frontend-only deployment, not verification of persistent
 accounts, admin or submission APIs. Evidence:
 [browser results](../artifacts/final-stabilization/live-route-browser.json),
-[events screenshot](../artifacts/final-stabilization/after/live-events.png).
+[events screenshot](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/final-stabilization/after/live-events.png).
 The old `competition-setting-parent-macro.trycloudflare.com` preview no longer
 resolves in the current network check. Do not distribute it as a permanent URL.
 

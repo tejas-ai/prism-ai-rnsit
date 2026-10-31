@@ -1,0 +1,31 @@
+{
+  "capturedAt": "2026-10-31T14:42:28.029Z",
+  "sourceCommit": "99be6aa07b4e88a5d980ff13c1192324bdf28358",
+  "environment": "Local production build, isolated demonstration data, reduced motion, intro bypassed",
+  "captures": [
+    {
+      "device": "desktop",
+      "width": 1440,
+      "height": 900,
+      "gap": 0,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "device": "tablet",
+      "width": 768,
+      "height": 1024,
+      "gap": 0,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "device": "phone",
+      "width": 390,
+      "height": 844,
+      "gap": 0,
+      "overflow": false,
+      "errors": []
+    }
+  ]
+}

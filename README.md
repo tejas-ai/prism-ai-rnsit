@@ -1,5 +1,19 @@
 # PRISM AI
 
+## Latest screenshots
+
+Captured on **31 October 2026** from the local production build at commit `99be6aa`, including the responsive header gap fix. These show the current source build; they do not certify that Vercel has been updated.
+
+![PRISM AI homepage on desktop](docs/screenshots/desktop-home.png)
+
+| Tablet | Phone |
+| --- | --- |
+| ![PRISM AI homepage on tablet](docs/screenshots/tablet-home.png) | ![PRISM AI homepage on phone](docs/screenshots/phone-home.png) |
+
+[View the latest screenshot gallery and responsive gap checks](docs/screenshots/README.md).
+
+## About the project
+
 A PRISM AI club platform built with React, TypeScript, Vite, Express, and Node's SQLite module. The cinematic design combines original prism artwork, a dark neon palette, expressive typography, an interactive canvas, and scoped GSAP scroll motion. Supplied PRISM AI and RNSIT branding remains intact.
 
 The application includes public discovery pages and a persistent local API for member workflows. Seed content is demonstration content and must be reviewed before public launch. A temporary public preview is available through Cloudflare Tunnel; permanent production hosting is still to be configured.

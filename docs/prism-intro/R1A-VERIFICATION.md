@@ -17,7 +17,7 @@ The host now has `pointer-events:none`; the visible intro dialog explicitly has 
 - [Before: intercepted click and browser state](../../artifacts/freeze-audit/diagnosis.json)
 - [After: successful local navigation](../../artifacts/freeze-audit/after-local/diagnosis.json)
 - [After: successful external preview navigation](../../artifacts/freeze-audit/after-external-current/diagnosis.json)
-- [Before screenshot](../../artifacts/freeze-audit/after-skip.png) · [After screenshot](../../artifacts/freeze-audit/after-external-current/after-skip.png)
+- [Before screenshot](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/freeze-audit/after-skip.png) · [After screenshot](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/freeze-audit/after-external-current/after-skip.png)
 
 The screenshots look similar because the defect was invisible input interception. The recorded click results establish the fix. The active temporary preview is `https://dvds-snap-deliver-sisters.trycloudflare.com`; an earlier hostname returned Cloudflare 1016 and is obsolete. Existing tabs need a refresh to receive the corrected initial HTML.
 
@@ -27,10 +27,10 @@ Each comparison keeps the supplied image, approved historical R0 frame and actua
 
 | Viewport | Fake glass | Real glass |
 |---|---|---|
-| 1440 × 900 | [Comparison](../../artifacts/intro-r1a/comparisons/desktop-fake.png) | [Comparison](../../artifacts/intro-r1a/comparisons/desktop-real.png) |
-| 390 × 844 | [Comparison](../../artifacts/intro-r1a/comparisons/mobile-fake.png) | [Comparison](../../artifacts/intro-r1a/comparisons/mobile-real.png) |
+| 1440 × 900 | [Comparison](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-r1a/comparisons/desktop-fake.png) | [Comparison](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-r1a/comparisons/desktop-real.png) |
+| 390 × 844 | [Comparison](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-r1a/comparisons/mobile-fake.png) | [Comparison](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-r1a/comparisons/mobile-real.png) |
 
-[R0 exit timing study](../../artifacts/intro-redesign/contact-sheet-exit.png) includes 0, 100, 250, 500 and 900 ms. [Visual checks](../../artifacts/intro-r1a/visuals/checks.json) record one renderer, zero GL errors and no horizontal overflow in all four captures. The mobile fan/resize regression passes. First-frame pixel identity across all devices has not been quantified; the poster image is reused by the first GPU frame.
+[R0 exit timing study](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/contact-sheet-exit.png) includes 0, 100, 250, 500 and 900 ms. [Visual checks](../../artifacts/intro-r1a/visuals/checks.json) record one renderer, zero GL errors and no horizontal overflow in all four captures. The mobile fan/resize regression passes. First-frame pixel identity across all devices has not been quantified; the poster image is reused by the first GPU frame.
 
 ## Measured performance
 

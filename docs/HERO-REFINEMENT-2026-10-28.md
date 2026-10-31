@@ -39,10 +39,10 @@ Logs: `artifacts/hero-refinement/e2e-full.log` and `e2e-recheck.log`. Updating t
 
 | View | Before | After |
 |---|---|---|
-| Desktop | [1440×900](../artifacts/hero-refinement/before/1440x900.png) | [1440×900](../artifacts/hero-refinement/after/1440x900.png) |
-| Phone | [390×844](../artifacts/hero-refinement/before/390x844.png) | [390×844](../artifacts/hero-refinement/after/390x844.png) |
-| Short desktop | [1440×720](../artifacts/hero-refinement/before/1440x720.png) | [1440×720](../artifacts/hero-refinement/after/1440x720.png) |
-| Scrolled glass | [Before](../artifacts/hero-refinement/before/1440x900-scroll.png) | [After](../artifacts/hero-refinement/after/1440x900-scroll.png) |
+| Desktop | [1440×900](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/before/1440x900.png) | [1440×900](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/after/1440x900.png) |
+| Phone | [390×844](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/before/390x844.png) | [390×844](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/after/390x844.png) |
+| Short desktop | [1440×720](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/before/1440x720.png) | [1440×720](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/after/1440x720.png) |
+| Scrolled glass | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/before/1440x900-scroll.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/hero-refinement/after/1440x900-scroll.png) |
 
 ## Files and limits
 

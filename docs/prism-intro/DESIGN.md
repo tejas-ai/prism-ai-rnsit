@@ -29,18 +29,18 @@ The transparent-glass direction in this brief supersedes the previous black-mono
 
 ### Review the storyboard
 
-- [Complete contact sheet — 21 required frames](../../artifacts/intro-redesign/contact-sheet.png)
-- [Desktop detail](../../artifacts/intro-redesign/contact-sheet-desktop.png)
-- [Mobile detail](../../artifacts/intro-redesign/contact-sheet-mobile.png)
-- [All six breakpoints at 100%](../../artifacts/intro-redesign/contact-sheet-responsive.png)
+- [Complete contact sheet — 21 required frames](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/contact-sheet.png)
+- [Desktop detail](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/contact-sheet-desktop.png)
+- [Mobile detail](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/contact-sheet-mobile.png)
+- [All six breakpoints at 100%](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/contact-sheet-responsive.png)
 - [HTML review index — all 42 individual frames](../../artifacts/intro-redesign/index.html)
 - [Capture manifest and measured layout checks](../../artifacts/intro-redesign/manifest.json)
 
 #### 1:1 UI Legibility Crops
-- [Desktop 1440 · 100% Ready CTA (1:1 crop)](../../artifacts/intro-redesign/bottom-ui-desktop-1440.png)
-- [Desktop 1440 · Progress Rail at 62% (1:1 crop)](../../artifacts/intro-redesign/bottom-ui-desktop-progress-1440.png)
-- [Mobile 390 · 100% Ready CTA (1:1 crop)](../../artifacts/intro-redesign/bottom-ui-mobile-390.png)
-- [Mobile 390 · Progress Rail at 62% (1:1 crop)](../../artifacts/intro-redesign/bottom-ui-mobile-progress-390.png)
+- [Desktop 1440 · 100% Ready CTA (1:1 crop)](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/bottom-ui-desktop-1440.png)
+- [Desktop 1440 · Progress Rail at 62% (1:1 crop)](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/bottom-ui-desktop-progress-1440.png)
+- [Mobile 390 · 100% Ready CTA (1:1 crop)](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/bottom-ui-mobile-390.png)
+- [Mobile 390 · Progress Rail at 62% (1:1 crop)](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/intro-redesign/bottom-ui-mobile-progress-390.png)
 
 Each of the six viewports has 0%, 15%, 37%, 62%, 85%, 100% and exit-mid frames. The revised artwork explicitly represents the prism as ONE extruded solid with 3 distinct connecting edges, faint tinted fills across the lateral faces, a wide feathered horizon band extending beyond the prism, a lit floor pool with contact shadow, continuous glossy ribbon spectrum fans at all breakpoints, and an exit transition that hands off into Home hero's beam while the intro prism fades within 250 ms.
 

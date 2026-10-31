@@ -17,3 +17,11 @@ test-results/
 
 .vercel
 .env*
+
+# Historical screenshots are retained locally and in Git history.
+# Publish only the curated current gallery in docs/screenshots/.
+/artifacts/**/*.png
+/artifacts/**/*.jpg
+/artifacts/**/*.jpeg
+/artifacts/**/*.webp
+/WhatsApp Image *.jpeg

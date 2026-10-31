@@ -83,22 +83,22 @@ The before images are captured from the restored baseline, not mockups. After im
 
 | View | Before | After |
 |---|---|---|
-| Mobile project submission | [Before](../artifacts/stabilization/before/mobile-qa-project-submit.png) | [After](../artifacts/stabilization/final/mobile-qa-project-submit.png) |
-| Desktop content publication | [Before](../artifacts/stabilization/before/desktop-qa-admin-publishing.png) | [After](../artifacts/stabilization/final/desktop-qa-admin-publishing.png) |
-| Mobile content publication | [Before](../artifacts/stabilization/before/mobile-qa-admin-publishing.png) | [After](../artifacts/stabilization/final/mobile-qa-admin-publishing.png) |
-| Mobile prism | [Before](../artifacts/stabilization/before/mobile-spectrum.png) | [After](../artifacts/stabilization/final/mobile-spectrum.png) |
-| Desktop homepage | [Before](../artifacts/stabilization/before/desktop-home.png) | [After](../artifacts/stabilization/final/desktop-home.png) |
-| Interrupted module download | [Error fallback](../artifacts/stabilization/before/interrupted-module.png) | [Recovered event page](../artifacts/stabilization/final/interrupted-module.png) |
+| Mobile project submission | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/before/mobile-qa-project-submit.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/mobile-qa-project-submit.png) |
+| Desktop content publication | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/before/desktop-qa-admin-publishing.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/desktop-qa-admin-publishing.png) |
+| Mobile content publication | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/before/mobile-qa-admin-publishing.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/mobile-qa-admin-publishing.png) |
+| Mobile prism | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/before/mobile-spectrum.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/mobile-spectrum.png) |
+| Desktop homepage | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/before/desktop-home.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/desktop-home.png) |
+| Interrupted module download | [Error fallback](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/before/interrupted-module.png) | [Recovered event page](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/interrupted-module.png) |
 
-Additional editor evidence: [mobile date fields](../artifacts/stabilization/final/mobile-qa-admin-event-fields.png), [full desktop event editor](../artifacts/stabilization/final/desktop-qa-admin-event-full.png).
+Additional editor evidence: [mobile date fields](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/mobile-qa-admin-event-fields.png), [full desktop event editor](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/final/desktop-qa-admin-event-full.png).
 
 The additional screenshot-led refinement has its own same-viewport comparison:
 
 | View | Before refinement | After refinement |
 |---|---|---|
-| Mobile menu | [Before](../artifacts/stabilization/mobile-refinement-before/menu.png) | [After](../artifacts/stabilization/mobile-refinement-after/menu.png) |
-| Mobile footer | [Before](../artifacts/stabilization/mobile-refinement-before/footer.png) | [After](../artifacts/stabilization/mobile-refinement-after/footer.png) |
-| Project cards | [Before](../artifacts/stabilization/mobile-refinement-before/projects-second.png) | [After](../artifacts/stabilization/mobile-refinement-after/projects-second.png) |
+| Mobile menu | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/mobile-refinement-before/menu.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/mobile-refinement-after/menu.png) |
+| Mobile footer | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/mobile-refinement-before/footer.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/mobile-refinement-after/footer.png) |
+| Project cards | [Before](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/mobile-refinement-before/projects-second.png) | [After](https://github.com/tejas-ai/prism-ai-rnsit/blob/99be6aa07b4e88a5d980ff13c1192324bdf28358/artifacts/stabilization/mobile-refinement-after/projects-second.png) |
 
 ## Remaining blockers and acceptance limits
 
